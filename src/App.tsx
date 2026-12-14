@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { RepoGrid } from './components/RepoGrid'
 import {
-  about, contact, education, featured, hero, links, nav, paper,
+  about, contact, outsideWork, education, featured, hero, links, nav, paper,
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
 
@@ -149,25 +148,41 @@ export default function App() {
       <Header />
 
       <main id="main" tabIndex={-1}>
-        <div className="hero wrap">
-          <div>
-            <h1>{hero.headline}</h1>
-            <p className="intro">{hero.intro}</p>
-            <div className="actions">
-              <a className="button" href="#projects">{hero.cta}</a>
-              <a href="/brice-personal-website/resume.pdf">Resume</a>
-              <ExternalLink href={links.github} label="Brice on GitHub">GitHub</ExternalLink>
-              <ExternalLink href={links.linkedin} label="Brice on LinkedIn">LinkedIn</ExternalLink>
+        <div className="hero-band">
+          <div className="hero wrap">
+            <figure className="headshot">
+              <img
+                src="/brice-personal-website/headshot.jpg"
+                alt="Portrait of Brice Ockman in a navy suit and maroon tie"
+                width={1206}
+                height={804}
+              />
+            </figure>
+            <div>
+              <h1>{hero.headline}</h1>
+              <p className="intro">{hero.intro}</p>
+              <div className="actions">
+                <a className="button" href="#projects">{hero.cta}</a>
+                <a className="button outline" href="#contact">{hero.contactCta}</a>
+                <a href="/brice-personal-website/resume.pdf">Resume</a>
+                <ExternalLink href={links.github} label="Brice on GitHub">GitHub</ExternalLink>
+                <ExternalLink href={links.linkedin} label="Brice on LinkedIn">LinkedIn</ExternalLink>
+              </div>
             </div>
           </div>
-          <figure>
-            <RepoGrid label={hero.gridLabel} />
-            <figcaption>{hero.gridCaption}</figcaption>
-          </figure>
         </div>
 
         <Section id="about" title="About">
           {about.map((text) => <p key={text}>{text}</p>)}
+          <h3 className="outside-work">Outside of work</h3>
+          <p>{outsideWork}</p>
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <ProjectItem project={featured} match={matches(featured.skills)} big />
+          {projects.map((project) => (
+            <ProjectItem key={project.id} project={project} match={matches(project.skills)} />
+          ))}
         </Section>
 
         <Section id="experience" title="Experience">
@@ -176,13 +191,6 @@ export default function App() {
               <TimelineEntry key={role.id} role={role} match={matches(role.skills)} />
             ))}
           </ol>
-        </Section>
-
-        <Section id="projects" title="Projects">
-          <ProjectItem project={featured} match={matches(featured.skills)} big />
-          {projects.map((project) => (
-            <ProjectItem key={project.id} project={project} match={matches(project.skills)} />
-          ))}
         </Section>
 
         <Section id="research" title="Research">
