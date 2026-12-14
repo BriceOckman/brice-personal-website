@@ -29,7 +29,7 @@ export interface Skill {
 export const nav = ['About', 'Projects', 'Experience', 'Research', 'Skills', 'Contact']
 
 export const hero = {
-  headline: "Hi, I'm Brice. I pull scattered systems into one clear view.",
+  headline: "Howdy, I'm Brice.",
   intro:
     "I'm a computer science student at Texas A&M, graduating in December 2027, and a remote Forward Deployed Engineer at Mouser, where I previously interned. I've also been a research assistant at A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, along with games. Outside of work and school, I'm into volleyball, rock climbing, and bowling.",
   cta: 'See my projects',
