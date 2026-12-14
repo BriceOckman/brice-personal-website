@@ -14,7 +14,7 @@ with Texas A&M maroon (`#500000`) as the main color. Design brief:
 - [x] 3. Content sections (hero, about, experience, projects, research, contact)
 - [x] 4. Skill tracing + hero repo-grid animation
 - [x] 5. Accessibility + meta/OG tags
-- [ ] 6. Deploy to GitHub Pages
+- [x] 6. Deploy to GitHub Pages
 
 ## Develop
 
