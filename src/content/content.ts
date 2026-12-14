@@ -135,14 +135,6 @@ export const projects: Project[] = [
     tags: ['Electron', 'JavaScript', 'pdf.js'],
     skills: [],
   },
-  {
-    id: 'file-converter',
-    name: 'file-converter',
-    headline: 'A small tool for converting files.',
-    description: 'A Python app with a Tkinter interface.',
-    tags: ['Python', 'Tkinter'],
-    skills: ['Python'],
-  },
 ]
 
 export const paper = {
@@ -161,7 +153,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Languages',
     skills: [
-      ...traced('Python'), ...plain('Java'), ...plain('C++'), ...traced('C#'),
+      ...plain('Python', 'Java'), ...plain('C++'), ...traced('C#'),
       ...plain('JavaScript', 'TypeScript', 'SQL'),
     ],
   },
