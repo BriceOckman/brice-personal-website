@@ -26,16 +26,18 @@ export interface Skill {
   id?: SkillId
 }
 
-export const nav = ['About', 'Experience', 'Projects', 'Research', 'Skills', 'Contact']
+export const nav = ['About', 'Projects', 'Experience', 'Research', 'Skills', 'Contact']
 
 export const hero = {
-  headline: 'I pull scattered systems into one clear view.',
+  headline: "Hi, I'm Brice. I pull scattered systems into one clear view.",
   intro:
-    "I'm Brice Ockman, a Forward Deployed Engineer at Mouser and a computer science student at Texas A&M, graduating December 2027.",
-  cta: 'See my work',
-  gridLabel: '150 repositories arranged into a single grid',
-  gridCaption: '150+ GitLab repositories, one dashboard. I built it as an intern at Mouser.',
+    "I'm a computer science student at Texas A&M, graduating in December 2027, and a remote Forward Deployed Engineer at Mouser, where I previously interned. I've also been a research assistant at A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, along with games.",
+  cta: 'See my projects',
+  contactCta: 'Get in touch',
 }
+
+export const outsideWork =
+  'You might find me catching live jazz at an Austin club, bowling, or spending a day at a theme park with my family. I also like building side projects and games, so some of my free time still ends up at the keyboard.'
 
 export const links = {
   github: 'https://github.com/BriceOckman',
