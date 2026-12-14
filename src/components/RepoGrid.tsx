@@ -1,75 +1,53 @@
-import { useEffect, useMemo, useState } from 'react';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import type { CSSProperties } from 'react'
 
-const COLS = 15;
-const ROWS = 10;
-const CELL = 24;
-const GAP = 6;
+const COLS = 15
+const ROWS = 10
+const GAP = 24
+const SIZE = 14
+const WIDTH = (COLS - 1) * GAP + SIZE
+const HEIGHT = (ROWS - 1) * GAP + SIZE
 
-/** Deterministic pseudo-random offset so the assembly looks scattered but stable. */
-function offsetFor(index: number): { x: number; y: number } {
-  const seed = Math.sin(index * 127.1 + 311.7) * 43758.5453;
-  const frac = seed - Math.floor(seed);
-  const seed2 = Math.sin(index * 269.5 + 183.3) * 28001.8384;
-  const frac2 = seed2 - Math.floor(seed2);
-  return { x: (frac - 0.5) * 160, y: (frac2 - 0.5) * 160 };
+// Deterministic pseudo-random values, so server and client renders agree.
+const scatter = (i: number, salt: number) => {
+  const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453
+  return x - Math.floor(x)
 }
 
-export default function RepoGrid({ caption }: { caption: string }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const [assembled, setAssembled] = useState(reducedMotion);
+const squares = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const x = (i % COLS) * GAP
+  const y = Math.floor(i / COLS) * GAP
+  return {
+    x,
+    y,
+    // Start points stay near each square's home, so the grid assembles in place.
+    dx: (scatter(i, 1) - 0.5) * 160,
+    dy: (scatter(i, 2) - 0.5) * 160,
+    turn: (scatter(i, 3) - 0.5) * 180,
+    delay: scatter(i, 4) * 300,
+  }
+})
 
-  useEffect(() => {
-    if (reducedMotion) {
-      setAssembled(true);
-      return;
-    }
-    const frame = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setAssembled(true));
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [reducedMotion]);
-
-  const squares = useMemo(
-    () =>
-      Array.from({ length: COLS * ROWS }, (_, i) => {
-        const col = i % COLS;
-        const row = Math.floor(i / COLS);
-        const { x, y } = offsetFor(i);
-        const tone = i % 37 === 0 ? 'maroon' : i % 5 === 0 ? 'strong' : '';
-        return { i, col, row, x, y, tone };
-      }),
-    [],
-  );
-
-  const width = COLS * CELL + (COLS - 1) * GAP;
-  const height = ROWS * CELL + (ROWS - 1) * GAP;
-
+export function RepoGrid({ label }: { label: string }) {
   return (
-    <figure className="repo-grid-figure">
-      <svg
-        className="repo-grid"
-        viewBox={`-90 -90 ${width + 180} ${height + 180}`}
-        role="img"
-        aria-label="150 repositories arranged into a single grid"
-      >
-        {squares.map(({ i, col, row, x, y, tone }) => (
-          <rect
-            key={i}
-            className={tone}
-            x={col * (CELL + GAP)}
-            y={row * (CELL + GAP)}
-            width={CELL}
-            height={CELL}
-            rx={2}
-            style={{
-              transform: assembled ? 'translate(0, 0)' : `translate(${x}px, ${y}px)`,
-              transitionDelay: assembled && !reducedMotion ? `${(i % 30) * 12}ms` : '0ms',
-            }}
-          />
-        ))}
-      </svg>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
+    <svg className="repo-grid" viewBox={`-90 -90 ${WIDTH + 180} ${HEIGHT + 180}`} role="img" aria-label={label}>
+      {squares.map((s) => (
+        <rect
+          key={`${s.x}-${s.y}`}
+          x={s.x}
+          y={s.y}
+          width={SIZE}
+          height={SIZE}
+          rx={2}
+          style={
+            {
+              '--dx': `${s.dx}px`,
+              '--dy': `${s.dy}px`,
+              '--turn': `${s.turn}deg`,
+              '--delay': `${s.delay}ms`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </svg>
+  )
 }
