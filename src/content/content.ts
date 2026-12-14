@@ -31,13 +31,13 @@ export const nav = ['About', 'Projects', 'Experience', 'Research', 'Skills', 'Co
 export const hero = {
   headline: "Hi, I'm Brice. I pull scattered systems into one clear view.",
   intro:
-    "I'm a computer science student at Texas A&M, graduating in December 2027, and a remote Forward Deployed Engineer at Mouser, where I previously interned. I've also been a research assistant at A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, along with games.",
+    "I'm a computer science student at Texas A&M, graduating in December 2027, and a remote Forward Deployed Engineer at Mouser, where I previously interned. I've also been a research assistant at A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, along with games. Outside of work and school, I'm into volleyball, rock climbing, and bowling.",
   cta: 'See my projects',
   contactCta: 'Get in touch',
 }
 
 export const outsideWork =
-  'You might find me catching live jazz at an Austin club, bowling, or spending a day at a theme park with my family. I also like building side projects and games, so some of my free time still ends up at the keyboard.'
+  'You might find me playing volleyball, rock climbing, bowling, catching live jazz at an Austin club, or spending a day at a theme park with my family. I also like building side projects and games, so some of my free time still ends up at the keyboard.'
 
 export const links = {
   github: 'https://github.com/BriceOckman',
@@ -127,12 +127,13 @@ export const projects: Project[] = [
     skills: ['C#'],
   },
   {
-    id: 'load-balancer',
-    name: 'Load Balancer',
-    headline: 'Traffic routing in C++.',
-    description: 'A load balancer with dynamic scaling, a firewall and switch routing.',
-    tags: ['C++'],
-    skills: ['C++'],
+    id: 'marginalia',
+    name: 'Marginalia',
+    headline: 'Read, highlight, and study in one place.',
+    description:
+      'A desktop reading app for PDFs, web pages, and Word documents. Highlight and annotate, ask questions about what you are reading, and turn highlights into Anki flashcards, with course readings grouped into folders for pooled notes and quizzes.',
+    tags: ['Electron', 'JavaScript', 'pdf.js'],
+    skills: [],
   },
   {
     id: 'file-converter',
@@ -160,7 +161,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Languages',
     skills: [
-      ...traced('Python'), ...plain('Java'), ...traced('C++', 'C#'),
+      ...traced('Python'), ...plain('Java'), ...plain('C++'), ...traced('C#'),
       ...plain('JavaScript', 'TypeScript', 'SQL'),
     ],
   },
