@@ -195,7 +195,7 @@ export default function App() {
 
         <Section id="research" title="Research">
           <div className="paper">
-            <h3>{paper.title}</h3>
+            <h3><a href={paper.url} target="_blank" rel="noreferrer">{paper.title}</a></h3>
             <p className="venue">{paper.venue}</p>
             <p>{paper.summary}</p>
             <FederatedDiagram />
