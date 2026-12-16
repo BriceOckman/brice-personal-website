@@ -1,5 +1,5 @@
 export type SkillId =
-  | 'Python' | 'C++' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
+  | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
   | 'Tailwind' | 'Kubernetes' | 'AWS' | 'Azure' | 'PostgreSQL' | 'Supabase'
 
 export interface Role {
@@ -61,7 +61,7 @@ export const roles: Role[] = [
       'Building with FastAPI, React and PostgreSQL.',
       'Delivering through CI/CD with Kubernetes and Azure.',
     ],
-    skills: ['FastAPI', 'React', 'PostgreSQL', 'Kubernetes', 'Azure'],
+    skills: ['Python', 'TypeScript', 'SQL', 'FastAPI', 'React', 'PostgreSQL', 'Kubernetes', 'Azure'],
   },
   {
     id: 'intern',
@@ -74,7 +74,7 @@ export const roles: Role[] = [
       'Built MCP servers.',
       'Presented to a global team of 100+ people.',
     ],
-    skills: ['React', 'FastAPI'],
+    skills: ['Python', 'TypeScript', 'SQL', 'React', 'FastAPI'],
   },
   {
     id: 'research',
@@ -144,6 +144,7 @@ export const paper = {
   summary:
     'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I studied three defenses in PyTorch: differential privacy, secure aggregation and homomorphic encryption.',
   caption: 'Updates travel. Raw data stays put.',
+  url: 'https://ieeexplore.ieee.org/document/11366332',
 }
 
 const traced = (...ids: SkillId[]): Skill[] => ids.map((id) => ({ name: id, id }))
@@ -153,8 +154,8 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Languages',
     skills: [
-      ...plain('Python', 'Java'), ...plain('C++'), ...traced('C#'),
-      ...plain('JavaScript', 'TypeScript', 'SQL'),
+      ...traced('Python'), ...plain('Java', 'C++'), ...traced('C#'),
+      ...plain('JavaScript'), ...traced('TypeScript', 'SQL'),
     ],
   },
   {
