@@ -1,5 +1,5 @@
 export type SkillId =
-  | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
+  | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'Java' | 'JavaScript' | 'Docker' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
   | 'Tailwind' | 'Kubernetes' | 'AWS' | 'Azure' | 'PostgreSQL' | 'Supabase'
 
 export interface Role {
@@ -96,7 +96,7 @@ export const education: Role = {
   end: { label: 'Dec 2027', iso: '2027-12' },
   note: 'College Station',
   points: ['B.S. Computer Science'],
-  skills: [],
+  skills: ['C++', 'Java', 'JavaScript', 'Docker', 'AWS', 'Kubernetes'],
 }
 
 export const featured: Project = {
@@ -154,8 +154,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Languages',
     skills: [
-      ...traced('Python'), ...plain('Java', 'C++'), ...traced('C#'),
-      ...plain('JavaScript'), ...traced('TypeScript', 'SQL'),
+      ...traced('Python', 'Java', 'C++', 'C#', 'JavaScript', 'TypeScript', 'SQL'),
     ],
   },
   {
@@ -168,7 +167,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Infrastructure and data',
     skills: [
-      ...plain('Docker'), ...traced('Kubernetes', 'AWS', 'Azure', 'PostgreSQL', 'Supabase'),
+      ...traced('Docker', 'Kubernetes', 'AWS', 'Azure', 'PostgreSQL', 'Supabase'),
     ],
   },
 ]
@@ -176,5 +175,5 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
 export const contact = {
   heading: "Let's talk",
   text: 'Message me on LinkedIn, or look through my code on GitHub.',
-  footer: 'Brice Ockman, College Station, Texas',
+  footer: 'Brice Ockman',
 }
