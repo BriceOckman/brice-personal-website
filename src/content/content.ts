@@ -1,5 +1,5 @@
 export type SkillId =
-  | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'Java' | 'JavaScript' | 'Docker' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
+  | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'Java' | 'JavaScript' | 'Docker' | 'Node.js' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
   | 'Tailwind' | 'Kubernetes' | 'AWS' | 'Azure' | 'PostgreSQL' | 'Supabase'
 
 export interface Role {
@@ -96,7 +96,7 @@ export const education: Role = {
   end: { label: 'Dec 2027', iso: '2027-12' },
   note: 'College Station',
   points: ['B.S. Computer Science'],
-  skills: ['C++', 'Java', 'JavaScript', 'Docker', 'AWS', 'Kubernetes'],
+  skills: ['C++', 'Java', 'JavaScript', 'Node.js', 'Docker', 'AWS', 'Kubernetes'],
 }
 
 export const featured: Project = {
@@ -148,7 +148,6 @@ export const paper = {
 }
 
 const traced = (...ids: SkillId[]): Skill[] => ids.map((id) => ({ name: id, id }))
-const plain = (...names: string[]): Skill[] => names.map((name) => ({ name }))
 
 export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
@@ -160,7 +159,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: 'Frameworks',
     skills: [
-      ...traced('React', 'Next.js'), ...plain('Node.js'),
+      ...traced('React', 'Next.js', 'Node.js'),
       ...traced('FastAPI', 'Tailwind'),
     ],
   },
