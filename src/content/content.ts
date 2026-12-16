@@ -19,6 +19,7 @@ export interface Project {
   description: string
   tags: string[]
   skills: SkillId[]
+  github?: string
 }
 
 export interface Skill {
@@ -57,7 +58,7 @@ export const roles: Role[] = [
     end: { label: 'Present' },
     note: 'remote',
     points: [
-      'Working on a cloud-native analytics platform that gives visibility into $500K+ in annual software spend.',
+      'Working on a cloud-native analytics platform that gives visibility into $50K+ in annual software spend.',
       'Building with FastAPI, React and PostgreSQL.',
       'Delivering through CI/CD with Kubernetes and Azure.',
     ],
@@ -107,6 +108,7 @@ export const featured: Project = {
     'An AI education app that uses retrieval-augmented generation on Amazon Bedrock to create coding exercises from course material.',
   tags: ['Next.js', 'Amazon Bedrock', 'AWS S3', 'Tailwind'],
   skills: ['Next.js', 'AWS', 'Tailwind'],
+  github: 'https://github.com/adavidryu/programmy.ai',
 }
 
 export const projects: Project[] = [
@@ -117,6 +119,7 @@ export const projects: Project[] = [
     description: 'A dish-first iOS app with maps and a Supabase backend.',
     tags: ['SwiftUI', 'MapKit', 'Supabase'],
     skills: ['Supabase'],
+    github: 'https://github.com/adavidryu/bytez',
   },
   {
     id: 'dont-forget',

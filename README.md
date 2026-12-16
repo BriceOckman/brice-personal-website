@@ -39,8 +39,12 @@ repo: Settings → Pages → Source: **GitHub Actions**.
 The Vite `base` is set to `/brice-personal-website/` to match the project-pages
 URL: https://briceockman.github.io/brice-personal-website/
 
-## Before launch
+## Resume
 
-- [ ] Add the real resume at `public/resume.pdf` (public version, no phone
-      number). See `public/resume-README.txt`.
-- [ ] Confirm project/paper links and add screenshots if desired.
+`public/resume.pdf` is the public resume (no phone number), linked from the
+hero as view/download. Rebuild it with `docs/build_public_resume.py`
+(requires reportlab); do not copy a private resume over it.
+
+## Open
+
+- [ ] Screenshots for projects, if desired.

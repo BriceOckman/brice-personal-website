@@ -101,7 +101,15 @@ function ProjectItem({ project, match, big }: { project: Project; match: boolean
   return (
     <article id={project.id} className={className}>
       <div>
-        <h3>{project.name}</h3>
+        <h3>
+          {project.github ? (
+            <ExternalLink href={project.github} label={`${project.name} on GitHub`}>
+              {project.name}
+            </ExternalLink>
+          ) : (
+            project.name
+          )}
+        </h3>
         <UsedHere show={match} />
       </div>
       <div>
@@ -110,6 +118,13 @@ function ProjectItem({ project, match, big }: { project: Project; match: boolean
         <ul className="tags" aria-label="Built with">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
+        {project.github && (
+          <p className="project-link">
+            <ExternalLink href={project.github} label={`${project.name} on GitHub`}>
+              View on GitHub
+            </ExternalLink>
+          </p>
+        )}
       </div>
     </article>
   )
@@ -164,7 +179,12 @@ export default function App() {
               <div className="actions">
                 <a className="button" href="#projects">{hero.cta}</a>
                 <a className="button outline" href="#contact">{hero.contactCta}</a>
-                <a href="/brice-personal-website/resume.pdf">Resume</a>
+                <a href="/brice-personal-website/resume.pdf" target="_blank" rel="noreferrer">
+                  View resume
+                </a>
+                <a href="/brice-personal-website/resume.pdf" download="Brice_Ockman_Resume.pdf">
+                  Download resume
+                </a>
                 <ExternalLink href={links.github} label="Brice on GitHub">GitHub</ExternalLink>
                 <ExternalLink href={links.linkedin} label="Brice on LinkedIn">LinkedIn</ExternalLink>
               </div>
