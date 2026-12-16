@@ -9,6 +9,11 @@
   --ink: #1f1a1a;
   --muted: #5C5252;
   --maroon-hover: #3A0000;
+  /* Chart slices: a maroon lightness ramp, each at least 3:1 on --surface */
+  --chart-1: #500000;
+  --chart-2: #9E3B3B;
+  --chart-3: #B8804A;
+  --maroon-tint: #F3E4E4;
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   color-scheme: light;
 }
@@ -159,6 +164,46 @@ nav a:hover { text-decoration: underline; }
 .diagram .hub { fill: var(--maroon); }
 .diagram .hub-text { fill: #fff; }
 
+/* How I build */
+.muse-chart { padding: 24px 16px; border-radius: 10px; background: var(--surface); }
+.muse-chart-body { display: grid; gap: 32px; align-items: center; }
+.muse-donut {
+  display: block; width: min(240px, 100%); height: auto; justify-self: center; overflow: visible;
+}
+/* Slices grow from the chart center; view-box keeps the origin at the ring's center. */
+.muse-donut circle {
+  cursor: pointer; transform-box: view-box; transform-origin: 50% 50%;
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), opacity 250ms ease;
+}
+.muse-donut circle.is-active { transform: scale(1.06); }
+.muse-donut .is-dimmed { opacity: 0.4; }
+.muse-donut text { text-anchor: middle; font-variant-numeric: tabular-nums; }
+.muse-donut-value { font: 700 40px var(--display); letter-spacing: -0.02em; fill: var(--ink); }
+.muse-donut-label { font-size: 14px; fill: var(--muted); }
+.muse-legend { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.muse-legend th, .muse-legend td { padding: 12px 8px; text-align: right; }
+.muse-legend th:first-child { padding-left: 12px; text-align: left; }
+.muse-legend thead th { padding-top: 0; color: var(--muted); font-size: 0.9375rem; }
+.muse-legend tbody tr {
+  border-top: 1px solid var(--line); cursor: pointer;
+  transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+.muse-legend tbody tr:focus-visible { outline: 3px solid var(--maroon); outline-offset: -3px; }
+.muse-legend tbody th { font-weight: 400; }
+.muse-legend tfoot tr { border-top: 2px solid var(--ink); font-weight: 700; }
+.muse-legend tbody tr.is-active { background: var(--maroon-tint); box-shadow: inset 3px 0 var(--maroon); }
+.muse-key { display: flex; align-items: baseline; gap: 12px; }
+.muse-name { display: inline-flex; flex-direction: column; transition: color 250ms ease, font-weight 250ms ease; }
+/* Hidden bold copy reserves the bold width, so highlighting a row never shifts the columns. */
+.muse-name::after {
+  content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 700;
+}
+.muse-legend tr.is-active .muse-name { color: var(--maroon); font-weight: 700; }
+.muse-swatch { flex: none; width: 14px; height: 14px; border-radius: 2px; transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .muse-donut circle, .muse-legend tbody tr, .muse-name { transition: none; }
+}
+
 /* Skills */
 .skill-group { display: grid; gap: 16px; padding-block: 24px; border-bottom: 1px solid var(--line); }
 .skill-group h3 { font-size: 1.125rem; }
@@ -180,6 +225,9 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .wrap { width: min(1080px, 100% - 96px); }
   .menu-button { display: none; }
   nav, nav.open { display: flex; flex-wrap: wrap; gap: 24px; width: auto; }
+  .muse-chart { padding: 32px; }
+  .muse-legend th, .muse-legend td { padding-inline: 12px; }
+  .muse-chart-body { grid-template-columns: 240px 1fr; gap: 48px; }
 }
 
 @media (min-width: 960px) {
