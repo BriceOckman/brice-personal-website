@@ -140,6 +140,12 @@ export const projects: Project[] = [
   },
 ]
 
+export const howIBuild = {
+  heading: 'How I build',
+  intro:
+    "Most of my coding happens by directing AI agents — spec'ing, grilling designs, and reviewing output. This is where that time went.",
+}
+
 export const paper = {
   title:
     'A Unified Lightweight Benchmark for Privacy-Preserving Federated Learning in Cyber-Physical Systems',

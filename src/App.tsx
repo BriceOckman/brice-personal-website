@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  about, contact, outsideWork, education, featured, hero, links, nav, paper,
+  about, contact, outsideWork, education, featured, hero, howIBuild, links, nav, paper,
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
+import MuseTimeChart from './components/MuseTimeChart'
 
 interface Usage {
   id: string
@@ -203,6 +204,11 @@ export default function App() {
           {projects.map((project) => (
             <ProjectItem key={project.id} project={project} match={matches(project.skills)} />
           ))}
+        </Section>
+
+        <Section id="how-i-build" title={howIBuild.heading}>
+          <p>{howIBuild.intro}</p>
+          <MuseTimeChart />
         </Section>
 
         <Section id="experience" title="Experience">

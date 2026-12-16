@@ -1,0 +1,129 @@
+import { useState, type PointerEvent } from 'react'
+import { museTime, type MuseTimeSnapshot } from '../data/museTime'
+
+/** Slice colors live in global.css (--chart-*) so the palette stays in the design tokens. */
+const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
+
+const SIZE = 200
+const RADIUS = 76
+const STROKE = 36
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
+/** Gap between slices, in SVG units along the ring, so adjacent slices never touch. */
+const GAP = 3
+
+const hours = (value: number) => value.toFixed(1)
+
+function summary({ totalHours, prompts, slices }: MuseTimeSnapshot) {
+  const parts = slices.map((s) => `${s.label} ${hours(s.hours)} hours (${s.percent}%)`)
+  return `Donut chart: ${hours(totalHours)} hours of active time across ${prompts} prompts. ${parts.join(', ')}.`
+}
+
+export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnapshot }) {
+  const [active, setActive] = useState<string | null>(null)
+
+  // Mouse hovers highlight; a tap toggles, since touch has no hover.
+  const hover = (id: string | null) => (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') setActive(id)
+  }
+  const tap = (id: string) => () => setActive((current) => (current === id ? null : id))
+
+  // Normalise in case a snapshot's rounded percentages don't sum to exactly 100.
+  const percentTotal = data.slices.reduce((sum, s) => sum + s.percent, 0) || 1
+  let start = 0
+  const arcs = data.slices.map((slice, i) => {
+    const length = (slice.percent / percentTotal) * CIRCUMFERENCE
+    const arc = {
+      slice,
+      color: PALETTE[i % PALETTE.length],
+      dash: `${Math.max(length - GAP, 0)} ${CIRCUMFERENCE}`,
+      offset: -(start + GAP / 2),
+    }
+    start += length
+    return arc
+  })
+
+  const focus = data.slices.find((s) => s.id === active)
+  const stateClass = (id: string) =>
+    active === null ? undefined : active === id ? 'is-active' : 'is-dimmed'
+
+  return (
+    <figure className="muse-chart">
+      <div className="muse-chart-body">
+        <svg
+          className="muse-donut"
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          role="img"
+          aria-label={summary(data)}
+        >
+          <g transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
+            {arcs.map(({ slice, color, dash, offset }) => (
+              <circle
+                key={slice.id}
+                className={stateClass(slice.id)}
+                cx={SIZE / 2}
+                cy={SIZE / 2}
+                r={RADIUS}
+                fill="none"
+                stroke={color}
+                strokeWidth={STROKE}
+                strokeDasharray={dash}
+                strokeDashoffset={offset}
+                onPointerEnter={hover(slice.id)}
+                onPointerLeave={hover(null)}
+                onClick={tap(slice.id)}
+              />
+            ))}
+          </g>
+          <text className="muse-donut-value" x={SIZE / 2} y={SIZE / 2 + 4}>
+            {hours(focus ? focus.hours : data.totalHours)}h
+          </text>
+          <text className="muse-donut-label" x={SIZE / 2} y={SIZE / 2 + 28}>
+            {focus ? `${focus.percent}% of time` : `${data.prompts} prompts`}
+          </text>
+        </svg>
+
+        <table className="muse-legend">
+          <thead>
+            <tr>
+              <th scope="col">Work</th>
+              <th scope="col">Hours</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {arcs.map(({ slice, color }) => (
+              <tr
+                key={slice.id}
+                className={stateClass(slice.id)}
+                onPointerEnter={hover(slice.id)}
+                onPointerLeave={hover(null)}
+                onClick={tap(slice.id)}
+              >
+                <th scope="row">
+                  <span className="muse-key">
+                    <span className="muse-swatch" style={{ background: color }} aria-hidden="true" />
+                    {slice.label}
+                  </span>
+                </th>
+                <td>{hours(slice.hours)}</td>
+                <td>{slice.percent}%</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td>{hours(data.totalHours)}</td>
+              <td>100%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <figcaption>
+        Active time directing and reviewing Muse on engineering work, estimated from prompt
+        sessions, {data.period}. Updated <time dateTime={data.updated.iso}>{data.updated.label}</time>.
+      </figcaption>
+    </figure>
+  )
+}
