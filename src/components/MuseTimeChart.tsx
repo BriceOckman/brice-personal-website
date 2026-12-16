@@ -1,11 +1,11 @@
-import { useState, type PointerEvent } from 'react'
+import { useState, type FocusEvent, type PointerEvent } from 'react'
 import { museTime, type MuseTimeSnapshot } from '../data/museTime'
 
 /** Slice colors live in global.css (--chart-*) so the palette stays in the design tokens. */
 const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
 
 const SIZE = 200
-const RADIUS = 76
+const RADIUS = 74
 const STROKE = 36
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 /** Gap between slices, in SVG units along the ring, so adjacent slices never touch. */
@@ -19,13 +19,31 @@ function summary({ totalHours, prompts, slices }: MuseTimeSnapshot) {
 }
 
 export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnapshot }) {
-  const [active, setActive] = useState<string | null>(null)
+  // Slices and legend rows share one highlight. A mouse highlights while hovering and
+  // resets on leave; keyboard focus and touch taps (which have no hover) set `selected`.
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const active = hovered ?? selected
 
-  // Mouse hovers highlight; a tap toggles, since touch has no hover.
-  const hover = (id: string | null) => (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') setActive(id)
-  }
-  const tap = (id: string) => () => setActive((current) => (current === id ? null : id))
+  const pointerHandlers = (id: string) => ({
+    onPointerEnter: (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') setHovered(id)
+    },
+    onPointerLeave: (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') setHovered(null)
+    },
+    onPointerUp: (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') setSelected((current) => (current === id ? null : id))
+    },
+  })
+
+  const focusHandlers = (id: string) => ({
+    // Only keyboard focus highlights, so a mouse click doesn't leave a row stuck on.
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      if (event.currentTarget.matches(':focus-visible')) setSelected(id)
+    },
+    onBlur: () => setSelected((current) => (current === id ? null : current)),
+  })
 
   // Normalise in case a snapshot's rounded percentages don't sum to exactly 100.
   const percentTotal = data.slices.reduce((sum, s) => sum + s.percent, 0) || 1
@@ -68,9 +86,7 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
                 strokeWidth={STROKE}
                 strokeDasharray={dash}
                 strokeDashoffset={offset}
-                onPointerEnter={hover(slice.id)}
-                onPointerLeave={hover(null)}
-                onClick={tap(slice.id)}
+                {...pointerHandlers(slice.id)}
               />
             ))}
           </g>
@@ -95,14 +111,14 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
               <tr
                 key={slice.id}
                 className={stateClass(slice.id)}
-                onPointerEnter={hover(slice.id)}
-                onPointerLeave={hover(null)}
-                onClick={tap(slice.id)}
+                tabIndex={0}
+                {...pointerHandlers(slice.id)}
+                {...focusHandlers(slice.id)}
               >
                 <th scope="row">
                   <span className="muse-key">
                     <span className="muse-swatch" style={{ background: color }} aria-hidden="true" />
-                    {slice.label}
+                    <span className="muse-name" data-label={slice.label}>{slice.label}</span>
                   </span>
                 </th>
                 <td>{hours(slice.hours)}</td>
