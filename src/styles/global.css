@@ -176,6 +176,11 @@ nav a:hover { text-decoration: underline; }
   transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), opacity 250ms ease;
 }
 .muse-donut circle.is-active { transform: scale(1.06); }
+/* Only the static hit layer takes the pointer. The scaling slices and the center
+   readout (whose width changes with the highlight) never do, so what is under a
+   resting pointer can't change when the highlight does. */
+.muse-donut .muse-slice, .muse-donut text { pointer-events: none; }
+.muse-donut .muse-hit { pointer-events: stroke; }
 .muse-donut .is-dimmed { opacity: 0.4; }
 .muse-donut text { text-anchor: middle; font-variant-numeric: tabular-nums; }
 .muse-donut-value { font: 700 40px var(--display); letter-spacing: -0.02em; fill: var(--ink); }

@@ -77,12 +77,29 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
             {arcs.map(({ slice, color, dash, offset }) => (
               <circle
                 key={slice.id}
-                className={stateClass(slice.id)}
+                className={['muse-slice', stateClass(slice.id)].filter(Boolean).join(' ')}
                 cx={SIZE / 2}
                 cy={SIZE / 2}
                 r={RADIUS}
                 fill="none"
                 stroke={color}
+                strokeWidth={STROKE}
+                strokeDasharray={dash}
+                strokeDashoffset={offset}
+              />
+            ))}
+            {/* Hit areas: invisible, never scaled copies of the slices that own the pointer.
+                Hovering the visible slice scales it, so if it took the pointer itself its
+                edge could move past a resting pointer and flicker the highlight on and off. */}
+            {arcs.map(({ slice, dash, offset }) => (
+              <circle
+                key={slice.id}
+                className="muse-hit"
+                cx={SIZE / 2}
+                cy={SIZE / 2}
+                r={RADIUS}
+                fill="none"
+                stroke="transparent"
                 strokeWidth={STROKE}
                 strokeDasharray={dash}
                 strokeDashoffset={offset}
