@@ -191,7 +191,6 @@ export default function App() {
                 <a href="/brice-personal-website/resume.pdf" target="_blank" rel="noreferrer">
                   View resume
                 </a>
-                <SocialLinks order={['github', 'linkedin', 'mail']} />
               </div>
             </div>
           </div>

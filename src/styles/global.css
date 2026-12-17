@@ -220,7 +220,7 @@ nav a:hover { text-decoration: underline; }
 .skill-group button[aria-pressed='true'] { background: var(--maroon); color: #fff; }
 .used-in { margin-top: 24px; min-height: 1.6em; }
 
-/* Social icon links (hero actions and Contact) */
+/* Social icon links (Contact) */
 /* The negative start margin pulls the first circle left by its padding, so the icon
    itself lines up with the text column when the group starts a line. */
 .social-links {
@@ -228,10 +228,9 @@ nav a:hover { text-decoration: underline; }
   margin: 0 0 0 -12px; padding: 0; list-style: none;
 }
 .contact-links { margin-bottom: 16px; }
-/* .actions a sets a 48px min-height for the text links; the icons stay 44px circles. */
-.actions .social-link, .social-link {
+.social-link {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   color: var(--muted); text-decoration: none;
   transition: color 200ms ease, background-color 200ms ease;
 }
