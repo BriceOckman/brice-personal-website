@@ -4,6 +4,7 @@ import {
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
 import MuseTimeChart from './components/MuseTimeChart'
+import { TypedHeadline, useReveal } from './motion'
 
 interface Usage {
   id: string
@@ -65,8 +66,14 @@ function Header() {
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const reveal = useReveal<HTMLElement>()
   return (
-    <section id={id} className="section wrap" aria-labelledby={`${id}-title`}>
+    <section
+      ref={reveal.ref}
+      id={id}
+      className={`section wrap ${reveal.className}`}
+      aria-labelledby={`${id}-title`}
+    >
       <h2 id={`${id}-title`}>{title}</h2>
       <div>{children}</div>
     </section>
@@ -175,7 +182,7 @@ export default function App() {
               />
             </figure>
             <div>
-              <h1>{hero.headline}</h1>
+              <TypedHeadline text={hero.headline} />
               <p className="intro">{hero.intro}</p>
               <div className="actions">
                 <a className="button" href="#projects">{hero.cta}</a>
