@@ -219,11 +219,23 @@ nav a:hover { text-decoration: underline; }
 }
 .skill-group button[aria-pressed='true'] { background: var(--maroon); color: #fff; }
 .used-in { margin-top: 24px; min-height: 1.6em; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 16px 32px; }
-.contact-links a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  overflow-wrap: anywhere;
+
+/* Social icon links (Contact) */
+/* The negative start margin pulls the first circle left by its padding, so the icon
+   itself lines up with the text column when the group starts a line. */
+.social-links {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin: 0 0 0 -12px; padding: 0; list-style: none;
 }
+.contact-links { margin-bottom: 16px; }
+.social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  color: var(--muted); text-decoration: none;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.social-link:hover, .social-link:focus-visible { color: var(--maroon); background: var(--maroon-tint); }
+.social-link .icon { width: 20px; height: 20px; }
 footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); }
 
 @media (min-width: 640px) {
