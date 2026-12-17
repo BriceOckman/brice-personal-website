@@ -182,6 +182,6 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
 
 export const contact = {
   heading: "Let's talk",
-  text: 'Message me on LinkedIn, or look through my code on GitHub.',
+  text: 'Reach out through email, message me on LinkedIn, or look through my code on GitHub.',
   footer: 'Brice Ockman',
 }
