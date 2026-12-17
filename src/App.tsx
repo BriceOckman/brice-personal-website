@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  about, contact, outsideWork, education, featured, hero, howIBuild, links, nav, paper,
+  about, contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
 import MuseTimeChart from './components/MuseTimeChart'
+import SocialLinks from './components/SocialLinks'
 import { TypedHeadline, useReveal } from './motion'
 
 interface Usage {
@@ -193,8 +194,7 @@ export default function App() {
                 <a href="/brice-personal-website/resume.pdf" download="Brice_Ockman_Resume.pdf">
                   Download resume
                 </a>
-                <ExternalLink href={links.github} label="Brice on GitHub">GitHub</ExternalLink>
-                <ExternalLink href={links.linkedin} label="Brice on LinkedIn">LinkedIn</ExternalLink>
+                <SocialLinks order={['github', 'linkedin', 'mail']} />
               </div>
             </div>
           </div>
@@ -276,15 +276,7 @@ export default function App() {
 
         <Section id="contact" title={contact.heading}>
           <p>{contact.text}</p>
-          <p className="contact-links">
-            <a href="mailto:brice.ockman@gmail.com">brice.ockman@gmail.com</a>
-            <ExternalLink href={links.linkedin} label="Brice on LinkedIn, linkedin.com/in/briceockman">
-              linkedin.com/in/briceockman
-            </ExternalLink>
-            <ExternalLink href={links.github} label="Brice on GitHub, github.com/BriceOckman">
-              github.com/BriceOckman
-            </ExternalLink>
-          </p>
+          <SocialLinks order={['mail', 'linkedin', 'github']} className="contact-links" />
         </Section>
       </main>
 
