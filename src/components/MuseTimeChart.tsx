@@ -154,8 +154,9 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
       </div>
 
       <figcaption>
-        Active time directing and reviewing Muse on engineering work, estimated from prompt
-        sessions, {data.period}. Updated <time dateTime={data.updated.iso}>{data.updated.label}</time>.
+        The chart shows active time I spent directing and reviewing the AI agent Muse on
+        engineering work in {data.period}. The hours are estimated from prompt sessions.
+        Updated <time dateTime={data.updated.iso}>{data.updated.label}</time>.
       </figcaption>
     </figure>
   )

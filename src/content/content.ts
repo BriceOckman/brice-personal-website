@@ -32,13 +32,13 @@ export const nav = ['About', 'Projects', 'Experience', 'Research', 'Skills', 'Co
 export const hero = {
   headline: "Howdy, I'm Brice.",
   intro:
-    "I'm a computer science student at Texas A&M, graduating in December 2027, and a remote Forward Deployed Engineer at Mouser, where I previously interned. I've also been a research assistant at A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, along with games. Outside of work and school, I'm into volleyball, rock climbing, and bowling.",
+    "I study computer science at Texas A&M and graduate in December 2027. I work remotely as a Forward Deployed Engineer at Mouser, where I interned before. I was a research assistant at Texas A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, and I make games. Outside of work and school, I like volleyball, rock climbing, and bowling.",
   cta: 'See my projects',
   contactCta: 'Get in touch',
 }
 
 export const outsideWork =
-  'You might find me playing volleyball, rock climbing, bowling, catching live jazz at an Austin club, or spending a day at a theme park with my family. I also like building side projects and games, so some of my free time still ends up at the keyboard.'
+  'I play volleyball, rock climb, and bowl. I also listen to live jazz at a club in Austin, and sometimes I spend a day at a theme park with my family. I like building side projects and games, so I still spend some of my free time coding.'
 
 export const links = {
   github: 'https://github.com/BriceOckman',
@@ -46,8 +46,8 @@ export const links = {
 }
 
 export const about = [
-  "I'm studying computer science at Texas A&M in College Station and working remotely as a Forward Deployed Engineer at Mouser. My work runs from React interfaces and FastAPI services to Kubernetes and Azure.",
-  'In 2025 I researched privacy in federated learning, which led to a co-authored paper at IEEE CCNC 2026. In 2026 I joined Mouser as an intern and built a dashboard that about 25 engineers adopted.',
+  'I study computer science at Texas A&M in College Station. I also work remotely as a Forward Deployed Engineer at Mouser. I work with React interfaces, FastAPI services, Kubernetes, and Azure.',
+  'In 2025 I researched privacy in federated learning. That research led to a co-authored paper at IEEE CCNC 2026. In 2026 I joined Mouser as an intern and built a dashboard that about 25 engineers adopted.',
 ]
 
 export const roles: Role[] = [
@@ -59,8 +59,8 @@ export const roles: Role[] = [
     note: 'remote',
     points: [
       'Built the tool that answers \'what are we spending on AI, and is it working?\' across the entire org.',
-      'Building with FastAPI, React and PostgreSQL.',
-      'Delivering through CI/CD with Kubernetes and Azure.',
+      'I build with FastAPI, React and PostgreSQL.',
+      'I deliver through CI/CD with Kubernetes and Azure.',
     ],
     skills: ['Python', 'TypeScript', 'SQL', 'FastAPI', 'React', 'PostgreSQL', 'Kubernetes', 'Azure'],
   },
@@ -70,10 +70,10 @@ export const roles: Role[] = [
     start: { label: 'Jun', iso: '2026-06' },
     end: { label: 'Aug 2026', iso: '2026-08' },
     points: [
-      'Built a React and FastAPI dashboard unifying 150+ GitLab repositories.',
-      'Saw it adopted by about 25 engineers.',
-      'Built MCP servers.',
-      'Presented to a global team of 100+ people.',
+      'I built a React and FastAPI dashboard that brings 150+ GitLab repositories into one view.',
+      'About 25 engineers adopted it.',
+      'I built Model Context Protocol (MCP) servers.',
+      'I presented to a global team of 100+ people.',
     ],
     skills: ['Python', 'TypeScript', 'SQL', 'React', 'FastAPI'],
   },
@@ -83,8 +83,8 @@ export const roles: Role[] = [
     start: { label: 'May', iso: '2025-05' },
     end: { label: 'Aug 2025', iso: '2025-08' },
     points: [
-      'Studied privacy in federated learning: differential privacy, secure aggregation and homomorphic encryption.',
-      'Worked in PyTorch and co-authored an IEEE CCNC 2026 paper.',
+      'I studied privacy defenses for federated learning: differential privacy, secure aggregation and homomorphic encryption.',
+      'I worked in PyTorch. I co-authored an IEEE CCNC 2026 paper.',
     ],
     skills: [],
   },
@@ -96,7 +96,7 @@ export const education: Role = {
   start: { label: 'Aug 2023', iso: '2023-08' },
   end: { label: 'Dec 2027', iso: '2027-12' },
   note: 'College Station',
-  points: ['B.S. Computer Science'],
+  points: ['Bachelor of Science in Computer Science'],
   skills: ['C++', 'Java', 'JavaScript', 'Node.js', 'Docker', 'AWS', 'Kubernetes'],
 }
 
@@ -105,7 +105,7 @@ export const featured: Project = {
   name: 'Programmy',
   headline: 'Coding practice made from your course PDFs.',
   description:
-    'An AI education app that uses retrieval-augmented generation on Amazon Bedrock to create coding exercises from course material.',
+    'Programmy is an AI education app. It uses retrieval-augmented generation on Amazon Bedrock to create coding exercises from course material.',
   tags: ['Next.js', 'Amazon Bedrock', 'AWS S3', 'Tailwind'],
   skills: ['Next.js', 'AWS', 'Tailwind'],
   github: 'https://github.com/adavidryu/programmy.ai',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     id: 'bytez',
     name: 'Bytez',
     headline: 'Find the dish first.',
-    description: 'A dish-first iOS app with maps and a Supabase backend.',
+    description: 'Bytez is a dish-first iOS app. It has maps and a Supabase backend.',
     tags: ['SwiftUI', 'MapKit', 'Supabase'],
     skills: ['Supabase'],
     github: 'https://github.com/adavidryu/bytez',
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     id: 'dont-forget',
     name: "Don't Forget to Remember",
     headline: 'A game built by a team of seven.',
-    description: 'Made in Godot with C#.',
+    description: "It's made in Godot with C#.",
     tags: ['Godot', 'C#'],
     skills: ['C#'],
   },
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     name: 'Marginalia',
     headline: 'Read, highlight, and study in one place.',
     description:
-      'A desktop reading app for PDFs, web pages, and Word documents. Highlight and annotate, ask questions about what you are reading, and turn highlights into Anki flashcards, with course readings grouped into folders for pooled notes and quizzes.',
+      "Marginalia is a desktop reading app for PDFs, web pages, and Word documents. You can highlight and annotate, ask questions about what you're reading, and turn highlights into Anki flashcards. You can also group course readings into folders, and each folder pools its notes and quizzes.",
     tags: ['Electron', 'JavaScript', 'pdf.js'],
     skills: [],
   },
@@ -143,16 +143,16 @@ export const projects: Project[] = [
 export const howIBuild = {
   heading: 'How I build',
   intro:
-    "Most of my coding happens by directing AI agents — spec'ing, grilling designs, and reviewing output. This is where that time went.",
+    'I do most of my coding by directing AI agents. I write specs, challenge their designs, and review their output. The chart shows where that time went.',
 }
 
 export const paper = {
   title:
     'A Unified Lightweight Benchmark for Privacy-Preserving Federated Learning in Cyber-Physical Systems',
-  venue: 'Co-authored. IEEE CCNC 2026.',
+  venue: 'I co-authored this IEEE CCNC 2026 paper.',
   summary:
-    'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I studied three defenses in PyTorch: differential privacy, secure aggregation and homomorphic encryption.',
-  caption: 'Updates travel. Raw data stays put.',
+    'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I used PyTorch to study three defenses: differential privacy, secure aggregation and homomorphic encryption.',
+  caption: 'Devices send model updates to the aggregator. Raw data stays on each device.',
   url: 'https://ieeexplore.ieee.org/document/11366332',
 }
 
@@ -182,6 +182,6 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
 
 export const contact = {
   heading: "Let's talk",
-  text: 'Reach out through email, message me on LinkedIn, or look through my code on GitHub.',
+  text: 'Email me, message me on LinkedIn, or look through my code on GitHub.',
   footer: 'Brice Ockman',
 }
