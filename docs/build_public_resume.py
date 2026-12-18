@@ -92,7 +92,8 @@ heading('EXPERIENCE')
 entry('Mouser', 'Nov 2026 \u2013 Present', 'Forward Deployed Engineer', 'Remote')
 bullets([
     'Lead development of a cloud-native analytics platform (FastAPI, React, PostgreSQL, Kubernetes, Azure) '
-    'providing visibility into <b>$50K+</b> in annual software spend for licensing and budgeting decisions.',
+    'the tool that answers \'what are we spending on AI, and is it working?\' across the entire org, '
+    'for licensing and budgeting decisions.',
     'Built CI/CD pipelines, database migrations, automated testing, and containerized deployments, '
     'increasing release velocity by approximately <b>60%</b> while reducing deployment risk.',
     'Partner with executives, engineering leadership, and platform teams on technical and product strategy, '

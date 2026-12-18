@@ -58,7 +58,7 @@ export const roles: Role[] = [
     end: { label: 'Present' },
     note: 'remote',
     points: [
-      'Working on a cloud-native analytics platform that gives visibility into $50K+ in annual software spend.',
+      'Built the tool that answers \'what are we spending on AI, and is it working?\' across the entire org.',
       'Building with FastAPI, React and PostgreSQL.',
       'Delivering through CI/CD with Kubernetes and Azure.',
     ],
