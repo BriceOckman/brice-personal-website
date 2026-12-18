@@ -232,7 +232,7 @@ export default function App() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <p>Select a skill to see where I’ve used it.</p>
+          <p>Select a skill to see where I've used it.</p>
           {skillGroups.map(({ group, skills }) => (
             <div className="skill-group" key={group}>
               <h3>{group}</h3>
