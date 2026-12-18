@@ -25,12 +25,12 @@ export interface MuseTimeSnapshot {
 
 export const museTime: MuseTimeSnapshot = {
   period: 'Oct–Dec 2026',
-  updated: { label: 'Dec 17, 2026', iso: '2026-12-17' },
-  totalHours: 11.2,
-  prompts: 271,
+  updated: { label: 'Dec 18, 2026', iso: '2026-12-18' },
+  totalHours: 14.8,
+  prompts: 343,
   slices: [
-    { id: 'pomo-buddy', label: 'Pomo-buddy', hours: 5.0, percent: 45 },
-    { id: 'personal-website', label: 'Personal website', hours: 3.8, percent: 33 },
-    { id: 'coursework', label: 'Coursework & learning', hours: 2.4, percent: 22 },
+    { id: 'personal-website', label: 'Personal website', hours: 6.2, percent: 42 },
+    { id: 'pomo-buddy', label: 'Pomo-buddy', hours: 5.4, percent: 37 },
+    { id: 'coursework', label: 'Coursework & learning', hours: 3.2, percent: 21 },
   ],
 }
