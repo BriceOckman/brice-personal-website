@@ -70,8 +70,8 @@ export const roles: Role[] = [
     start: { label: 'Jun', iso: '2026-06' },
     end: { label: 'Aug 2026', iso: '2026-08' },
     points: [
-      'I built a React and FastAPI dashboard that brings 150+ GitLab repositories into one view.',
-      'About 25 engineers adopted it.',
+      'I built a React and FastAPI dashboard that brings 150+ GitLab repositories into one view. About 25 engineers adopted it, roughly a quarter to half of the engineers it was built for.',
+      'It is still in use today.',
       'I built Model Context Protocol (MCP) servers.',
       'I presented to a global team of 100+ people.',
     ],

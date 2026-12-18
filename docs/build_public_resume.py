@@ -103,8 +103,9 @@ bullets([
 entry('Mouser', 'Jun 2026 \u2013 Aug 2026', 'Software Engineer Intern', 'Mansfield, TX', before=4)
 bullets([
     'Built and shipped a React + FastAPI developer dashboard unifying <b>150+</b> GitLab repositories '
-    '(team ownership, deployment links, live health/version status), adopted by <b>~25 engineers</b> '
-    'in place of manual lookups across GitLab, ownership pages, and ArgoCD.',
+    '(team ownership, deployment links, live health/version status), adopted by '
+    '<b>25\u201350% of its target engineering users (~25 engineers)</b> in place of manual lookups '
+    'across GitLab, ownership pages, and ArgoCD; still in use today.',
     'Designed backend polling with exponential backoff and in-app caching to cut redundant GitLab/ArgoCD '
     'API calls; exposed dashboard data through API endpoints and MCP servers for programmatic access.',
     'Owned the project end-to-end as sole developer, containerizing with Docker/Podman and deploying to '
