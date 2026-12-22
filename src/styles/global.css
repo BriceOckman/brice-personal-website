@@ -194,7 +194,7 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 }
 .outside-work { margin-bottom: 12px; }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html.smooth-scroll { scroll-behavior: smooth; }
 }
 
 /* Sections */
