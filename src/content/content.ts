@@ -3,13 +3,16 @@ export type SkillId =
   | 'Tailwind' | 'Playwright' | 'Kubernetes' | 'AWS' | 'Azure' | 'Google Cloud' | 'PostgreSQL' | 'Supabase' | 'GitHub Actions'
   | 'Claude Code' | 'Codex review' | 'Agent skills' | 'CI guardrails'
 
+/** A bullet, either plain text or a sentence with one link inside it. */
+export type Point = string | { before: string; link: { label: string; url: string }; after: string }
+
 export interface Role {
   id: string
   title: string
   start: { label: string; iso: string }
   end: { label: string; iso?: string }
   note?: string
-  points: string[]
+  points: Point[]
   skills: SkillId[]
 }
 
@@ -47,6 +50,8 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/briceockman',
 }
 
+const paperUrl = 'https://ieeexplore.ieee.org/document/11366332'
+
 export const roles: Role[] = [
   {
     id: 'fde',
@@ -80,8 +85,13 @@ export const roles: Role[] = [
     start: { label: 'May', iso: '2025-05' },
     end: { label: 'Aug 2025', iso: '2025-08' },
     points: [
-      'I studied privacy defenses for federated learning: differential privacy, secure aggregation and homomorphic encryption.',
-      'I worked in PyTorch. The research led to an IEEE CCNC 2026 paper that I co-authored.',
+      'I benchmarked three privacy methods for federated learning: client-side differential privacy (DP-SGD with Opacus), secure aggregation and homomorphic encryption (TenSEAL).',
+      'I worked in PyTorch with the Fashion-MNIST dataset.',
+      {
+        before: 'The research led to an ',
+        link: { label: 'IEEE CCNC 2026 paper', url: paperUrl },
+        after: ' that I co-authored.',
+      },
     ],
     skills: [],
   },
@@ -102,7 +112,7 @@ export const featured: Project = {
   name: 'Pomo-buddy',
   headline: 'Track time, raise a buddy.',
   description:
-    "Pomo-buddy is a web app for tracking time and building habits. You can use a preset or custom timer, or log the time afterward. The minutes you track become experience points for an AI-generated buddy. Meeting weekly goals builds streaks, and friends can see each other's buddies. Without an invite, you can only get as far as the Google sign-in page.",
+    "Pomo-buddy is a web app for tracking time and building habits. You can run a preset or custom timer, or log the time afterward. The minutes you track become experience points for an AI-generated buddy. You build streaks by meeting weekly goals. Friends can see each other's buddies. The app is live, but you need an invite to get past the Google sign-in page.",
   tags: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'Docker', 'Google Cloud Run'],
   skills: [
     'Python', 'TypeScript', 'SQL', 'React', 'FastAPI', 'Tailwind', 'Playwright', 'Docker', 'Google Cloud', 'PostgreSQL',
@@ -202,8 +212,8 @@ export const paper = {
     'A Unified Lightweight Benchmark for Privacy-Preserving Federated Learning in Cyber-Physical Systems',
   venue: 'I co-authored this IEEE CCNC 2026 paper.',
   summary:
-    'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I used PyTorch to study three defenses: differential privacy, secure aggregation and homomorphic encryption.',
-  url: 'https://ieeexplore.ieee.org/document/11366332',
+    'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I studied three privacy methods: differential privacy, secure aggregation and homomorphic encryption. I used Fashion-MNIST, a dataset of clothing images.',
+  url: paperUrl,
 }
 
 /** The interactive diagram under the paper. It shows how each method works, not the paper's results. */

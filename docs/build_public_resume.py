@@ -115,9 +115,8 @@ bullets([
 entry('Texas A&amp;M University', 'May 2025 \u2013 Aug 2025', 'Undergraduate Research Assistant',
       'College Station, TX', before=4)
 bullets([
-    'Benchmarked privacy-enhancing methods for federated learning (differential privacy, secure aggregation, '
-    'homomorphic encryption) in PyTorch on MNIST; secure aggregation cut communication overhead by '
-    '<b>25%</b> while maintaining model accuracy.',
+    'Benchmarked client-side differential privacy (DP-SGD with Opacus), secure aggregation, and homomorphic '
+    'encryption (TenSEAL) for federated learning on Fashion-MNIST in PyTorch.',
     'Co-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
     '<u>IEEE CCNC 2026 paper</u></link> on privacy-preserving federated learning in cyber-physical systems.',
 ])
@@ -138,11 +137,11 @@ def project(title, items):
 
 project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
-    'Built and operate a full-stack time-tracking app with gamified AI-generated companions: '
-    'Google sign-in with server-side sessions, session-based XP/levels computed from source data, '
-    'and friend leaderboards; live in production with real users.',
-    'Engineered AI image generation with per-account spend caps, CI with 340+ unit tests and a '
-    '125-test Playwright end-to-end suite, and automated deploys via GitHub Actions to Cloud Run.',
+    'Built and run an invite-only, full-stack time tracker with real users in production. It has Google sign-in '
+    'with server-side sessions, friend leaderboards, and AI-generated buddies with session-based XP and levels '
+    'computed from source data.',
+    'Built AI image generation with per-account spend caps. Set up CI with 340+ unit tests and 125 Playwright '
+    'end-to-end tests, and automated deploys to Cloud Run with GitHub Actions.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
