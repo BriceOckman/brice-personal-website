@@ -42,12 +42,41 @@
     --maroon-tint: #3B1B1B;
     color-scheme: dark;
   }
-  :root[data-theme='dark'] ::selection { background: var(--maroon-fill); color: #fff; }
+  :root[data-theme='dark'] ::selection { background: var(--maroon); color: var(--bg); fill: var(--bg); }
 }
 
-/* Theme toggle cross-fade; theme.ts skips it for reduced motion. */
-::view-transition { pointer-events: none; }
-::view-transition-group(root) { animation-duration: 200ms; }
+/* High-contrast modes repaint HTML but not SVG, so the chart and diagram take the system colors here. */
+@media (forced-colors: active) {
+  :root[data-theme] { --ink: CanvasText; --muted: CanvasText; --maroon: CanvasText; --bg: Canvas; }
+}
+
+/* Registering the colors lets a theme change fade the variables themselves, so every
+   surface moves together. JS adds .motion after the first theme is set, so loading never fades. */
+@property --maroon { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-hover { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-fill-hover { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --headshot-offset { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --surface { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-1 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-2 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-3 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion {
+    transition-duration: 200ms;
+    transition-property: --maroon, --maroon-hover, --maroon-fill, --maroon-fill-hover, --maroon-tint,
+      --headshot-offset, --bg, --surface, --line, --ink, --muted, --chart-1, --chart-2, --chart-3;
+  }
+}
+
+.theme-fading :is(.project, .social-link, .theme-toggle, .muse-legend tbody tr, .muse-name) {
+  transition: none;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -87,8 +116,8 @@ section[id] { scroll-margin-top: 96px; }
 /* Header */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; padding-block: 24px;
-  position: relative;
+  padding-block: 24px; position: relative;
+  reading-flow: flex-visual;
 }
 .brand { font: 700 1.25rem var(--display); text-decoration: none; margin-right: auto; }
 .menu-button, .skill-group button {
@@ -98,6 +127,7 @@ section[id] { scroll-margin-top: 96px; }
   font: inherit; cursor: pointer;
 }
 .theme-toggle { margin-right: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
+.theme-toggle:focus-visible { outline-offset: -3px; }
 .menu-button { order: 1; }
 nav { display: none; width: 100%; order: 2; }
 nav.open { display: grid; }
@@ -271,6 +301,9 @@ nav a:hover { text-decoration: underline; }
 .social-link:hover, .social-link:focus-visible,
 .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--maroon); background: var(--maroon-tint); }
 .social-link .icon, .theme-toggle .icon { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .project, .social-link, .theme-toggle { transition: none; }
+}
 footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); }
 
 @media (min-width: 640px) {
@@ -282,6 +315,10 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .muse-chart { padding: 32px; }
   .muse-legend th, .muse-legend td { padding-inline: 12px; }
   .muse-chart-body { grid-template-columns: 240px 1fr; gap: 48px; }
+}
+
+@media print {
+  .theme-toggle { display: none; }
 }
 
 @media (min-width: 960px) {

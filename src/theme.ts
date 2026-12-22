@@ -1,37 +1,37 @@
 import { useSyncExternalStore } from 'react'
-import { prefersReducedMotion } from './motion'
 
-type Theme = 'light' | 'dark'
-
-/** Also read by the inline script in index.html. Prefixed because every github.io project shares one origin. */
+/** Also read by the inline script in index.html. Prefixed because every project page on briceockman.github.io shares one origin. */
 const STORAGE_KEY = 'brice-personal-website:theme'
 
 const root = document.documentElement
 
 const isDark = () => root.dataset.theme === 'dark'
 
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange)
+/** Elements with their own color transition would trail behind the theme fade, so CSS pauses those meanwhile. */
+const FADING_CLASS = 'theme-fading'
+
+async function pauseTrailingTransitions() {
+  root.classList.add(FADING_CLASS)
+  await Promise.allSettled(root.getAnimations().map((animation) => animation.finished))
+  if (root.getAnimations().length === 0) root.classList.remove(FADING_CLASS)
+}
+
+function onThemeChange(callback: () => void) {
+  const observer = new MutationObserver(callback)
   observer.observe(root, { attributeFilter: ['data-theme'] })
   return () => observer.disconnect()
 }
 
-export const useIsDark = () => useSyncExternalStore(subscribe, isDark)
+onThemeChange(pauseTrailingTransitions)
 
-function choose(theme: Theme) {
-  root.dataset.theme = theme
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  } catch {
-    // Storage is blocked, so the choice lasts until the page is closed.
-  }
-}
+export const useIsDark = () => useSyncExternalStore(onThemeChange, isDark)
 
 export function toggleTheme() {
-  const next: Theme = isDark() ? 'light' : 'dark'
-  if (!document.startViewTransition || prefersReducedMotion()) {
-    choose(next)
-    return
+  const next = isDark() ? 'light' : 'dark'
+  root.dataset.theme = next
+  try {
+    localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // Storage is blocked, so the choice lasts until a reload or a system theme change.
   }
-  document.startViewTransition(() => choose(next))
 }
