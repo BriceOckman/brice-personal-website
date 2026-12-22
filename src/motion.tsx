@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /** Class on <html> that turns on CSS that hides content until it is revealed. */
 const MOTION_CLASS = 'motion'
+/** Class on <html> while the header and hero make their one entrance. The animations are in global.css. */
+const ENTRANCE_CLASS = 'entrance'
 
 export const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
@@ -13,9 +15,34 @@ export const prefersReducedMotion = () =>
  * is ever hidden, so content stays visible if scripts or observers are missing.
  */
 export function enableMotion() {
-  if ('IntersectionObserver' in window && !prefersReducedMotion()) {
-    document.documentElement.classList.add(MOTION_CLASS)
-  }
+  if (prefersReducedMotion()) return
+  const { classList } = document.documentElement
+  if ('IntersectionObserver' in window) classList.add(MOTION_CLASS)
+  if ('getAnimations' in document) classList.add(ENTRANCE_CLASS)
+}
+
+/**
+ * True until the entrance on load has finished. Its class then goes away for good, so nothing
+ * that restarts CSS animations (printing, a changed motion setting) can play it again.
+ */
+export function useEntrance() {
+  const [entering, setEntering] = useState(() => document.documentElement.classList.contains(ENTRANCE_CLASS))
+
+  useEffect(() => {
+    if (!entering) return
+    let unmounted = false
+    // Settled, not resolved: an animation that is canceled part way has ended too.
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)).then(() => {
+      if (unmounted) return
+      document.documentElement.classList.remove(ENTRANCE_CLASS)
+      setEntering(false)
+    })
+    return () => {
+      unmounted = true
+    }
+  }, [entering])
+
+  return entering
 }
 
 /**
@@ -55,68 +82,4 @@ export function useReveal<T extends Element>() {
   }, [visible])
 
   return { ref, className: visible ? 'reveal is-visible' : 'reveal' }
-}
-
-const TYPE_DELAY = 150
-const TYPE_SPEED = 55
-const CARET_FADE = 900
-
-type Phase = 'typing' | 'fading' | 'done'
-
-/**
- * Types the headline out once. The untyped rest stays in the layout, hidden, so
- * the heading keeps its final size and line breaks the whole time. Screen
- * readers get the full text at once from aria-label.
- *
- * The caret is an in-flow inline-block with zero net width, so it moves with
- * the text as each character is typed (an absolutely positioned caret was left
- * behind by iOS Safari until the next repaint).
- */
-export function TypedHeadline({ text }: { text: string }): ReactNode {
-  const [reduced] = useState(prefersReducedMotion)
-  const [count, setCount] = useState(reduced ? text.length : 0)
-  const [phase, setPhase] = useState<Phase>(reduced ? 'done' : 'typing')
-
-  useEffect(() => {
-    if (phase === 'done') return
-    if (phase === 'fading') {
-      const timer = window.setTimeout(() => setPhase('done'), CARET_FADE)
-      return () => window.clearTimeout(timer)
-    }
-    if (count >= text.length) {
-      setPhase('fading')
-      return
-    }
-    const timer = window.setTimeout(() => setCount(count + 1), count === 0 ? TYPE_DELAY : TYPE_SPEED)
-    return () => window.clearTimeout(timer)
-  }, [count, phase, text.length])
-
-  if (phase === 'done') {
-    return (
-      <h1 aria-label={text}>
-        <span aria-hidden="true">{text}</span>
-      </h1>
-    )
-  }
-
-  // An inline-block is a line-break opportunity, so keep the caret glued to the
-  // non-space characters on either side: the headline then wraps exactly where
-  // it would without the caret.
-  const glueBefore = count > 0 && !/\s/.test(text[count - 1]) ? 1 : 0
-  const glueAfter = count < text.length && !/\s/.test(text[count]) ? 1 : 0
-  return (
-    <h1 aria-label={text}>
-      <span aria-hidden="true">
-        {text.slice(0, count - glueBefore)}
-        <span className="caret-glue">
-          {text.slice(count - glueBefore, count)}
-          <span className={`caret ${phase}`} />
-          {glueAfter > 0 && <span className="untyped">{text[count]}</span>}
-        </span>
-        {count + glueAfter < text.length && (
-          <span className="untyped">{text.slice(count + glueAfter)}</span>
-        )}
-      </span>
-    </h1>
-  )
 }

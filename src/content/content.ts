@@ -32,6 +32,8 @@ export interface Skill {
   id?: SkillId
 }
 
+export const resumeUrl = '/brice-personal-website/resume.pdf'
+
 export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'Contact']
 
 export const hero = {

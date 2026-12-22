@@ -181,6 +181,9 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
   position: relative; z-index: 1; display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 8px;
 }
+/* Kerning is lost between the separate characters of the typed headline, so without this the
+   letters would nudge by up to a pixel when typing ends. */
+.hero h1 { font-kerning: none; }
 .intro { font-size: 1.125rem; color: var(--muted); margin-top: 24px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 32px; }
 .actions a { display: inline-flex; align-items: center; min-height: 48px; }
@@ -463,40 +466,58 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
 }
 
 /* Motion: entrance once on load, then a one-time fade-up per section.
-   Everything below sits behind prefers-reduced-motion: no-preference, and the
-   scroll reveals also need the .motion class that JS adds only when
-   IntersectionObserver exists, so content is never hidden without a way back. */
+   Everything below sits behind prefers-reduced-motion: no-preference and a class on <html>
+   that JS adds only when it can also show the content again, so nothing is ever stuck hidden. */
 :root {
   --ease-reveal: cubic-bezier(0.645, 0.045, 0.355, 1);
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-/* Typed headline. The untyped rest keeps its place, so the h1 never changes size. */
-.untyped { visibility: hidden; }
-.caret-glue { white-space: nowrap; }
-/* In flow, so it moves with each typed character; the negative margin cancels
-   its width and left gap, so the line never reflows. */
-.caret {
-  display: inline-block; width: 3px; height: 0.92em;
-  margin-left: 0.03em; margin-right: calc(-3px - 0.03em);
-  vertical-align: -0.12em; border-radius: 1px; background: var(--maroon);
-  animation: caret-blink 1060ms steps(1, end) infinite;
-}
-.caret.fading { animation: caret-out 750ms var(--ease-out) 100ms forwards; }
-@keyframes caret-blink { 50% { opacity: 0; } }
-@keyframes caret-out { from { opacity: 1; } to { opacity: 0; } }
-
+/* The photo and the typing start on the same frame and run on the browser's animation clock,
+   so a slow device can't pull them apart. The typing time is for the whole headline. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes fade-in { from { opacity: 0; } }
-  @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } }
-  @keyframes slide-in { from { opacity: 0; transform: translateX(28px); } }
+  .entrance {
+    --photo-time: 500ms;
+    --typing-time: 1000ms;
+    --caret-fade: 300ms;
+  }
+  .entrance .hero-band { overflow-x: clip; }
+  .entrance .headshot { animation: slide-in var(--photo-time) var(--ease-out) backwards; }
+
+  .entrance .typed {
+    --key-time: calc(var(--typing-time) / var(--characters));
+    --typed-at: calc(var(--key-time) * var(--nth));
+    /* A millisecond early, or rounding can leave a frame with no caret at a key press. */
+    --caret-at: calc(var(--typed-at) - 1ms);
+    position: relative; animation: untyped var(--typed-at);
+  }
+  /* The caret is drawn once per character and shown for one key press each, out of flow. Moving
+     a single caret left it behind on iOS Safari until the next repaint. */
+  .entrance .typed::after {
+    content: ''; position: absolute; left: calc(100% + 0.03em); bottom: 0.08em;
+    width: 3px; height: 0.92em; border-radius: 1px; background: var(--maroon);
+    visibility: hidden; animation: caret var(--key-time) var(--caret-at);
+  }
+  .entrance .typed:last-child::after { animation: caret-out var(--caret-fade) ease-in var(--caret-at); }
 
   /* Opacity and transform only: links stay clickable throughout. */
-  .site-header { animation: fade-in 400ms ease-out both; }
-  .hero-band { overflow-x: clip; }
-  .headshot { animation: slide-in 700ms var(--ease-out) 100ms both; }
-  .hero .intro { animation: fade-up 500ms var(--ease-reveal) 250ms both; }
-  .hero .actions { animation: fade-up 500ms var(--ease-reveal) 350ms both; }
+  .entrance .site-header { animation: fade-in 400ms ease-out backwards; }
+  .entrance .intro { animation: fade-up 500ms var(--ease-reveal) 250ms backwards; }
+  .entrance .actions { animation: fade-up 500ms var(--ease-reveal) 350ms backwards; }
+}
+@keyframes slide-in { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes untyped { from, to { visibility: hidden; } }
+@keyframes caret { from, to { visibility: visible; } }
+@keyframes caret-out { from { visibility: visible; opacity: 1; } to { visibility: visible; opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } }
+
+/* Printed part way through the entrance, the page is complete. Overridden with !important rather
+   than by removing the animations, which would start them again after printing. */
+@media print {
+  .entrance :is(.site-header, .headshot, .intro, .actions) { opacity: 1 !important; transform: none !important; }
+  .entrance .typed { visibility: visible !important; }
+  .entrance .typed::after { visibility: hidden !important; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -505,8 +526,4 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
     transition: opacity 500ms var(--ease-reveal), transform 500ms var(--ease-reveal);
   }
   .motion .reveal.is-visible { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .caret { display: none; }
 }
