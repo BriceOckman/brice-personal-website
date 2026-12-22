@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
-  projects, roles, skillGroups, type Point, type Project, type Role, type SkillId,
+  projects, resumeUrl, roles, skillGroups, type Point, type Project, type Role, type SkillId,
 } from './content/content'
 import FederatedFigure from './components/federated/FederatedFigure'
+import Hero from './components/Hero'
 import MuseTimeChart from './components/MuseTimeChart'
 import ShippingSteps from './components/ShippingSteps'
 import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
-import { TypedHeadline, useReveal } from './motion'
+import { useEntrance, useReveal } from './motion'
 import { useCurrentSection } from './useCurrentSection'
-
-const RESUME_URL = '/brice-personal-website/resume.pdf'
 
 const navLinks = nav.map((label) => ({ label, id: label.toLowerCase() }))
 const navIds = navLinks.map(({ id }) => id)
@@ -90,7 +89,7 @@ function Header() {
           ))}
           <a
             className="resume-link"
-            href={RESUME_URL}
+            href={resumeUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Resume (opens in a new tab)"
@@ -194,6 +193,7 @@ function ProjectItem({ project, match, big }: { project: Project; match: boolean
 }
 
 export default function App() {
+  const entering = useEntrance()
   const [selected, setSelected] = useState<SkillId | null>(null)
   const matches = (skills: SkillId[]) => selected !== null && skills.includes(selected)
   const found = selected ? usages(selected) : []
@@ -205,29 +205,13 @@ export default function App() {
       <Header />
 
       <main id="main" tabIndex={-1}>
-        <div className="hero-band">
-          <div className="hero wrap">
-            <figure className="headshot">
-              <img
-                src="/brice-personal-website/headshot.jpg"
-                alt="Portrait of Brice Ockman in a navy suit and maroon tie"
-                width={1206}
-                height={804}
-              />
-            </figure>
-            <div>
-              <TypedHeadline text={hero.headline} />
-              <p className="intro">{hero.intro}</p>
-              <div className="actions">
-                <a className="button" href="#projects">{hero.cta}</a>
-                <a className="button outline" href="#contact">{hero.contactCta}</a>
-                <a href={RESUME_URL} target="_blank" rel="noreferrer">
-                  View resume
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Hero entering={entering}>
+          <a className="button" href="#projects">{hero.cta}</a>
+          <a className="button outline" href="#contact">{hero.contactCta}</a>
+          <a href={resumeUrl} target="_blank" rel="noreferrer">
+            View resume
+          </a>
+        </Hero>
 
         <Section id="experience" title="Experience">
           <ol className="timeline">

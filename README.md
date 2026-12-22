@@ -38,6 +38,18 @@ the visitor's system setting if there is none. The header toggle changes and
 saves it (`src/theme.ts`). Colors are CSS variables at the top of
 `src/styles/global.css`; new colors need a light and a dark value there.
 
+## Entrance
+
+On load the photo slides in 24px from the left (500ms) while the headline types
+itself (1s in total, however long the text is). Both are CSS animations that start
+on the same frame; the times are variables on `.entrance` in `src/styles/global.css`.
+`src/motion.tsx` puts that class on `<html>` before the first render and removes it
+for good when the animations end, so the entrance can't play twice. Visitors who ask
+for reduced motion never get the class.
+
+Without JavaScript, visitors get the finished hero from a `<noscript>` that
+`vite.config.ts` renders from the same component (`src/NoScript.tsx`).
+
 ## Research diagram
 
 `src/components/federated/` draws the federated learning diagram twice from one
