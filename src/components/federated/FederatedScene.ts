@@ -50,6 +50,7 @@ const SPIN_SPEED = (2 * Math.PI) / 90
 const SWAP_TIME = 0.25
 const GLIDE_TIME = 0.35
 const DRAG_THRESHOLD = 8
+const LATE_FRAME = 50
 
 const vertexShader = `
 attribute vec2 tone;uniform vec3 pal[7];uniform vec4 arc;varying vec3 vC;varying vec2 vP;varying vec2 vU;varying float vF;
@@ -332,7 +333,6 @@ export function createScene(stage: HTMLElement, { method, paused, pose, onLost }
   let lastDraw = 0
   let shownFor = 0
   let slowFrames = 0
-  let wasHandled = false
   let sharpest = 2
   let sharpness = 0
 
@@ -417,16 +417,18 @@ export function createScene(stage: HTMLElement, { method, paused, pose, onLost }
     renderer.render(scene, camera)
   }
 
-  /** Drops to a lower resolution for good if frames keep arriving late. */
-  function watchSpeed(gap: number, handled: boolean) {
-    if (sharpness > 1 && handled === wasHandled) {
-      slowFrames = gap > (handled ? 24 : 50) ? slowFrames + 1 : Math.max(0, slowFrames - 1)
+  /**
+   * Drops to a lower resolution for good if frames keep arriving late. Some phones cap every page
+   * at 30 frames a second to save power, so that pace doesn't count as late.
+   */
+  function watchSpeed(gap: number) {
+    if (sharpness > 1) {
+      slowFrames = gap > LATE_FRAME ? slowFrames + 1 : Math.max(0, slowFrames - 1)
       if (slowFrames > 20) {
         sharpest = 1
         fitCanvas()
       }
     }
-    wasHandled = handled
   }
 
   function step(now: number) {
@@ -440,7 +442,7 @@ export function createScene(stage: HTMLElement, { method, paused, pose, onLost }
       return
     }
     lastDraw = now
-    watchSpeed(gap, handled)
+    watchSpeed(gap)
     const seconds = Math.min(0.1, gap / 1000)
 
     if (!paused) {

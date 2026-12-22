@@ -82,9 +82,13 @@ export default function FederatedFigure() {
       const again = performance.now() - lostAt > HEALTHY_TIME
       lostAt = performance.now()
       stop()
-      if (again) retry = window.setTimeout(start, RETRY_DELAY)
-      else if (controls.current?.contains(document.activeElement)) {
-        host.querySelector<HTMLInputElement>('input:checked')?.focus()
+      if (again) {
+        retry = window.setTimeout(start, RETRY_DELAY)
+      } else {
+        nearby.disconnect()
+        if (controls.current?.contains(document.activeElement)) {
+          host.querySelector<HTMLInputElement>('input:checked')?.focus()
+        }
       }
       setView(again ? 'retrying' : 'still')
     }

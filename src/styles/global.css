@@ -110,7 +110,7 @@ a:hover, a:focus-visible { text-decoration-thickness: 3px; }
 /* Keeps link targets and keyboard focus clear of the sticky header. Sections have their own
    space above the heading, and their top line hides behind the header's. This is not
    scroll-padding on html, which also moves the page when a control in the header takes focus. */
-main :is([id], a, button, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
+main :is([id], a, button, input, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
 main { scroll-margin-top: var(--header-offset); }
 main section[id] { scroll-margin-top: calc(var(--header-offset) - 1px); }
 

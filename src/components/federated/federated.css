@@ -44,7 +44,7 @@
 .fl-controls[hidden] { display: none; }
 .fl[data-view='still'] .fl-controls { visibility: hidden; }
 .fl-controls button {
-  display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px;
+  flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--maroon); border-radius: 6px; background: none;
   color: var(--maroon); font: inherit; font-size: 0.9375rem; cursor: pointer;
 }
@@ -95,4 +95,5 @@
 @media print {
   .fl-stage canvas { visibility: hidden; }
   .fl .fl-controls { display: none; }
+  .fl-methods input:checked + span, .fl-aggregator { print-color-adjust: exact; }
 }
