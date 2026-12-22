@@ -14,10 +14,12 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const GAP = 3
 
 /**
- * Starts once about half the donut shows on a typical screen. Relative to the viewport,
- * not the donut, so it still fires when zoom makes the viewport shorter than the donut.
+ * Half the donut shows, or it fills half the viewport. The second case covers browser
+ * zoom that makes the viewport too short to ever show half the donut.
  */
-const TRIGGER_INSET = '-15% 0px'
+const isHalfInView = ({ intersectionRatio, intersectionRect }: IntersectionObserverEntry) =>
+  intersectionRatio >= 0.5 || intersectionRect.height >= window.innerHeight / 2
+const TRIGGER_STEPS = [0.1, 0.2, 0.3, 0.4, 0.5]
 /** Lets most of the section's 500ms fade-up finish first, so the two read as one motion. */
 const BUILD_DELAY = 300
 const BUILD_DURATION = 1200
@@ -25,7 +27,7 @@ const BUILD_DURATION = 1200
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
 /**
- * Runs from 0 to 1 once, the first time the element scrolls into view. Starts at 1
+ * Runs from 0 to 1 once, the first time the element is half in view. Starts at 1
  * when the build can't or shouldn't play, and jumps to 1 if the page is printed
  * or reduced motion is turned on before it ends.
  */
@@ -50,11 +52,11 @@ function useBuildProgress<T extends Element>() {
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
+        if (!entries.some(isHalfInView)) return
         observer.disconnect()
         frame = requestAnimationFrame(tick)
       },
-      { rootMargin: TRIGGER_INSET },
+      { threshold: TRIGGER_STEPS },
     )
     observer.observe(node)
 
