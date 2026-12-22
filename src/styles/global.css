@@ -195,7 +195,6 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .actions .button.outline:hover, .actions .button.outline:active {
   background: transparent; color: var(--maroon-hover); border-color: var(--maroon-hover);
 }
-.outside-work { margin-bottom: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   html.smooth-scroll { scroll-behavior: smooth; }
 }
