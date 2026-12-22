@@ -9,6 +9,10 @@
   --ink: #1f1a1a;
   --muted: #5C5252;
   --maroon-hover: #3A0000;
+  /* Maroon as a background under white text; --maroon is the text and line accent */
+  --maroon-fill: #500000;
+  --maroon-fill-hover: #3A0000;
+  --headshot-offset: #F0DEDE;
   /* Chart slices: a maroon lightness ramp, each at least 3:1 on --surface */
   --chart-1: #500000;
   --chart-2: #9E3B3B;
@@ -16,6 +20,62 @@
   --maroon-tint: #F3E4E4;
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   color-scheme: light;
+}
+
+/* Dark theme. Screen only, so a dark page still prints dark on white. */
+@media screen {
+  :root[data-theme='dark'] {
+    --maroon: #EBA4A4;
+    --maroon-hover: #F6C4C4;
+    --maroon-fill: #7E1818;
+    --maroon-fill-hover: #962828;
+    --headshot-offset: #500000;
+    --bg: #150E0E;
+    --surface: #1F1616;
+    --line: #3D2E2E;
+    --ink: #F2EAEA;
+    --muted: #BBABAB;
+    /* Chart slices: each at least 3:1 on the dark --surface */
+    --chart-1: #B93D42;
+    --chart-2: #E37A7C;
+    --chart-3: #A87F09;
+    --maroon-tint: #3B1B1B;
+    color-scheme: dark;
+  }
+  :root[data-theme='dark'] ::selection { background: var(--maroon); color: var(--bg); fill: var(--bg); }
+}
+
+/* High-contrast modes repaint HTML but not SVG, so the chart and diagram take the system colors here. */
+@media (forced-colors: active) {
+  :root[data-theme] { --ink: CanvasText; --muted: CanvasText; --maroon: CanvasText; --bg: Canvas; }
+}
+
+/* Registering the colors lets a theme change fade the variables themselves, so every
+   surface moves together. JS adds .motion after the first theme is set, so loading never fades. */
+@property --maroon { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-hover { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-fill-hover { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --maroon-tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --headshot-offset { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --surface { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-1 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-2 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --chart-3 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion {
+    transition-duration: 200ms;
+    transition-property: --maroon, --maroon-hover, --maroon-fill, --maroon-fill-hover, --maroon-tint,
+      --headshot-offset, --bg, --surface, --line, --ink, --muted, --chart-1, --chart-2, --chart-3;
+  }
+}
+
+.theme-fading :is(.project, .social-link, .theme-toggle, .muse-legend tbody tr, .muse-name) {
+  transition: none;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,7 +102,7 @@ figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 16px; }
 a { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
 a:hover { color: var(--maroon-hover); }
 a:hover, a:focus-visible { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid #500000; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 [id] { scroll-margin-top: 96px; }
 section[id] { scroll-margin-top: 96px; }
 
@@ -56,16 +116,20 @@ section[id] { scroll-margin-top: 96px; }
 /* Header */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; padding-block: 24px;
+  padding-block: 24px; position: relative;
+  reading-flow: flex-visual;
 }
-.brand { font: 700 1.25rem var(--display); text-decoration: none; }
+.brand { font: 700 1.25rem var(--display); text-decoration: none; margin-right: auto; }
 .menu-button, .skill-group button {
   min-height: 48px; padding: 8px 16px;
   border: 1px solid var(--maroon); border-radius: 6px;
   background: var(--bg); color: var(--maroon);
   font: inherit; cursor: pointer;
 }
-nav { display: none; width: 100%; }
+.theme-toggle { margin-right: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
+.theme-toggle:focus-visible { outline-offset: -3px; }
+.menu-button { order: 1; }
+nav { display: none; width: 100%; order: 2; }
 nav.open { display: grid; }
 nav a {
   display: flex; align-items: center; min-height: 44px;
@@ -74,12 +138,12 @@ nav a {
 nav a:hover { text-decoration: underline; }
 
 /* Hero */
-.hero-band { background: #FAF7F7; }
+.hero-band { background: var(--surface); }
 .hero { display: grid; gap: 32px; padding-block: 48px 64px; align-items: center; }
 .headshot { position: relative; width: 160px; margin: 0 16px 16px 0; }
 .headshot::after {
   content: ''; position: absolute; inset: 0; transform: translate(16px, 16px);
-  background: #F0DEDE; border-radius: 8px; z-index: 0;
+  background: var(--headshot-offset); border-radius: 8px; z-index: 0;
 }
 .headshot img {
   position: relative; z-index: 1; display: block; width: 100%; height: auto;
@@ -90,9 +154,9 @@ nav a:hover { text-decoration: underline; }
 .actions a { display: inline-flex; align-items: center; min-height: 48px; }
 .actions .button {
   padding: 0 24px; border-radius: 6px; min-height: 48px;
-  background: var(--maroon); color: #fff; text-decoration: none;
+  background: var(--maroon-fill); color: #fff; text-decoration: none;
 }
-.actions .button:hover, .actions .button:active { background: var(--maroon-hover); color: #fff; text-decoration: underline; }
+.actions .button:hover, .actions .button:active { background: var(--maroon-fill-hover); color: #fff; text-decoration: underline; }
 .actions .button.outline {
   background: transparent; color: var(--maroon); border: 2px solid var(--maroon);
 }
@@ -161,7 +225,7 @@ nav a:hover { text-decoration: underline; }
 .diagram rect { fill: var(--bg); stroke: var(--maroon); }
 .diagram path { stroke: var(--maroon); stroke-dasharray: 4 4; fill: none; }
 .diagram text { fill: var(--ink); font-size: 15px; text-anchor: middle; }
-.diagram .hub { fill: var(--maroon); }
+.diagram .hub { fill: var(--maroon-fill); }
 .diagram .hub-text { fill: #fff; }
 
 /* How I build */
@@ -217,7 +281,7 @@ nav a:hover { text-decoration: underline; }
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 0 8px; color: var(--muted);
 }
-.skill-group button[aria-pressed='true'] { background: var(--maroon); color: #fff; }
+.skill-group button[aria-pressed='true'] { background: var(--maroon-fill); color: #fff; }
 .used-in { margin-top: 24px; min-height: 1.6em; }
 
 /* Social icon links (Contact) */
@@ -228,23 +292,33 @@ nav a:hover { text-decoration: underline; }
   margin: 0 0 0 -12px; padding: 0; list-style: none;
 }
 .contact-links { margin-bottom: 16px; }
-.social-link {
+.social-link, .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 50%;
   color: var(--muted); text-decoration: none;
   transition: color 200ms ease, background-color 200ms ease;
 }
-.social-link:hover, .social-link:focus-visible { color: var(--maroon); background: var(--maroon-tint); }
-.social-link .icon { width: 20px; height: 20px; }
+.social-link:hover, .social-link:focus-visible,
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--maroon); background: var(--maroon-tint); }
+.social-link .icon, .theme-toggle .icon { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .project, .social-link, .theme-toggle { transition: none; }
+}
 footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); }
 
 @media (min-width: 640px) {
   .wrap { width: min(1080px, 100% - 96px); }
   .menu-button { display: none; }
+  /* In the page gutter, so the nav keeps its full width at every breakpoint. */
+  .theme-toggle { position: absolute; top: 24px; left: 100%; margin: 0 0 0 2px; }
   nav, nav.open { display: flex; flex-wrap: wrap; gap: 24px; width: auto; }
   .muse-chart { padding: 32px; }
   .muse-legend th, .muse-legend td { padding-inline: 12px; }
   .muse-chart-body { grid-template-columns: 240px 1fr; gap: 48px; }
+}
+
+@media print {
+  .theme-toggle { display: none; }
 }
 
 @media (min-width: 960px) {

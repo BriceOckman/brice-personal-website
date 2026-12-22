@@ -30,6 +30,14 @@ npm run build
 npm run preview
 ```
 
+## Theme
+
+`data-theme` on `<html>` (`light` or `dark`) is the only theme state. The inline
+script in `index.html` sets it before first paint from the saved choice, or from
+the visitor's system setting if there is none. The header toggle changes and
+saves it (`src/theme.ts`). Colors are CSS variables at the top of
+`src/styles/global.css`; new colors need a light and a dark value there.
+
 ## Deploy (GitHub Pages)
 
 Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
