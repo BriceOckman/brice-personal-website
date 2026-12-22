@@ -5,6 +5,7 @@ import {
 } from './content/content'
 import FederatedFigure from './components/federated/FederatedFigure'
 import MuseTimeChart from './components/MuseTimeChart'
+import ShippingSteps from './components/ShippingSteps'
 import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
 import { TypedHeadline, useReveal } from './motion'
@@ -239,7 +240,15 @@ export default function App() {
 
         <Section id="how-i-build" title={howIBuild.heading}>
           <p>{howIBuild.intro}</p>
-          <MuseTimeChart />
+          <div className="how-i-build">
+            <div className="how-i-build-parts">
+              <ShippingSteps />
+              <div>
+                <h3>{howIBuild.chartHeading}</h3>
+                <MuseTimeChart />
+              </div>
+            </div>
+          </div>
         </Section>
 
         <Section id="research" title="Research">
