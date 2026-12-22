@@ -136,6 +136,15 @@ def project(title, items):
     bullets(items)
 
 
+project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
+        '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
+    'Built and operate a full-stack time-tracking app with gamified AI-generated companions: '
+    'Google sign-in with server-side sessions, session-based XP/levels computed from source data, '
+    'and friend leaderboards; live in production with real users.',
+    'Engineered AI image generation with per-account spend caps, CI with 340+ unit tests and a '
+    '125-test Playwright end-to-end suite, and automated deploys via GitHub Actions to Cloud Run.',
+])
+
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
         '<link href="https://github.com/adavidryu/programmy.ai"><u>GitHub</u></link>', [
     'Built an AI-powered edtech platform that ingests course PDFs from AWS S3 and generates coding '
@@ -152,19 +161,13 @@ project('Bytez | SwiftUI, MapKit, CoreLocation, Supabase &nbsp;'
     'caching) with per-dish rating, tag, and photo snapshots.',
 ])
 
-project("Don't Forget to Remember | Godot, C#", [
-    'Implemented core targeting systems in C# with Godot, enabling interaction logic between player, '
-    'enemies, and robotic entities across multiple gameplay scenarios.',
-    'Collaborated in a <b>7-person</b> cross-functional team (3 developers, 1 project manager, 3 artists) '
-    'and integrated <b>20+</b> sound and visual effects.',
-])
 
 heading('TECHNICAL SKILLS')
 bullets([
     '<b>Languages</b>: Python, TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS',
     '<b>Frameworks</b>: React, Next.js, Node.js, FastAPI, Tailwind CSS, SwiftUI, Godot',
-    '<b>Cloud, Data &amp; Tools</b>: AWS, Azure, Docker, Kubernetes, PostgreSQL, Supabase, Firebase, '
-    'Git, GitLab, ArgoCD, Vercel',
+    '<b>Cloud, Data &amp; Tools</b>: AWS, GCP, Azure, Docker, Kubernetes, PostgreSQL, Supabase, Playwright, '
+    'Git, GitLab, ArgoCD',
 ])
 
 doc = SimpleDocTemplate(OUT, pagesize=LETTER, leftMargin=M, rightMargin=M,
