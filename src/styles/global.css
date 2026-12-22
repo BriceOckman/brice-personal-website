@@ -251,7 +251,10 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .venue { margin-block: 16px; font-weight: 700; }
 
 /* How I build */
-.muse-chart { padding: 24px 16px; border-radius: 10px; background: var(--surface); }
+.muse-chart {
+  padding: 24px 16px; border-radius: 10px; background: var(--surface);
+  container-type: inline-size;
+}
 .muse-chart-body { display: grid; gap: 32px; align-items: center; }
 .muse-donut {
   display: block; width: min(240px, 100%); height: auto; justify-self: center; overflow: visible;
@@ -342,6 +345,15 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   :root { --gutter: 48px; }
   .muse-chart { padding: 32px; }
   .muse-legend th, .muse-legend td { padding-inline: 12px; }
+}
+
+/* The smallest phones, where the table would stick out of the chart. */
+@container (max-width: 16.5rem) {
+  .muse-legend :is(th, td), .muse-legend th:first-child { padding-inline: 4px; }
+}
+
+/* Donut and table side by side once the chart itself has room for both. */
+@container (min-width: 36rem) {
   .muse-chart-body { grid-template-columns: 240px 1fr; gap: 48px; }
 }
 
