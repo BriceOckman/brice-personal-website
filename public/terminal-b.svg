@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#FFFFFF"/>
+  <!-- solid slab B -->
+  <path fill="#500000" d="M8 4H40A13 13 0 0 1 48 27L42 32L50 36A13 13 0 0 1 44 60H8Z"/>
+  <!-- the prompt is the counter: > and _ -->
+  <path fill="#FFFFFF" d="M12 12H24L38 26L24 40H12L26 26Z"/>
+  <rect fill="#FFFFFF" x="28" y="44" width="16" height="8"/>
+</svg>
