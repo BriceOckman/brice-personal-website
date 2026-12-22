@@ -64,7 +64,7 @@ function Header() {
   return (
     <header ref={header} className="site-header">
       <div className="header-bar wrap">
-        <a className="brand" href="#top">Brice Ockman</a>
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>Brice Ockman</a>
         <button
           ref={button}
           type="button"

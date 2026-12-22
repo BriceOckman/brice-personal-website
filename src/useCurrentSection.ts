@@ -1,24 +1,27 @@
 import { useEffect, useState } from 'react'
 
-/** The section under a line this far down the screen is the current one. */
+/** How far down the screen the reading line sits. The section on it is the current one. */
 const READING_LINE = 1 / 3
 
 function currentSection(ids: string[]): string | null {
-  const line = window.innerHeight * READING_LINE
+  const { innerHeight, scrollY } = window
   const rects = ids.flatMap((id) => {
     const rect = document.getElementById(id)?.getBoundingClientRect()
     return rect ? [{ id, top: rect.top, bottom: rect.bottom }] : []
   })
 
-  // The page can end before the last sections reach the top of the screen. There, the one
-  // the visitor asked for counts if its start is on screen, or else the last.
-  const { scrollHeight } = document.documentElement
-  if (window.scrollY > 0 && window.scrollY + window.innerHeight >= scrollHeight - 2) {
-    const asked = rects.find(({ id, top }) => `#${id}` === window.location.hash && top >= 0)
-    return (asked ?? rects.at(-1))?.id ?? null
-  }
+  // Over the last screen of scrolling the line moves down to the bottom of the screen, so
+  // the closing sections, which can't scroll up to its usual place, still get their turn.
+  const left = Math.max(document.documentElement.scrollHeight - innerHeight - scrollY, 0)
+  const line = innerHeight * (1 - (1 - READING_LINE) * Math.min(left / innerHeight, 1))
 
-  return rects.find(({ top, bottom }) => top <= line && bottom > line)?.id ?? null
+  // A section the visitor just jumped to wins: near the end, the line can be past it.
+  const lowestStart = left < 2 ? innerHeight : innerHeight * READING_LINE
+  const asked = rects.find(({ id }) => `#${id}` === window.location.hash)
+  if (asked && asked.top >= 0 && asked.top <= lowestStart) return asked.id
+
+  const last = rects.at(-1)
+  return rects.find((rect) => rect.top <= line && (rect.bottom > line || rect === last))?.id ?? null
 }
 
 /** The id of the section being read, or null between them (in the hero, for example). */

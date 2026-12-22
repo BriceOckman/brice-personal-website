@@ -111,6 +111,7 @@ a:hover, a:focus-visible { text-decoration-thickness: 3px; }
    space above the heading, and their top line hides behind the header's. This is not
    scroll-padding on html, which also moves the page when a control in the header takes focus. */
 main :is([id], a, button, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
+main { scroll-margin-top: var(--header-offset); }
 main section[id] { scroll-margin-top: calc(var(--header-offset) - 1px); }
 
 .wrap { width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; }
@@ -130,9 +131,9 @@ main section[id] { scroll-margin-top: calc(var(--header-offset) - 1px); }
   min-height: calc(var(--header-height) - 1px);
   reading-flow: flex-visual;
 }
-/* Sticky only where the screen is tall enough to spare the room, so not on a phone
-   held sideways or at high zoom. */
-@media screen and (min-height: 28em) {
+/* Sticky only where the screen has room to spare, so not on a phone held sideways, at high
+   zoom, or where large text wraps the header onto a second line. */
+@media screen and (min-width: 20em) and (min-height: 28em) {
   .site-header { position: sticky; top: 0; }
   :root { --header-offset: var(--header-height); }
   nav.open { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
@@ -368,7 +369,7 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
 }
 
 @media print {
-  .theme-toggle, .menu-button { display: none; }
+  .theme-toggle, .menu-button, nav, nav.open { display: none; }
 }
 
 @media (min-width: 960px) {
