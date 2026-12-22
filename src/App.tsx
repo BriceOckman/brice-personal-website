@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
-  projects, roles, skillGroups, type Project, type Role, type SkillId,
+  projects, roles, skillGroups, type Point, type Project, type Role, type SkillId,
 } from './content/content'
 import FederatedFigure from './components/federated/FederatedFigure'
 import MuseTimeChart from './components/MuseTimeChart'
@@ -124,6 +124,12 @@ function UsedHere({ show }: { show: boolean }) {
   return show ? <span className="used">Used here</span> : null
 }
 
+function PointText({ point }: { point: Point }) {
+  if (typeof point === 'string') return point
+  const { before, link, after } = point
+  return <>{before}<ExternalLink href={link.url} label={link.label}>{link.label}</ExternalLink>{after}</>
+}
+
 function TimelineEntry({ role, match }: { role: Role; match: boolean }) {
   return (
     <li id={role.id} className={match ? 'entry match' : 'entry'}>
@@ -137,7 +143,7 @@ function TimelineEntry({ role, match }: { role: Role; match: boolean }) {
         <h3>{role.title}</h3>
         <UsedHere show={match} />
         <ul>
-          {role.points.map((point) => <li key={point}>{point}</li>)}
+          {role.points.map((point, i) => <li key={i}><PointText point={point} /></li>)}
         </ul>
       </div>
     </li>
