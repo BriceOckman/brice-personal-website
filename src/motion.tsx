@@ -18,6 +18,18 @@ export function enableMotion() {
   }
 }
 
+/**
+ * Smooth scrolling starts once the page and its web fonts are in. Until then the browser
+ * jumps to the #section in the URL and follows it as the fonts change the height of the text
+ * above. A smooth scroll would keep going to where the section was before.
+ */
+export function enableSmoothScroll() {
+  window.addEventListener('load', async () => {
+    await document.fonts.ready
+    requestAnimationFrame(() => document.documentElement.classList.add('smooth-scroll'))
+  })
+}
+
 /** Reveals the element once, the first time it scrolls into view. */
 export function useReveal<T extends Element>() {
   const ref = useRef<T>(null)
