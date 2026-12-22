@@ -23,8 +23,22 @@ const TRIGGER_STEPS = [0.1, 0.2, 0.3, 0.4, 0.5]
 /** Lets most of the section's 500ms fade-up finish first, so the two read as one motion. */
 const BUILD_DELAY = 300
 const BUILD_DURATION = 1200
+const COUNT_DURATION = 450
 /** The same curve as --ease-out in global.css. */
 const easeOut = (t: number) => 1 - (1 - t) ** 3
+
+/** Calls onProgress with eased values from 0 to exactly 1, once per frame. Returns a cancel function. */
+function play(onProgress: (progress: number) => void, duration: number, delay = 0) {
+  let startTime: number | undefined
+  const tick = (now: number) => {
+    startTime ??= now + delay
+    const t = Math.min(Math.max((now - startTime) / duration, 0), 1)
+    onProgress(easeOut(t))
+    if (t < 1) frame = requestAnimationFrame(tick)
+  }
+  let frame = requestAnimationFrame(tick)
+  return () => cancelAnimationFrame(frame)
+}
 
 /**
  * Runs from 0 to 1 once, the first time the element is half in view. Starts at 1
@@ -42,19 +56,12 @@ function useBuildProgress<T extends Element>() {
     const node = ref.current
     if (!node || done) return
 
-    let frame = 0
-    let startTime: number | undefined
-    const tick = (now: number) => {
-      startTime ??= now + BUILD_DELAY
-      const t = Math.min(Math.max((now - startTime) / BUILD_DURATION, 0), 1)
-      setProgress(easeOut(t))
-      if (t < 1) frame = requestAnimationFrame(tick)
-    }
+    let cancel = () => {}
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some(isHalfInView)) return
         observer.disconnect()
-        frame = requestAnimationFrame(tick)
+        cancel = play(setProgress, BUILD_DURATION, BUILD_DELAY)
       },
       { threshold: TRIGGER_STEPS },
     )
@@ -67,13 +74,38 @@ function useBuildProgress<T extends Element>() {
     window.addEventListener('beforeprint', finish)
     return () => {
       observer.disconnect()
-      cancelAnimationFrame(frame)
+      cancel()
       reducedMotion.removeEventListener('change', finish)
       window.removeEventListener('beforeprint', finish)
     }
   }, [done])
 
   return { ref, progress }
+}
+
+/**
+ * The hours to show for the active slice, or for the total when it is null. When `active`
+ * changes, counts from whatever is showing, so a change mid-count carries on without a jump.
+ * hoursFor may itself be moving (the total during the build); the count still lands on it.
+ */
+function useCountedHours(active: string | null, hoursFor: (id: string | null) => number) {
+  const [count, setCount] = useState({ id: active, from: 0, progress: 1 })
+  const { id, from, progress } = count
+  const target = hoursFor(id)
+  const shown = progress === 1 ? target : from + (target - from) * progress
+  if (active !== id) {
+    setCount({ id: active, from: shown, progress: prefersReducedMotion() ? 1 : 0 })
+  }
+  const counting = progress < 1
+
+  useEffect(() => {
+    if (!counting) return
+    return play((next) => {
+      setCount((current) => (current.id === id ? { ...current, progress: next } : current))
+    }, COUNT_DURATION)
+  }, [id, counting])
+
+  return shown
 }
 
 const hours = (value: number) => value.toFixed(1)
@@ -132,6 +164,10 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
   })
 
   const focus = data.slices.find((s) => s.id === active)
+  const shownHours = useCountedHours(
+    active,
+    (id) => data.slices.find((s) => s.id === id)?.hours ?? build.progress * data.totalHours,
+  )
   const stateClass = (id: string) =>
     active === null ? undefined : active === id ? 'is-active' : 'is-dimmed'
 
@@ -181,7 +217,7 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
             ))}
           </g>
           <text className="muse-donut-value" x={SIZE / 2} y={SIZE / 2 + 4}>
-            {hours(focus ? focus.hours : build.progress * data.totalHours)}h
+            {hours(shownHours)}h
           </text>
           <text className="muse-donut-label" x={SIZE / 2} y={SIZE / 2 + 28}>
             {focus ? `${focus.percent}% of time` : `${data.prompts} prompts`}
