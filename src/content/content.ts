@@ -80,7 +80,7 @@ export const roles: Role[] = [
     skills: ['Python', 'TypeScript', 'SQL', 'React', 'FastAPI'],
   },
   {
-    id: 'research',
+    id: 'research-assistant',
     title: 'Undergraduate Research Assistant, Texas A&M',
     start: { label: 'May', iso: '2025-05' },
     end: { label: 'Aug 2025', iso: '2025-08' },
