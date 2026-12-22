@@ -487,6 +487,8 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .entrance .typed {
     --key-time: calc(var(--typing-time) / var(--characters));
     --typed-at: calc(var(--key-time) * var(--nth));
+    /* A millisecond early, or rounding can leave a frame with no caret at a key press. */
+    --caret-at: calc(var(--typed-at) - 1ms);
     position: relative; animation: untyped var(--typed-at);
   }
   /* The caret is drawn once per character and shown for one key press each, out of flow. Moving
@@ -494,9 +496,9 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .entrance .typed::after {
     content: ''; position: absolute; left: calc(100% + 0.03em); bottom: 0.08em;
     width: 3px; height: 0.92em; border-radius: 1px; background: var(--maroon);
-    visibility: hidden; animation: caret var(--key-time) var(--typed-at);
+    visibility: hidden; animation: caret var(--key-time) var(--caret-at);
   }
-  .entrance .typed:last-child::after { animation: caret-out var(--caret-fade) ease-in var(--typed-at); }
+  .entrance .typed:last-child::after { animation: caret-out var(--caret-fade) ease-in var(--caret-at); }
 
   /* Opacity and transform only: links stay clickable throughout. */
   .entrance .site-header { animation: fade-in 400ms ease-out backwards; }
