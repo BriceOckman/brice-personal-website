@@ -242,9 +242,8 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
         <table className="muse-legend">
           <thead>
             <tr>
-              <th scope="col">Work</th>
-              <th scope="col">Hours</th>
-              <th scope="col">Share</th>
+              <th scope="col"><span className="visually-hidden">Work</span></th>
+              <th scope="col"><span className="visually-hidden">Hours and share</span></th>
             </tr>
           </thead>
           <tbody>
@@ -259,19 +258,21 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
                 <th scope="row">
                   <span className="muse-key">
                     <span className="muse-swatch" style={{ background: color }} aria-hidden="true" />
-                    <span className="muse-name" data-label={slice.label}>{slice.label}</span>
+                    <span className="muse-name">{slice.label}</span>
                   </span>
                 </th>
-                <td>{hours(slice.hours)}</td>
-                <td>{slice.percent}%</td>
+                <td>
+                  <span>{hours(slice.hours)}h</span> <span>{slice.percent}%</span>
+                </td>
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr>
               <th scope="row">Total</th>
-              <td>{hours(data.totalHours)}</td>
-              <td>100%</td>
+              <td>
+                <span>{hours(data.totalHours)}h</span> <span>100%</span>
+              </td>
             </tr>
           </tfoot>
         </table>
