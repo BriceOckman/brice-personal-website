@@ -1,0 +1,98 @@
+/* The still diagram and the 3D scene both take their colors from these. */
+.fl {
+  --fl-ground: var(--surface); --fl-slab: var(--bg); --fl-outline: var(--muted); --fl-path: var(--muted);
+  --fl-packet: var(--maroon); --fl-hub: var(--maroon-fill); --fl-rim: var(--maroon);
+  margin-top: 32px;
+}
+@media screen { [data-theme='dark'] .fl { --fl-slab: var(--line); } }
+
+.fl-card {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+  overflow: hidden; container-type: inline-size;
+}
+.fl-methods { margin: 0; padding: 0; border: 0; min-width: 0; }
+.fl-methods legend { padding: 24px 24px 12px; font: 700 1.125rem/1.3 var(--display); }
+.fl-methods div { display: flex; flex-wrap: wrap; gap: 8px; padding-inline: 24px; }
+.fl-methods label { position: relative; cursor: pointer; }
+.fl-methods input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fl-methods span {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 16px;
+  border: 1px solid var(--maroon); border-radius: 22px;
+  color: var(--maroon); font-size: 0.9375rem; line-height: 1.2; text-align: center;
+}
+.fl-methods svg { display: none; flex: none; width: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.fl-methods input:checked + span { background: var(--maroon-fill); color: #fff; }
+.fl-methods input:checked + span svg { display: block; }
+.fl-methods input:focus-visible + span { outline: 3px solid var(--maroon); outline-offset: 3px; }
+
+/* Room for the longest text, so changing the method never moves the page. */
+.fl-status { box-sizing: content-box; min-height: 3em; margin: 12px 24px 16px; font-size: 1rem; line-height: 1.5; max-width: none; }
+
+.fl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 10px 24px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.fl-legend span { display: flex; align-items: center; gap: 8px; }
+.fl-legend svg { width: 38px; height: 14px; fill: none; }
+.fl-line { stroke: var(--fl-path); stroke-width: 1.5; }
+.fl-update { fill: var(--fl-packet); }
+.fl-shared { fill: var(--bg); stroke: var(--fl-packet); stroke-width: 2; stroke-linejoin: round; }
+
+.fl-stage { position: relative; height: 292px; background: var(--fl-ground); overflow: hidden; }
+.fl-stage canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y pinch-zoom; }
+.fl-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fl-aggregator { position: absolute; z-index: 1; top: 50%; left: 50%; color: #fff; line-height: 1; pointer-events: none; }
+
+.fl-controls { display: flex; align-items: center; gap: 8px; padding: 8px 24px; border-top: 1px solid var(--line); }
+.fl-controls[hidden] { display: none; }
+.fl[data-view='still'] .fl-controls { visibility: hidden; }
+.fl-controls button {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--maroon); border-radius: 6px; background: none;
+  color: var(--maroon); font: inherit; font-size: 0.9375rem; cursor: pointer;
+}
+.fl-controls .fl-pause { min-width: 76px; }
+.fl-controls svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.fl-drag { margin-inline: auto; font-size: 0.875rem; }
+
+.fl figcaption { margin-top: 12px; }
+.fl figcaption strong { color: var(--ink); }
+.fl-description {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .fl-methods input:not(:checked):hover + span, .fl-controls button:hover { background: var(--maroon-tint); }
+}
+
+/* On a phone the card runs to the edges of the paper's panel. */
+@media (max-width: 639px) {
+  .fl { margin-inline: -32px; }
+  .fl-card { border-inline: 0; border-radius: 0; }
+  .fl-methods legend { padding: 16px 12px 10px; }
+  .fl-methods div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; padding-inline: 10px; }
+  .fl-methods label:last-child { grid-column: 1 / -1; }
+  .fl-methods span { gap: 3px; padding-inline: 3px; font-size: 0.875rem; }
+  .fl-methods svg { width: 14px; }
+  .fl-status { min-height: 4.2em; margin: 10px 12px; font-size: 0.875rem; line-height: 1.4; }
+  .fl-legend { padding: 8px 12px; font-size: 0.875rem; }
+  .fl-controls { padding-inline: 12px; }
+  .fl figcaption { margin-inline: 32px; }
+}
+@media (max-width: 369px) { .fl-methods div { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .fl-status { min-height: 5.6em; } }
+@container (min-width: 562px) { .fl-stage { height: 400px; } }
+
+@media (forced-colors: active) {
+  .fl, [data-theme='dark'] .fl { --fl-ground: var(--bg); --fl-slab: var(--bg); --fl-hub: var(--bg); }
+  .fl-aggregator { color: CanvasText; }
+  .fl-methods input:focus-visible + span { outline-color: CanvasText; }
+  .fl-methods input:checked + span {
+    forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight;
+  }
+}
+
+/* A canvas can print blank, so paper gets the still diagram. */
+@media screen { .fl[data-view='live'] .fl-still { display: none; } }
+@media print {
+  .fl-stage canvas { visibility: hidden; }
+  .fl .fl-controls { display: none; }
+}

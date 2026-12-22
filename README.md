@@ -38,6 +38,15 @@ the visitor's system setting if there is none. The header toggle changes and
 saves it (`src/theme.ts`). Colors are CSS variables at the top of
 `src/styles/global.css`; new colors need a light and a dark value there.
 
+## Research diagram
+
+`src/components/federated/` draws the federated learning diagram twice from one
+timeline (`model.ts`): as a still SVG in the page itself, and as a Three.js scene
+that downloads when the section is about 300px from the screen. Visitors who ask
+for reduced motion, or whose browser can't run WebGL, keep the still version and
+can still switch methods. It explains the three privacy methods. It doesn't show
+the paper's results.
+
 ## Deploy (GitHub Pages)
 
 Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
