@@ -21,6 +21,7 @@ export interface Project {
   tags: string[]
   skills: SkillId[]
   github?: string
+  live?: { url: string; access?: string }
 }
 
 export interface Skill {
@@ -102,17 +103,27 @@ export const education: Role = {
 }
 
 export const featured: Project = {
-  id: 'programmy',
-  name: 'Programmy',
-  headline: 'Coding practice made from your course PDFs.',
+  id: 'pomo-buddy',
+  name: 'Pomo-buddy',
+  headline: 'Track time, raise a buddy.',
   description:
-    'Programmy is an AI education app. It uses retrieval-augmented generation on Amazon Bedrock to create coding exercises from course material.',
-  tags: ['Next.js', 'Amazon Bedrock', 'AWS S3', 'Tailwind'],
-  skills: ['Next.js', 'AWS', 'Tailwind'],
-  github: 'https://github.com/adavidryu/programmy.ai',
+    "Pomo-buddy is a web app for tracking time and building habits. You can use a preset or custom timer, or log the time afterward. The minutes you track become experience points for an AI-generated buddy. Meeting weekly goals builds streaks, and friends can see each other's buddies. Without an invite, you can only get as far as the Google sign-in page.",
+  tags: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'Docker', 'Google Cloud Run'],
+  skills: ['Python', 'TypeScript', 'SQL', 'React', 'FastAPI', 'Tailwind', 'Docker', 'PostgreSQL'],
+  live: { url: 'https://pomo-buddy-583141025868.us-central1.run.app', access: 'invite-only' },
 }
 
 export const projects: Project[] = [
+  {
+    id: 'programmy',
+    name: 'Programmy',
+    headline: 'Coding practice made from your course PDFs.',
+    description:
+      'Programmy is an AI education app. It uses retrieval-augmented generation on Amazon Bedrock to create coding exercises from course material.',
+    tags: ['Next.js', 'Amazon Bedrock', 'AWS S3', 'Tailwind'],
+    skills: ['Next.js', 'AWS', 'Tailwind'],
+    github: 'https://github.com/adavidryu/programmy.ai',
+  },
   {
     id: 'bytez',
     name: 'Bytez',
@@ -138,6 +149,16 @@ export const projects: Project[] = [
       "Marginalia is a desktop reading app for PDFs, web pages, and Word documents. You can highlight and annotate, ask questions about what you're reading, and turn highlights into Anki flashcards. You can also group course readings into folders, and each folder pools its notes and quizzes.",
     tags: ['Electron', 'JavaScript', 'pdf.js'],
     skills: [],
+  },
+  {
+    id: 'personal-website',
+    name: 'Personal website',
+    headline: "You're already looking at it.",
+    description:
+      "I built this site with React and TypeScript and host it on GitHub Pages. It has a dark mode, and the chart below includes the hours I've spent on it.",
+    tags: ['React', 'TypeScript', 'Vite', 'GitHub Pages'],
+    skills: ['TypeScript', 'React'],
+    github: 'https://github.com/BriceOckman/brice-personal-website',
   },
 ]
 
