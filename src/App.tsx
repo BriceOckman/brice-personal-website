@@ -14,7 +14,7 @@ interface Usage {
 }
 
 const usages = (skill: SkillId): Usage[] => [
-  ...roles.filter((r) => r.skills.includes(skill)).map((r) => ({ id: r.id, label: r.title })),
+  ...[...roles, education].filter((r) => r.skills.includes(skill)).map((r) => ({ id: r.id, label: r.title })),
   ...[featured, ...projects]
     .filter((p) => p.skills.includes(skill))
     .map((p) => ({ id: p.id, label: p.name })),
@@ -109,12 +109,21 @@ function TimelineEntry({ role, match }: { role: Role; match: boolean }) {
 
 function ProjectItem({ project, match, big }: { project: Project; match: boolean; big?: boolean }) {
   const className = ['project', big && 'featured', match && 'match'].filter(Boolean).join(' ')
+  const links = [
+    project.live && {
+      href: project.live.url,
+      place: 'live app',
+      text: `View live app${project.live.access ? ` (${project.live.access})` : ''}`,
+    },
+    project.github && { href: project.github, place: 'on GitHub', text: 'View on GitHub' },
+  ].filter((link) => !!link)
+  const [mainLink] = links
   return (
     <article id={project.id} className={className}>
       <div>
         <h3>
-          {project.github ? (
-            <ExternalLink href={project.github} label={`${project.name} on GitHub`}>
+          {mainLink ? (
+            <ExternalLink href={mainLink.href} label={`${project.name} ${mainLink.place}`}>
               {project.name}
             </ExternalLink>
           ) : (
@@ -129,11 +138,11 @@ function ProjectItem({ project, match, big }: { project: Project; match: boolean
         <ul className="tags" aria-label="Built with">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
-        {project.github && (
+        {links.length > 0 && (
           <p className="project-link">
-            <ExternalLink href={project.github} label={`${project.name} on GitHub`}>
-              View on GitHub
-            </ExternalLink>
+            {links.map(({ href, text }) => (
+              <ExternalLink key={href} href={href} label={`${text}: ${project.name}`}>{text}</ExternalLink>
+            ))}
           </p>
         )}
       </div>
