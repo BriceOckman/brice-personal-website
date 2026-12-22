@@ -109,7 +109,10 @@ export const featured: Project = {
   description:
     "Pomo-buddy is a web app for tracking time and building habits. You can use a preset or custom timer, or log the time afterward. The minutes you track become experience points for an AI-generated buddy. Meeting weekly goals builds streaks, and friends can see each other's buddies. Without an invite, you can only get as far as the Google sign-in page.",
   tags: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'Docker', 'Google Cloud Run'],
-  skills: ['Python', 'TypeScript', 'SQL', 'React', 'FastAPI', 'Tailwind', 'Docker', 'PostgreSQL'],
+  skills: [
+    'Python', 'TypeScript', 'SQL', 'React', 'FastAPI', 'Tailwind', 'Playwright', 'Docker', 'Google Cloud', 'PostgreSQL',
+    'GitHub Actions', 'Claude Code', 'Codex review', 'Agent skills', 'CI guardrails',
+  ],
   live: { url: 'https://pomo-buddy-583141025868.us-central1.run.app', access: 'invite-only' },
 }
 
@@ -157,7 +160,7 @@ export const projects: Project[] = [
     description:
       "I built this site with React and TypeScript and host it on GitHub Pages. It has a dark mode, and the chart below includes the hours I've spent on it.",
     tags: ['React', 'TypeScript', 'Vite', 'GitHub Pages'],
-    skills: ['TypeScript', 'React'],
+    skills: ['TypeScript', 'React', 'GitHub Actions', 'Claude Code', 'Codex review', 'Agent skills'],
     github: 'https://github.com/BriceOckman/brice-personal-website',
   },
 ]
