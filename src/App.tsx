@@ -8,7 +8,6 @@ import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
 import { TypedHeadline, useReveal } from './motion'
 import { useCurrentSection } from './useCurrentSection'
-import { useInitialHash } from './useInitialHash'
 
 const RESUME_URL = '/brice-personal-website/resume.pdf'
 
@@ -208,7 +207,6 @@ function FederatedDiagram() {
 }
 
 export default function App() {
-  useInitialHash()
   const [selected, setSelected] = useState<SkillId | null>(null)
   const matches = (skills: SkillId[]) => selected !== null && skills.includes(selected)
   const found = selected ? usages(selected) : []
