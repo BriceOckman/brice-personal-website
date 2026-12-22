@@ -29,7 +29,7 @@ export interface Skill {
   id?: SkillId
 }
 
-export const nav = ['About', 'Projects', 'Experience', 'Research', 'Skills', 'Contact']
+export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'About', 'Contact']
 
 export const hero = {
   headline: "Howdy, I'm Brice.",
@@ -46,11 +46,6 @@ export const links = {
   github: 'https://github.com/BriceOckman',
   linkedin: 'https://www.linkedin.com/in/briceockman',
 }
-
-export const about = [
-  'I study computer science at Texas A&M in College Station. I also work remotely as a Forward Deployed Engineer at Mouser. I work with React interfaces, FastAPI services, Kubernetes, and Azure.',
-  'In 2025 I researched privacy in federated learning. That research led to a co-authored paper at IEEE CCNC 2026. In 2026 I joined Mouser as an intern and built a dashboard that about 25 engineers adopted.',
-]
 
 export const roles: Role[] = [
   {
@@ -86,7 +81,7 @@ export const roles: Role[] = [
     end: { label: 'Aug 2025', iso: '2025-08' },
     points: [
       'I studied privacy defenses for federated learning: differential privacy, secure aggregation and homomorphic encryption.',
-      'I worked in PyTorch. I co-authored an IEEE CCNC 2026 paper.',
+      'I worked in PyTorch. The research led to an IEEE CCNC 2026 paper that I co-authored.',
     ],
     skills: [],
   },

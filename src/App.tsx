@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  about, contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
+  contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
 import MuseTimeChart from './components/MuseTimeChart'
 import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
 import { TypedHeadline, useReveal } from './motion'
+import { useCurrentSection } from './useCurrentSection'
+
+const RESUME_URL = '/brice-personal-website/resume.pdf'
+
+const navLinks = nav.map((label) => ({ label, id: label.toLowerCase() }))
+const navIds = navLinks.map(({ id }) => id)
 
 interface Usage {
   id: string
@@ -30,7 +36,9 @@ function ExternalLink({ href, label, children }: { href: string; label: string; 
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+  const current = useCurrentSection(navIds)
 
   useEffect(() => {
     if (!open) return
@@ -39,31 +47,58 @@ function Header() {
       setOpen(false)
       button.current?.focus()
     }
+    // The open menu covers the page, so it closes when the visitor goes back to the page.
+    const onLeave = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onLeave)
+    document.addEventListener('focusin', onLeave)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onLeave)
+      document.removeEventListener('focusin', onLeave)
+    }
   }, [open])
 
   return (
-    <header className="site-header wrap">
-      <a className="brand" href="#top">Brice Ockman</a>
-      <button
-        ref={button}
-        type="button"
-        className="menu-button"
-        aria-expanded={open}
-        aria-controls="site-nav"
-        onClick={() => setOpen(!open)}
-      >
-        Menu
-      </button>
-      <nav id="site-nav" className={open ? 'open' : undefined} aria-label="Main">
-        {nav.map((item) => (
-          <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setOpen(false)}>
-            {item}
+    <header ref={header} className="site-header">
+      <div className="header-bar wrap">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>Brice Ockman</a>
+        <button
+          ref={button}
+          type="button"
+          className="menu-button"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
+        >
+          Menu
+        </button>
+        <nav id="site-nav" className={open ? 'open' : undefined} aria-label="Main">
+          {navLinks.map(({ label, id }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={current === id ? 'location' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            className="resume-link"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Resume (opens in a new tab)"
+            onClick={() => setOpen(false)}
+          >
+            Resume
           </a>
-        ))}
-      </nav>
-      <ThemeToggle />
+        </nav>
+        <ThemeToggle />
+      </div>
     </header>
   )
 }
@@ -199,7 +234,7 @@ export default function App() {
               <div className="actions">
                 <a className="button" href="#projects">{hero.cta}</a>
                 <a className="button outline" href="#contact">{hero.contactCta}</a>
-                <a href="/brice-personal-website/resume.pdf" target="_blank" rel="noreferrer">
+                <a href={RESUME_URL} target="_blank" rel="noreferrer">
                   View resume
                 </a>
               </div>
@@ -207,10 +242,12 @@ export default function App() {
           </div>
         </div>
 
-        <Section id="about" title="About">
-          {about.map((text) => <p key={text}>{text}</p>)}
-          <h3 className="outside-work">Outside of work</h3>
-          <p>{outsideWork}</p>
+        <Section id="experience" title="Experience">
+          <ol className="timeline">
+            {[...roles, education].map((role) => (
+              <TimelineEntry key={role.id} role={role} match={matches(role.skills)} />
+            ))}
+          </ol>
         </Section>
 
         <Section id="projects" title="Projects">
@@ -223,14 +260,6 @@ export default function App() {
         <Section id="how-i-build" title={howIBuild.heading}>
           <p>{howIBuild.intro}</p>
           <MuseTimeChart />
-        </Section>
-
-        <Section id="experience" title="Experience">
-          <ol className="timeline">
-            {[...roles, education].map((role) => (
-              <TimelineEntry key={role.id} role={role} match={matches(role.skills)} />
-            ))}
-          </ol>
         </Section>
 
         <Section id="research" title="Research">
@@ -279,6 +308,11 @@ export default function App() {
               </>
             )}
           </p>
+        </Section>
+
+        <Section id="about" title="About">
+          <h3 className="outside-work">Outside of work</h3>
+          <p>{outsideWork}</p>
         </Section>
 
         <Section id="contact" title={contact.heading}>

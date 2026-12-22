@@ -18,6 +18,10 @@
   --chart-2: #9E3B3B;
   --chart-3: #B8804A;
   --maroon-tint: #F3E4E4;
+  --gutter: 24px;
+  --header-height: 3.5rem;
+  /* How much of the top of the screen the header covers: its height where it sticks. */
+  --header-offset: 0px;
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   color-scheme: light;
 }
@@ -103,21 +107,36 @@ a { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px
 a:hover { color: var(--maroon-hover); }
 a:hover, a:focus-visible { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
-[id] { scroll-margin-top: 96px; }
-section[id] { scroll-margin-top: 96px; }
+/* Keeps link targets and keyboard focus clear of the sticky header. Sections have their own
+   space above the heading, and their top line hides behind the header's. This is not
+   scroll-padding on html, which also moves the page when a control in the header takes focus. */
+main :is([id], a, button, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
+main { scroll-margin-top: var(--header-offset); }
+main section[id] { scroll-margin-top: calc(var(--header-offset) - 1px); }
 
-.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+.wrap { width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 .skip-link {
   position: absolute; left: 16px; top: -100px;
-  background: var(--bg); padding: 12px 16px; z-index: 1;
+  background: var(--bg); padding: 12px 16px; z-index: 3;
 }
 .skip-link:focus { top: 16px; }
 
 /* Header */
 .site-header {
+  position: relative; z-index: 2;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.header-bar {
   display: flex; flex-wrap: wrap; align-items: center;
-  padding-block: 24px; position: relative;
+  min-height: calc(var(--header-height) - 1px);
   reading-flow: flex-visual;
+}
+/* Sticky only where the screen has room to spare, so not on a phone held sideways, at high
+   zoom, or where large text wraps the header onto a second line. */
+@media screen and (min-width: 20em) and (min-height: 28em) {
+  .site-header { position: sticky; top: 0; }
+  :root { --header-offset: var(--header-height); }
+  nav.open { max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
 }
 .brand { font: 700 1.25rem var(--display); text-decoration: none; margin-right: auto; }
 .menu-button, .skill-group button {
@@ -128,14 +147,24 @@ section[id] { scroll-margin-top: 96px; }
 }
 .theme-toggle { margin-right: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
 .theme-toggle:focus-visible { outline-offset: -3px; }
-.menu-button { order: 1; }
-nav { display: none; width: 100%; order: 2; }
+.menu-button { order: 1; min-height: 44px; }
+/* On small screens the menu opens over the page, so opening it never moves what is behind it. */
+nav {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  padding: 8px var(--gutter) 16px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
 nav.open { display: grid; }
 nav a {
   display: flex; align-items: center; min-height: 44px;
   color: var(--ink); text-decoration: none;
 }
 nav a:hover { text-decoration: underline; }
+nav a[aria-current] {
+  color: var(--maroon);
+  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px;
+}
+nav .resume-link { color: var(--maroon); font-weight: 700; }
 
 /* Hero */
 .hero-band { background: var(--surface); }
@@ -163,7 +192,7 @@ nav a:hover { text-decoration: underline; }
 .actions .button.outline:hover, .actions .button.outline:active {
   background: transparent; color: var(--maroon-hover); border-color: var(--maroon-hover);
 }
-.outside-work { margin: 32px 0 12px; }
+.outside-work { margin-bottom: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -317,18 +346,30 @@ nav a:hover { text-decoration: underline; }
 footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); }
 
 @media (min-width: 640px) {
-  .wrap { width: min(1080px, 100% - 96px); }
-  .menu-button { display: none; }
-  /* In the page gutter, so the nav keeps its full width at every breakpoint. */
-  .theme-toggle { position: absolute; top: 24px; left: 100%; margin: 0 0 0 2px; }
-  nav, nav.open { display: flex; flex-wrap: wrap; gap: 24px; width: auto; }
+  :root { --gutter: 48px; }
   .muse-chart { padding: 32px; }
   .muse-legend th, .muse-legend td { padding-inline: 12px; }
   .muse-chart-body { grid-template-columns: 240px 1fr; gap: 48px; }
 }
 
+/* Wide enough for every link on one line. In em, so larger browser text gets the menu instead. */
+@media (min-width: 54em) {
+  .header-bar { position: relative; }
+  .menu-button { display: none; }
+  /* In the page gutter, so the nav keeps its full width at every breakpoint. */
+  .theme-toggle { position: absolute; top: 50%; left: 100%; margin: -22px 0 0 2px; }
+  nav, nav.open {
+    display: flex; align-items: center; gap: 24px;
+    position: static; padding: 0; border: 0; overflow: visible;
+  }
+  nav .resume-link {
+    min-height: 36px; padding: 0 12px;
+    border: 1px solid var(--maroon); border-radius: 6px; font-weight: 400;
+  }
+}
+
 @media print {
-  .theme-toggle { display: none; }
+  .theme-toggle, .menu-button, nav, nav.open { display: none; }
 }
 
 @media (min-width: 960px) {
@@ -337,7 +378,7 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .headshot { order: 2; width: min(400px, 100%); justify-self: end; }
   h1 { font-size: 56px; }
   .section { grid-template-columns: 3fr 9fr; padding-block: 80px; }
-  .section > h2 { position: sticky; top: 32px; align-self: start; }
+  .section > h2 { position: sticky; top: calc(var(--header-offset) + 32px); align-self: start; }
   .entry { grid-template-columns: 180px 1fr; gap: 24px; }
   .project { grid-template-columns: 1fr 2fr; }
   .skill-group { grid-template-columns: 1fr 2fr; }
