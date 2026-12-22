@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
+  contact, education, featured, hero, howIBuild, nav, paper,
   projects, resumeUrl, roles, skillGroups, type Point, type Project, type Role, type SkillId,
 } from './content/content'
 import FederatedFigure from './components/federated/FederatedFigure'
@@ -287,11 +287,6 @@ export default function App() {
               </>
             )}
           </p>
-        </Section>
-
-        <Section id="about" title="About">
-          <h3 className="outside-work">Outside of work</h3>
-          <p>{outsideWork}</p>
         </Section>
 
         <Section id="contact" title={contact.heading}>

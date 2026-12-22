@@ -34,7 +34,7 @@ export interface Skill {
 
 export const resumeUrl = '/brice-personal-website/resume.pdf'
 
-export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'About', 'Contact']
+export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'Contact']
 
 export const hero = {
   headline: "Howdy, I'm Brice.",
@@ -43,9 +43,6 @@ export const hero = {
   cta: 'See my projects',
   contactCta: 'Get in touch',
 }
-
-export const outsideWork =
-  'I play volleyball, rock climb, and bowl. I also listen to live jazz at a club in Austin, and sometimes I spend a day at a theme park with my family. I like building side projects and games, so I still spend some of my free time coding.'
 
 export const links = {
   github: 'https://github.com/BriceOckman',
