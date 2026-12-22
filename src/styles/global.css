@@ -282,7 +282,17 @@ nav a:hover { text-decoration: underline; }
   padding: 0 8px; color: var(--muted);
 }
 .skill-group button[aria-pressed='true'] { background: var(--maroon-fill); color: #fff; }
-.used-in { margin-top: 24px; min-height: 1.6em; }
+.skill-group button { scroll-margin-bottom: 176px; }
+/* Sticks to the bottom of the screen, so the answer shows whichever group the skill is in.
+   At rest, its top border sits exactly on the last group's. */
+.used-in {
+  max-width: none; margin: -1px 0 0; padding: 24px 0 16px;
+  min-height: calc(1.6em + 41px); border-top: 1px solid transparent;
+}
+.used-in:not(:empty) {
+  position: sticky; bottom: 0;
+  background: var(--bg); border-top-color: var(--line);
+}
 
 /* Social icon links (Contact) */
 /* The negative start margin pulls the first circle left by its padding, so the icon
