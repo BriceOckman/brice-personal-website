@@ -172,9 +172,39 @@ export const paper = {
   venue: 'I co-authored this IEEE CCNC 2026 paper.',
   summary:
     'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I used PyTorch to study three defenses: differential privacy, secure aggregation and homomorphic encryption.',
-  caption: 'Devices send model updates to the aggregator. Raw data stays on each device.',
   url: 'https://ieeexplore.ieee.org/document/11366332',
 }
+
+/** The interactive diagram under the paper. It shows how each method works, not the paper's results. */
+export const federated = {
+  heading: 'Explore a privacy method',
+  methods: [
+    {
+      id: 'dp',
+      name: 'Differential privacy',
+      status: 'Each device limits how much any one example can influence training and adds carefully calibrated noise before sending its update.',
+    },
+    {
+      id: 'sa',
+      name: 'Secure aggregation',
+      status: 'Devices mask their updates so the aggregator can recover the combined result without reading individual contributions.',
+    },
+    {
+      id: 'he',
+      name: 'Homomorphic encryption',
+      status: 'The aggregator combines encrypted updates, then decrypts the combined result.',
+    },
+  ],
+  updates: 'Model updates',
+  shared: 'Shared model',
+  aggregator: 'Aggregator',
+  drag: 'Drag to rotate',
+  title: 'Federated learning diagram',
+  description:
+    'Six devices, each holding a clothing image, surround an aggregator. Devices train a shared model while keeping their original images local. They send model updates to the aggregator, which combines them and sends the shared model back to every device.',
+  privacy: 'Raw images stay on each device.',
+  note: 'Device count and timing are illustrative.',
+} as const
 
 const traced = (...ids: SkillId[]): Skill[] => ids.map((id) => ({ name: id, id }))
 

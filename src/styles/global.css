@@ -110,7 +110,7 @@ a:hover, a:focus-visible { text-decoration-thickness: 3px; }
 /* Keeps link targets and keyboard focus clear of the sticky header. Sections have their own
    space above the heading, and their top line hides behind the header's. This is not
    scroll-padding on html, which also moves the page when a control in the header takes focus. */
-main :is([id], a, button, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
+main :is([id], a, button, input, [tabindex]) { scroll-margin-top: calc(var(--header-offset) + 24px); }
 main { scroll-margin-top: var(--header-offset); }
 main section[id] { scroll-margin-top: calc(var(--header-offset) - 1px); }
 
@@ -249,13 +249,6 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 /* Research */
 .paper { padding: 32px; border-radius: 10px; background: var(--surface); }
 .venue { margin-block: 16px; font-weight: 700; }
-.diagram { max-width: 440px; margin-top: 32px; }
-.diagram svg { width: 100%; height: auto; }
-.diagram rect { fill: var(--bg); stroke: var(--maroon); }
-.diagram path { stroke: var(--maroon); stroke-dasharray: 4 4; fill: none; }
-.diagram text { fill: var(--ink); font-size: 15px; text-anchor: middle; }
-.diagram .hub { fill: var(--maroon-fill); }
-.diagram .hub-text { fill: #fff; }
 
 /* How I build */
 .muse-chart {

@@ -3,6 +3,7 @@ import {
   contact, outsideWork, education, featured, hero, howIBuild, nav, paper,
   projects, roles, skillGroups, type Project, type Role, type SkillId,
 } from './content/content'
+import FederatedFigure from './components/federated/FederatedFigure'
 import MuseTimeChart from './components/MuseTimeChart'
 import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
@@ -185,27 +186,6 @@ function ProjectItem({ project, match, big }: { project: Project; match: boolean
   )
 }
 
-function FederatedDiagram() {
-  return (
-    <figure className="diagram">
-      <svg viewBox="0 0 360 190" role="img" aria-labelledby="fl-title fl-desc">
-        <title id="fl-title">Federated learning</title>
-        <desc id="fl-desc">Three devices send protected model updates to one aggregator.</desc>
-        {[10, 70, 130].map((y, i) => (
-          <g key={y}>
-            <rect x="1" y={y} width="110" height="44" rx="6" />
-            <text x="56" y={y + 27}>Device {i + 1}</text>
-            <path d={`M112 ${y + 22} L238 95`} />
-          </g>
-        ))}
-        <rect className="hub" x="239" y="68" width="120" height="54" rx="6" />
-        <text className="hub-text" x="299" y="100">Aggregator</text>
-      </svg>
-      <figcaption>{paper.caption}</figcaption>
-    </figure>
-  )
-}
-
 export default function App() {
   const [selected, setSelected] = useState<SkillId | null>(null)
   const matches = (skills: SkillId[]) => selected !== null && skills.includes(selected)
@@ -267,7 +247,7 @@ export default function App() {
             <h3><a href={paper.url} target="_blank" rel="noreferrer">{paper.title}</a></h3>
             <p className="venue">{paper.venue}</p>
             <p>{paper.summary}</p>
-            <FederatedDiagram />
+            <FederatedFigure />
           </div>
         </Section>
 
