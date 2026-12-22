@@ -3,6 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var root = document.documentElement
+        var systemDark = matchMedia('(prefers-color-scheme: dark)')
+        function applyTheme() {
+          var saved = null
+          try {
+            saved = localStorage.getItem('brice-personal-website:theme')
+          } catch (error) {}
+          var chosen = saved === 'light' || saved === 'dark'
+          root.dataset.theme = chosen ? saved : systemDark.matches ? 'dark' : 'light'
+        }
+        applyTheme()
+        addEventListener('storage', applyTheme)
+        systemDark.addEventListener('change', applyTheme)
+      })()
+    </script>
     <title>Brice Ockman — Forward Deployed Engineer</title>
     <meta
       name="description"

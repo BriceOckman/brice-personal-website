@@ -5,6 +5,7 @@ import {
 } from './content/content'
 import MuseTimeChart from './components/MuseTimeChart'
 import SocialLinks from './components/SocialLinks'
+import ThemeToggle from './components/ThemeToggle'
 import { TypedHeadline, useReveal } from './motion'
 
 interface Usage {
@@ -62,6 +63,7 @@ function Header() {
           </a>
         ))}
       </nav>
+      <ThemeToggle />
     </header>
   )
 }
