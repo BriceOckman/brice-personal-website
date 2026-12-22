@@ -1,6 +1,7 @@
 export type SkillId =
   | 'Python' | 'TypeScript' | 'SQL' | 'C++' | 'Java' | 'JavaScript' | 'Docker' | 'Node.js' | 'C#' | 'React' | 'Next.js' | 'FastAPI'
-  | 'Tailwind' | 'Kubernetes' | 'AWS' | 'Azure' | 'PostgreSQL' | 'Supabase'
+  | 'Tailwind' | 'Playwright' | 'Kubernetes' | 'AWS' | 'Azure' | 'Google Cloud' | 'PostgreSQL' | 'Supabase' | 'GitHub Actions'
+  | 'Claude Code' | 'Codex review' | 'Agent skills' | 'CI guardrails'
 
 export interface Role {
   id: string
@@ -169,13 +170,20 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
     group: 'Frameworks',
     skills: [
       ...traced('React', 'Next.js', 'Node.js'),
-      ...traced('FastAPI', 'Tailwind'),
+      ...traced('FastAPI', 'Tailwind', 'Playwright'),
     ],
   },
   {
     group: 'Infrastructure and data',
     skills: [
-      ...traced('Docker', 'Kubernetes', 'AWS', 'Azure', 'PostgreSQL', 'Supabase'),
+      ...traced('Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud'),
+      ...traced('PostgreSQL', 'Supabase', 'GitHub Actions'),
+    ],
+  },
+  {
+    group: 'Agent harness',
+    skills: [
+      ...traced('Claude Code', 'Codex review', 'Agent skills', 'CI guardrails'),
     ],
   },
 ]
