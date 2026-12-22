@@ -50,7 +50,7 @@ URL: https://briceockman.github.io/brice-personal-website/
 ## Resume
 
 `public/resume.pdf` is the public resume (no phone number), linked from the
-hero as view/download. Rebuild it with `docs/build_public_resume.py`
+header and the hero. Rebuild it with `docs/build_public_resume.py`
 (requires reportlab); do not copy a private resume over it.
 
 ## Open
