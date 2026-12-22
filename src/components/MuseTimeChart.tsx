@@ -41,6 +41,21 @@ function play(onProgress: (progress: number) => void, duration: number, delay = 
 }
 
 /**
+ * Calls finish if the page is printed or reduced motion is turned on. The print snapshot is
+ * taken as soon as beforeprint returns, so the result renders right away. Returns a cleanup.
+ */
+function onCutShort(finish: () => void) {
+  const finishNow = () => flushSync(finish)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reducedMotion.addEventListener('change', finishNow)
+  window.addEventListener('beforeprint', finishNow)
+  return () => {
+    reducedMotion.removeEventListener('change', finishNow)
+    window.removeEventListener('beforeprint', finishNow)
+  }
+}
+
+/**
  * Runs from 0 to 1 once, the first time the element is half in view. Starts at 1
  * when the build can't or shouldn't play, and jumps to 1 if the page is printed
  * or reduced motion is turned on before it ends.
@@ -67,16 +82,11 @@ function useBuildProgress<T extends Element>() {
     )
     observer.observe(node)
 
-    // The print snapshot is taken as soon as beforeprint returns, so render right away.
-    const finish = () => flushSync(() => setProgress(1))
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    reducedMotion.addEventListener('change', finish)
-    window.addEventListener('beforeprint', finish)
+    const stopListening = onCutShort(() => setProgress(1))
     return () => {
       observer.disconnect()
       cancel()
-      reducedMotion.removeEventListener('change', finish)
-      window.removeEventListener('beforeprint', finish)
+      stopListening()
     }
   }, [done])
 
@@ -100,9 +110,14 @@ function useCountedHours(active: string | null, hoursFor: (id: string | null) =>
 
   useEffect(() => {
     if (!counting) return
-    return play((next) => {
+    const advance = (next: number) =>
       setCount((current) => (current.id === id ? { ...current, progress: next } : current))
-    }, COUNT_DURATION)
+    const cancel = play(advance, COUNT_DURATION)
+    const stopListening = onCutShort(() => advance(1))
+    return () => {
+      cancel()
+      stopListening()
+    }
   }, [id, counting])
 
   return shown
