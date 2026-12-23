@@ -96,8 +96,7 @@ bullets([
     '(FastAPI, React, PostgreSQL, Kubernetes, Azure).',
     'Increased release velocity by approximately <b>60%</b> while reducing deployment risk by building '
     'CI/CD pipelines, database migrations, automated testing, and containerized deployments.',
-    'Partner with executives, engineering leadership, and platform teams on technical and product strategy, '
-    'balancing business priorities with long-term architectural scalability.',
+    'Partner with executives, engineering leadership, and platform teams on technical and product strategy.',
 ])
 
 entry('Mouser', 'Jun 2026 \u2013 Aug 2026', 'Software Engineer Intern', 'Mansfield, TX', before=4)
@@ -106,8 +105,8 @@ bullets([
     '<b>25\u201350% of target engineering users (~25 engineers)</b> by building and shipping a React + FastAPI '
     'dashboard unifying <b>150+</b> GitLab repositories (ownership, deployment links, live health/version); '
     'still in use today.',
-    'Designed backend polling with exponential backoff and in-app caching to cut redundant GitLab/ArgoCD '
-    'API calls; exposed dashboard data through API endpoints and MCP servers for programmatic access.',
+    'Cut redundant GitLab/ArgoCD API calls with backoff polling and in-app caching; exposed data via API '
+    'endpoints and MCP servers.',
     'Presented to a <b>100+ person</b> global team including the VP after owning the project end-to-end as '
     'sole developer, containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
 ])
@@ -137,11 +136,14 @@ def project(title, items):
 
 project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
-    'Run an invite-only goal/task reward app with real users in production, built full-stack with Google '
-    'sign-in and server-side sessions, friend leaderboards, and AI-generated buddies whose XP and levels are '
-    'computed from session data.',
-    'Ship safely behind <b>340+ unit tests and 125 Playwright end-to-end tests</b> in CI with automated '
-    'GitHub Actions deploys to Cloud Run; AI image generation runs under per-account spend caps.',
+    'Designed, built, and operate a production goal/task reward app with real users: habit commitments '
+    'with a focus timer, a completion + minutes XP economy, AI-generated buddies '
+    '(FLUX) under per-account spend caps, friend leaderboards, and Google sign-in with server-side sessions; '
+    'XP and levels are computed from session data, never stored.',
+    'Ship behind <b>2,300+ backend tests, 497 frontend unit tests, and 200 Playwright end-to-end tests</b> '
+    'with lint/type CI gates, database migrations, and automated GitHub Actions deploys to Cloud Run '
+    '(PostgreSQL on Neon); built with an agent harness whose guardrails turn every bug class into a '
+    'lint rule or test.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
@@ -154,10 +156,8 @@ project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
 
 project('Bytez | SwiftUI, MapKit, CoreLocation, Supabase &nbsp;'
         '<link href="https://github.com/adavidryu/bytez"><u>GitHub</u></link>', [
-    'Let users pick what to order, not just where to eat, with a dish-first iOS app featuring MapKit '
-    'discovery and per-dish search.',
-    'Shipped Supabase end-to-end (Auth, Postgres for saved reviews, Storage for images with in-memory '
-    'caching) with per-dish rating, tag, and photo snapshots.',
+    'Let users pick what to order, not just where to eat: dish-first iOS app with MapKit discovery, '
+    'per-dish search/ratings/photos, and Supabase end-to-end (Auth, Postgres, Storage).',
 ])
 
 
