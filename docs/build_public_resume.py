@@ -91,9 +91,9 @@ def bullets(items):
 heading('EXPERIENCE')
 entry('Mouser', 'Nov 2026 \u2013 Present', 'Forward Deployed Engineer', 'Remote')
 bullets([
-    'Give the entire org one answer to \'what are we spending on AI, and is it working?\' for licensing '
-    'and budgeting decisions by leading development of a cloud-native analytics platform '
-    '(FastAPI, React, PostgreSQL, Kubernetes, Azure).',
+    'Own a cloud-native analytics platform (FastAPI, React, PostgreSQL, Kubernetes, Azure) supporting '
+    '<b>$100K+</b> in annual software spend visibility, giving the entire org one answer to '
+    '\'what are we spending on AI, and is it working?\' for licensing and budgeting decisions.',
     'Increased release velocity by approximately <b>60%</b> while reducing deployment risk by building '
     'CI/CD pipelines, database migrations, automated testing, and containerized deployments.',
     'Partner with executives, engineering leadership, and platform teams on technical and product strategy.',
