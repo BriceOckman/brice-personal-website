@@ -140,10 +140,9 @@ project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbs
     'with a focus timer, a completion + minutes XP economy, AI-generated buddies '
     '(FLUX) under per-account spend caps, friend leaderboards, and Google sign-in with server-side sessions; '
     'XP and levels are computed from session data, never stored.',
-    'Ship behind <b>2,300+ backend tests, 497 frontend unit tests, and 200 Playwright end-to-end tests</b> '
-    'with lint/type CI gates, database migrations, and automated GitHub Actions deploys to Cloud Run '
-    '(PostgreSQL on Neon); built with an agent harness whose guardrails turn every bug class into a '
-    'lint rule or test.',
+    'Shipped the MVP in <b>5 days</b> and have iterated through <b>70+ merged pull requests</b> since, '
+    'with automated GitHub Actions deploys to Cloud Run (PostgreSQL on Neon) and an agent harness whose '
+    'guardrails turn every bug class into an automated check.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
