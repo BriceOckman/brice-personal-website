@@ -91,34 +91,34 @@ def bullets(items):
 heading('EXPERIENCE')
 entry('Mouser', 'Nov 2026 \u2013 Present', 'Forward Deployed Engineer', 'Remote')
 bullets([
-    'Lead development of a cloud-native analytics platform (FastAPI, React, PostgreSQL, Kubernetes, Azure) '
-    'the tool that answers \'what are we spending on AI, and is it working?\' across the entire org, '
-    'for licensing and budgeting decisions.',
-    'Built CI/CD pipelines, database migrations, automated testing, and containerized deployments, '
-    'increasing release velocity by approximately <b>60%</b> while reducing deployment risk.',
+    'Give the entire org one answer to \'what are we spending on AI, and is it working?\' for licensing '
+    'and budgeting decisions by leading development of a cloud-native analytics platform '
+    '(FastAPI, React, PostgreSQL, Kubernetes, Azure).',
+    'Increased release velocity by approximately <b>60%</b> while reducing deployment risk by building '
+    'CI/CD pipelines, database migrations, automated testing, and containerized deployments.',
     'Partner with executives, engineering leadership, and platform teams on technical and product strategy, '
     'balancing business priorities with long-term architectural scalability.',
 ])
 
 entry('Mouser', 'Jun 2026 \u2013 Aug 2026', 'Software Engineer Intern', 'Mansfield, TX', before=4)
 bullets([
-    'Built and shipped a React + FastAPI developer dashboard unifying <b>150+</b> GitLab repositories '
-    '(team ownership, deployment links, live health/version status), adopted by '
-    '<b>25\u201350% of its target engineering users (~25 engineers)</b> in place of manual lookups '
-    'across GitLab, ownership pages, and ArgoCD; still in use today.',
+    'Replaced manual lookups across GitLab, ownership pages, and ArgoCD for '
+    '<b>25\u201350% of target engineering users (~25 engineers)</b> by building and shipping a React + FastAPI '
+    'dashboard unifying <b>150+</b> GitLab repositories (ownership, deployment links, live health/version); '
+    'still in use today.',
     'Designed backend polling with exponential backoff and in-app caching to cut redundant GitLab/ArgoCD '
     'API calls; exposed dashboard data through API endpoints and MCP servers for programmatic access.',
-    'Owned the project end-to-end as sole developer, containerizing with Docker/Podman and deploying to '
-    'production via ArgoCD and GitLab; presented to a <b>100+ person</b> global team including the VP.',
+    'Presented to a <b>100+ person</b> global team including the VP after owning the project end-to-end as '
+    'sole developer, containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
 ])
 
 entry('Texas A&amp;M University', 'May 2025 \u2013 Aug 2025', 'Undergraduate Research Assistant',
       'College Station, TX', before=4)
 bullets([
-    'Benchmarked client-side differential privacy (DP-SGD with Opacus), secure aggregation, and homomorphic '
-    'encryption (TenSEAL) for federated learning on Fashion-MNIST in PyTorch.',
     'Co-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
-    '<u>IEEE CCNC 2026 paper</u></link> on privacy-preserving federated learning in cyber-physical systems.',
+    '<u>IEEE CCNC 2026 paper</u></link> on privacy-preserving federated learning in cyber-physical systems, '
+    'benchmarking client-side differential privacy (DP-SGD with Opacus), secure aggregation, and homomorphic '
+    'encryption (TenSEAL) on Fashion-MNIST in PyTorch.',
 ])
 
 heading('EDUCATION')
@@ -137,25 +137,25 @@ def project(title, items):
 
 project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
-    'Built and run an invite-only, full-stack time tracker with real users in production. It has Google sign-in '
-    'with server-side sessions, friend leaderboards, and AI-generated buddies with session-based XP and levels '
-    'computed from source data.',
-    'Built AI image generation with per-account spend caps. Set up CI with 340+ unit tests and 125 Playwright '
-    'end-to-end tests, and automated deploys to Cloud Run with GitHub Actions.',
+    'Run an invite-only goal/task reward app with real users in production, built full-stack with Google '
+    'sign-in and server-side sessions, friend leaderboards, and AI-generated buddies whose XP and levels are '
+    'computed from session data.',
+    'Ship safely behind <b>340+ unit tests and 125 Playwright end-to-end tests</b> in CI with automated '
+    'GitHub Actions deploys to Cloud Run; AI image generation runs under per-account spend caps.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
         '<link href="https://github.com/adavidryu/programmy.ai"><u>GitHub</u></link>', [
-    'Built an AI-powered edtech platform that ingests course PDFs from AWS S3 and generates coding '
-    'practice aligned with class material.',
-    'Engineered a RAG pipeline with Amazon Bedrock to retrieve relevant document context and ground '
-    'outputs; added adaptive difficulty with code tracing, code writing, and contextual LLM help.',
+    'Turn course PDFs into coding practice aligned with class material through an AI-powered edtech '
+    'platform ingesting documents from AWS S3.',
+    'Ground generated questions and LLM help in retrieved course context with a RAG pipeline on Amazon '
+    'Bedrock, plus adaptive difficulty, code tracing, and code writing.',
 ])
 
 project('Bytez | SwiftUI, MapKit, CoreLocation, Supabase &nbsp;'
         '<link href="https://github.com/adavidryu/bytez"><u>GitHub</u></link>', [
-    'Built a dish-first iOS app with MapKit discovery and per-dish search, so users pick what to order, '
-    'not just where to eat.',
+    'Let users pick what to order, not just where to eat, with a dish-first iOS app featuring MapKit '
+    'discovery and per-dish search.',
     'Shipped Supabase end-to-end (Auth, Postgres for saved reviews, Storage for images with in-memory '
     'caching) with per-dish rating, tag, and photo snapshots.',
 ])
