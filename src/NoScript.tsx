@@ -1,9 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import Hero from './components/Hero'
 import SocialLinks from './components/SocialLinks'
-import { resumeUrl } from './content/content'
+import { howIBuild, resumeUrl, stages } from './content/content'
 
-/** The page for visitors without JavaScript: the hero, finished, with links that work without scripts. */
+/** The page for visitors without JavaScript: the finished hero, with links that work without scripts, and the stages a change goes through. */
 export const noScriptHtml = () =>
   renderToStaticMarkup(
     <main>
@@ -11,5 +11,9 @@ export const noScriptHtml = () =>
         <a className="button" href={resumeUrl}>View resume</a>
         <SocialLinks order={['linkedin', 'github']} />
       </Hero>
+      <section className="section wrap">
+        <h2>{howIBuild.shipping.heading}</h2>
+        <ol>{stages.map(({ name, text }) => <li key={name}><strong>{name}</strong> {text}</li>)}</ol>
+      </section>
     </main>,
   )

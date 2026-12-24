@@ -21,9 +21,12 @@ export function useReplay() {
   const feed = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(start)
   const [playing, setPlaying] = useState(true)
+  /** The stage whose definition is open. The replay waits while there is one. */
+  const [open, setOpen] = useState<number | null>(null)
   const [fast, setFast] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
   const over = at >= lines.length
+  const running = playing && open === null
 
   useEffect(() => {
     if (!feed.current || !('IntersectionObserver' in window)) return
@@ -40,17 +43,26 @@ export function useReplay() {
   }, [])
 
   useEffect(() => {
-    if (over || !playing || !onScreen) return
+    if (over || !running || !onScreen) return
     const timer = setTimeout(() => setAt(at + 1), fast ? STEP_TIME / 2 : STEP_TIME)
     return () => clearTimeout(timer)
-  }, [at, over, playing, onScreen, fast])
+  }, [at, over, running, onScreen, fast])
 
-  const finish = () => setAt(lines.length)
-  useEffect(() => onCutShort(() => setAt(lines.length)), [])
+  const finish = () => {
+    setOpen(null)
+    setAt(lines.length)
+  }
+  useEffect(() => onCutShort(finish), [])
+  const close = () => {
+    setOpen(null)
+    setPlaying(true)
+  }
 
   const seen = lines.slice(0, at + 1).map((line) => line.stage)
   return {
-    feed, at, over, playing, fast, finish,
+    feed, at, over, running, fast, open, finish, close,
+    /** Opens a stage's definition. The same stage again closes it, and the replay goes on. */
+    choose: (stage: number) => (stage === open ? close() : setOpen(stage)),
     /** Each stage, how often it has come up so far, and whether it is the one in progress. */
     progress: stages.map((stage) => ({
       ...stage,
@@ -60,7 +72,8 @@ export function useReplay() {
     })),
     toggle: () => {
       if (over) setAt(start())
-      setPlaying(over || !playing)
+      setOpen(null)
+      setPlaying(over || !running)
     },
     toggleSpeed: () => setFast(!fast),
   }
