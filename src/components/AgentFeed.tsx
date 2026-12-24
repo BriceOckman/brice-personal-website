@@ -30,10 +30,9 @@ export default function AgentFeed({ replay }: { replay: Replay }) {
       <div className="feed-head">
         <h4>{heading}</h4>
         <p>{note}</p>
-        <p className="feed-hint">Tap a stage to pause and read about it.</p>
+        <p className="feed-hint">Tap or click a stage to read about it.</p>
       </div>
       <div className="feed-body">
-        {/* Where the full stage list doesn't fit beside the feed, this short one does. */}
         <ol role="list" className="feed-rail" aria-label="Stages">
           {progress.map(({ name, now, visits }, i) => (
             <li key={name} className={now ? 'is-now' : undefined} aria-current={now ? 'step' : undefined}>
@@ -46,7 +45,7 @@ export default function AgentFeed({ replay }: { replay: Replay }) {
         </ol>
         <div className="feed-column">
           <ol role="list" className="feed-lines" aria-label={heading} inert={open !== null}>
-            {lines.map(({ stage, who, doing, did, findings }, i) => (
+            {lines.map(({ who, doing, did, findings }, i) => (
               <li key={i} className={i < at ? undefined : i === at ? 'is-now' : 'is-next'}>
                 <span className={who === 'Brice' ? 'feed-dot is-brice' : findings ? 'feed-dot is-finding' : 'feed-dot'} aria-hidden="true">
                   {findings}
@@ -55,7 +54,6 @@ export default function AgentFeed({ replay }: { replay: Replay }) {
                   <span className="feed-did"><b>{who}</b> {did}</span>
                   <span className="feed-doing" aria-hidden="true"><b>{who}</b> {doing}</span>
                 </span>
-                <span className="feed-tag">{stage}</span>
               </li>
             ))}
           </ol>

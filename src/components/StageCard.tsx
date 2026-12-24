@@ -18,8 +18,7 @@ export default function StageCard({ id, replay }: { id: string; replay: Replay }
     }
   }, [open, shown, feed])
 
-  // Escape closes the card, and so does a layout without it, such as a phone turned sideways.
-  // Until then, Tab goes round the feed's own buttons.
+  // Escape closes the card. Until then, Tab goes round the feed's own buttons.
   useEffect(() => {
     if (open === null) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -34,15 +33,8 @@ export default function StageCard({ id, replay }: { id: string; replay: Replay }
       event.preventDefault()
       to.focus()
     }
-    const observer = new ResizeObserver(() => {
-      if (!card.current?.offsetParent) close()
-    })
-    if (card.current) observer.observe(card.current)
     document.addEventListener('keydown', onKeyDown)
-    return () => {
-      observer.disconnect()
-      document.removeEventListener('keydown', onKeyDown)
-    }
+    return () => document.removeEventListener('keydown', onKeyDown)
   })
 
   return (

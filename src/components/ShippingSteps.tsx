@@ -16,8 +16,8 @@ export default function ShippingSteps() {
       <AgentFeed replay={replay} />
       {/* Safari drops list semantics when list-style is none, unless the role is set. */}
       <ol role="list" className="steps" aria-labelledby="shipping-title">
-        {replay.progress.map(({ name, text, now, visits }, i) => (
-          <li key={name} className={now ? 'step is-now' : 'step'} aria-current={now ? 'step' : undefined}>
+        {replay.progress.map(({ name, text, visits }, i) => (
+          <li key={name} className="step">
             <StageNumber index={i} name={name} visits={visits} />
             <div>
               <h4>{name}</h4> <p>{text}</p>

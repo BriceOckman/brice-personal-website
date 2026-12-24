@@ -18,17 +18,17 @@
 .feed .feed-play { width: 6.1rem; justify-content: flex-start; }
 .feed-play svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
 
-.feed-body { flex: 1; display: grid; }
+.feed-body { flex: 1; display: grid; grid-template-columns: 3.625rem minmax(0, 1fr); }
 .feed-body ol { margin: 0; padding: 0; list-style: none; }
 .feed-column { display: grid; min-width: 0; overflow: clip; }
 .feed-column > * { grid-area: 1 / 1; }
 /* Every line keeps its place from the start, so nothing moves while they appear. */
-.feed-body .feed-lines { display: grid; padding: 10px 16px 8px; }
+.feed-body .feed-lines { display: grid; padding: 10px 10px 8px; }
 .feed-lines { transition: opacity 180ms; }
+.feed-lines[inert] { opacity: 0.3; }
 
-/* The timeline beside the feed on phones. The full stage list does this job where there is room. */
-.feed-hint, .feed-body .feed-rail, .stage-card { display: none; }
-.feed-rail { flex-direction: column; border-right: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.25; }
+/* The timeline beside the feed. */
+.feed-rail { display: flex; flex-direction: column; border-right: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.25; }
 .feed-rail li { --step-bg: var(--surface); position: relative; flex: 1; display: grid; }
 .feed-rail li:not(:last-child)::before {
   content: ''; position: absolute; left: 50%; top: 49px; bottom: -5px; border-left: 1px solid var(--line);
@@ -41,7 +41,7 @@
 .feed-rail .step-number { width: 24px; height: 24px; margin-bottom: 1px; }
 .feed .feed-rail .is-now button { font-weight: 700; }
 .feed-rail .is-now .step-number { background: var(--maroon-fill); color: #fff; }
-.feed-rail .step-loop { left: 7px; top: 18px; width: 10px; }
+.feed-rail .step-loop { left: calc(50% - 22px); top: 18px; width: 10px; }
 .feed-rail .step-visits { top: 2px; left: calc(100% + 1px); }
 .feed-rail li:has([aria-expanded='true']) { --step-bg: var(--maroon-tint); background: var(--step-bg); }
 @media (hover: hover) {
@@ -50,7 +50,7 @@
 
 /* Splits the free space above and below by the stage's place in the list, so the card is level with it and inside the feed. */
 .stage-card {
-  flex-direction: column; position: relative; padding: 6px 8px 6px 10px; pointer-events: none;
+  display: flex; flex-direction: column; position: relative; width: min(100%, 23rem); padding: 6px 8px 6px 10px; pointer-events: none;
   visibility: hidden; opacity: 0; transition: opacity 140ms, visibility 0s 140ms;
 }
 .stage-card::before { content: ''; flex: var(--stage) 0 0; }
@@ -71,7 +71,7 @@
 .stage-card svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; }
 
 .feed-lines li {
-  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 10px;
+  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px;
   padding-bottom: 3px; transition: opacity 250ms, transform 250ms;
 }
 .feed-lines li:not(:last-child, .is-now)::before {
@@ -101,26 +101,20 @@
 .is-now .feed-did { opacity: 0; }
 .feed-lines li:last-child .feed-did { color: var(--maroon); font-weight: 700; }
 .feed-lines li:last-child .feed-dot::before { border-color: var(--maroon); }
-.feed-tag { color: var(--muted); font-size: 0.8125rem; line-height: 21px; }
 
 .feed-controls { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 1px 8px; border-top: 1px solid var(--line); }
 .feed-controls :last-child { margin-left: auto; }
 
-@container how-i-build (max-width: 39.99rem) {
-  .feed-body { grid-template-columns: 58px minmax(0, 1fr); }
-  .feed-body .feed-rail, .stage-card { display: flex; }
-  .feed-body .feed-lines { padding-inline: 10px; }
-  .feed-lines[inert] { opacity: 0.3; }
-  .feed-lines li { column-gap: 8px; }
-  .feed-hint { display: block; }
-  .feed-tag { display: none; }
+@container shipping (min-width: 26rem) {
+  .feed-body { grid-template-columns: 4.75rem minmax(0, 1fr); }
+  .feed-rail { font-size: 0.875rem; }
+  .feed-body .feed-lines { padding-inline: 16px; }
 }
-@container how-i-build (max-width: 21rem) {
+@container shipping (max-width: 21rem) {
   .feed { font-size: 0.875rem; }
-  .feed-body { grid-template-columns: 54px minmax(0, 1fr); }
+  .feed-body { grid-template-columns: 3.375rem minmax(0, 1fr); }
   .feed-body .feed-lines { padding-inline: 6px; }
   .feed-lines li { column-gap: 6px; }
-  .feed-rail .step-loop { left: 5px; }
 }
 @media print, (prefers-reduced-motion: reduce) {
   .feed :is(ol, li, span), .feed .stage-card, .feed .stage-card > div { transition: none; }

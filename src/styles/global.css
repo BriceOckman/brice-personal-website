@@ -261,8 +261,10 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .how-i-build-parts { display: grid; gap: 28px 32px; }
 .how-i-build h3 { margin-bottom: 12px; }
 
-.shipping { position: relative; display: grid; gap: 20px 24px; align-content: start; }
-.shipping-lead { grid-column: 1 / -1; }
+.shipping {
+  container: shipping / inline-size;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start;
+}
 .shipping-lead p { margin: 0; }
 .steps { display: grid; margin: 0; padding: 0; list-style: none; }
 .step {
@@ -294,18 +296,10 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
   content: ''; position: absolute; right: 0; top: -5px;
   border: 4px solid transparent; border-left: 6px solid var(--maroon); border-right: 0;
 }
-.step.is-now { --step-bg: var(--maroon-tint); color: var(--ink); }
-.step.is-now .step-number { background: var(--maroon-fill); color: #fff; }
 
-@container how-i-build (min-width: 40rem) {
-  .shipping { grid-template-columns: minmax(0, 335fr) minmax(0, 406fr); }
-  .steps { grid-area: 2 / 1; margin-left: -8px; }
-}
-/* The feed has its own timeline here, which opens each definition. The full list stays for screen readers and print. */
+/* The feed's timeline opens each definition. The full list is for screen readers and print. */
 @media screen {
-  @container how-i-build (max-width: 39.99rem) {
-    .steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  }
+  .steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 .muse-chart {
@@ -420,14 +414,18 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .muse-donut-value { transform: none; }
 }
 
-/* Steps and chart side by side, with the ring above its table again. */
-@container how-i-build (min-width: 64rem) {
-  .how-i-build-parts { grid-template-columns: minmax(0, 765fr) minmax(15rem, 283fr); }
+/* Feed and chart side by side, with the ring above its table again. */
+@container how-i-build (min-width: 34rem) {
+  .how-i-build-parts { grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 37cqi, 17.5rem); column-gap: clamp(20px, 4cqi, 32px); }
   .muse-chart-body { grid-template-columns: minmax(0, 1fr); }
   .muse-donut { width: 168px; }
   .muse-legend td span { display: inline-block; }
   .muse-donut-label { display: inline; }
   .muse-donut-value { transform: none; }
+}
+/* Too narrow for the hours and share on one line without breaking a name. */
+@container how-i-build (min-width: 34rem) and (max-width: 45rem) {
+  .muse-legend td span { display: block; }
 }
 
 /* Wide enough for every link on one line. In em, so larger browser text gets the menu instead. */
@@ -458,11 +456,6 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   h1 { font-size: 56px; }
   .section { grid-template-columns: 3fr 9fr; padding-block: 80px; }
   .section > h2 { position: sticky; top: calc(var(--header-offset) + 32px); align-self: start; }
-  /* The feed needs the full width, so only the heading and the intro share a row. */
-  /* Only the intro is beside this heading. If it stuck, it would slide over the full-width part below. */
-  #how-i-build > h2 { position: static; }
-  #how-i-build > div { display: contents; }
-  .how-i-build { grid-column: 1 / -1; margin-top: -16px; }
   .entry { grid-template-columns: 180px 1fr; gap: 24px; }
   .project { grid-template-columns: 1fr 2fr; }
   .skill-group { grid-template-columns: 1fr 2fr; }
