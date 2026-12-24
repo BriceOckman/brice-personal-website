@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { stages } from './content/content'
-import { exampleRuns } from './content/exampleRuns'
+import { exampleRun } from './content/exampleRun'
 import { onCutShort, prefersReducedMotion } from './motion'
 
 const STEP_TIME = 1000
@@ -9,21 +9,20 @@ const START_RATIO = 0.35
 const START_STEPS = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, START_RATIO]
 
 const canPlay = () => 'IntersectionObserver' in window && !prefersReducedMotion()
-const startOf = (run: number) => (canPlay() ? 0 : exampleRuns[run].lines.length)
+const { lines } = exampleRun
+const start = () => (canPlay() ? 0 : lines.length)
 
 /**
- * Replays an example run one line at a time. `at` is the line in progress, and everything on the
- * page follows from it and `run`. It only moves while the feed is on screen. Printing or reduced
+ * Replays the example run one line at a time. `at` is the line in progress, and everything on the
+ * page follows from it. It only moves while the feed is on screen. Printing or reduced
  * motion shows the whole run at once.
  */
 export function useReplay() {
   const feed = useRef<HTMLDivElement>(null)
-  const [run, setRun] = useState(1)
-  const [at, setAt] = useState(() => startOf(run))
+  const [at, setAt] = useState(start)
   const [playing, setPlaying] = useState(true)
   const [fast, setFast] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
-  const { lines } = exampleRuns[run]
   const over = at >= lines.length
 
   useEffect(() => {
@@ -44,19 +43,14 @@ export function useReplay() {
     if (over || !playing || !onScreen) return
     const timer = setTimeout(() => setAt(at + 1), fast ? STEP_TIME / 2 : STEP_TIME)
     return () => clearTimeout(timer)
-  }, [run, at, over, playing, onScreen, fast])
+  }, [at, over, playing, onScreen, fast])
 
   const finish = () => setAt(lines.length)
-  useEffect(() => onCutShort(() => setAt(lines.length)), [lines])
+  useEffect(() => onCutShort(() => setAt(lines.length)), [])
 
-  const play = (next: number) => {
-    setRun(next)
-    setAt(startOf(next))
-    setPlaying(true)
-  }
   const seen = lines.slice(0, at + 1).map((line) => line.stage)
   return {
-    feed, run, at, lines, over, playing, fast, play, finish,
+    feed, at, over, playing, fast, finish,
     /** Each stage, how often it has come up so far, and whether it is the one in progress. */
     progress: stages.map((stage) => ({
       ...stage,
@@ -64,7 +58,10 @@ export function useReplay() {
       // A fix sends the change back, so a stage can come up more than once.
       visits: seen.filter((name, i) => name === stage.name && seen[i - 1] !== name).length,
     })),
-    toggle: () => (over ? play(run) : setPlaying(!playing)),
+    toggle: () => {
+      if (over) setAt(start())
+      setPlaying(over || !playing)
+    },
     toggleSpeed: () => setFast(!fast),
   }
 }
