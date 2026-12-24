@@ -47,8 +47,8 @@ on the same frame; the times are variables on `.entrance` in `src/styles/global.
 for good when the animations end, so the entrance can't play twice. Visitors who ask
 for reduced motion never get the class.
 
-Without JavaScript, visitors get the finished hero from a `<noscript>` that
-`vite.config.ts` renders from the same component (`src/NoScript.tsx`).
+Without JavaScript, visitors get the finished hero and the list of stages from a
+`<noscript>` that `vite.config.ts` renders from the same content (`src/NoScript.tsx`).
 
 ## Research diagram
 
