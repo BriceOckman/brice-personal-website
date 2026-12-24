@@ -119,12 +119,6 @@ bullets([
     'encryption (TenSEAL) on Fashion-MNIST in PyTorch.',
 ])
 
-heading('EDUCATION')
-entry('Texas A&amp;M University', 'Aug 2023 \u2013 Dec 2027', 'B.S. in Computer Science', 'College Station, TX')
-story.append(Paragraph(
-    'Relevant coursework: Data Structures &amp; Algorithms, Foundations of Software Engineering, '
-    'Cloud Computing, Security Engineering, Honors Computer Organization, Programming Languages.', left_s))
-
 heading('PROJECTS')
 
 
@@ -157,6 +151,12 @@ project('Bytez | SwiftUI, MapKit, CoreLocation, Supabase &nbsp;'
     'per-dish search/ratings/photos, and Supabase end-to-end (Auth, Postgres, Storage).',
 ])
 
+
+heading('EDUCATION')
+entry('Texas A&amp;M University', 'Aug 2023 \u2013 Dec 2027', 'B.S. in Computer Science', 'College Station, TX')
+story.append(Paragraph(
+    'Relevant coursework: Data Structures &amp; Algorithms, Foundations of Software Engineering, '
+    'Cloud Computing, Security Engineering, Honors Computer Organization, Programming Languages.', left_s))
 
 heading('TECHNICAL SKILLS')
 bullets([
