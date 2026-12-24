@@ -255,53 +255,42 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .paper { padding: 32px; border-radius: 10px; background: var(--surface); }
 .venue { margin-block: 16px; font-weight: 700; }
 
-/* How I build. Both parts lay themselves out by the room they have, not by the screen's width.
+/* How I build. Lays itself out by the room it has, not by the screen's width.
    The queries are in rem, so larger text gets the simpler layout. */
 .how-i-build { container: how-i-build / inline-size; margin-top: 32px; overflow-wrap: anywhere; }
-.how-i-build-parts { display: grid; gap: 40px 24px; }
+.how-i-build-parts { display: grid; gap: 28px 32px; }
 .how-i-build h3 { margin-bottom: 12px; }
 
-/* The steps: a timeline by default, two columns read left to right where they fit. */
-.shipping { container: shipping / inline-size; }
-.steps { --number: 1.75rem; display: grid; gap: 14px; list-style: none; margin: 24px 0 0; padding: 0; }
+.shipping { display: grid; gap: 20px 24px; align-content: start; }
+.shipping-lead { grid-column: 1 / -1; }
+.shipping-lead p { margin: 0; }
+.steps { display: grid; margin: 0; padding: 0; list-style: none; }
 .step {
-  position: relative; display: grid; grid-template-columns: var(--number) minmax(0, 1fr);
-  column-gap: 12px; align-items: center; break-inside: avoid;
+  --step-bg: var(--bg);
+  position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 12px;
+  min-height: 3.375rem; padding: 6px 8px; border-radius: 8px; background: var(--step-bg); break-inside: avoid;
+  color: var(--muted); font-size: 0.9375rem; line-height: 1.4;
 }
-.step-number {
-  display: grid; place-items: center; width: var(--number); height: var(--number);
-  border: 1.5px solid var(--maroon); border-radius: 50%;
-  color: var(--maroon); font-size: 0.875rem; font-weight: 700; line-height: 1;
-}
-.step h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; }
-.step-text { grid-column: 2; font-size: 0.9375rem; line-height: 1.45; }
-.step-text p { margin: 0; color: var(--muted); }
 /* Connectors are borders, which print and high-contrast modes keep. */
 .step:not(:last-child)::before {
-  content: ''; position: absolute; left: calc(var(--number) / 2 - 0.5px);
-  top: calc(var(--number) + 4px); bottom: -10px; border-left: 1px solid var(--muted);
+  content: ''; position: absolute; left: calc(0.875rem + 7.5px); top: calc(1.75rem + 10px); bottom: -2px;
+  border-left: 1px solid var(--line);
 }
-@container shipping (min-width: 26rem) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
-  .step { align-content: start; row-gap: 6px; }
-  .step:last-child, .step-text { grid-column: 1 / -1; }
-  .step:not(:last-child)::before { content: none; }
-  /* Across to the step on the right. */
-  .step:nth-child(odd):not(:last-child) h4 { display: flex; align-items: center; gap: 10px; }
-  .step:nth-child(odd):not(:last-child) h4::after {
-    content: ''; flex: 1; margin-right: -14px; border-top: 1px solid var(--muted);
-  }
-  /* From the step on the right, back to the start of the next row. */
-  .step:nth-child(odd):not(:first-child)::before {
-    content: ''; position: absolute; top: auto; bottom: calc(100% + 4px);
-    left: calc(var(--number) / 2 - 0.5px); width: calc(100% + 20px); height: 8px;
-    border: solid var(--muted); border-width: 1px 0 0 1px;
-  }
-  .step:nth-child(odd):last-child::before { width: calc(50% + 10px); }
-  .step:nth-child(even)::after {
-    content: ''; position: absolute; top: calc(100% + 4px); height: 8px;
-    left: calc(var(--number) / 2 - 0.5px); border-left: 1px solid var(--muted);
-  }
+.step :is(h4, p) { display: inline; margin: 0; }
+.step h4 { color: var(--ink); font-size: 1rem; }
+.step-number {
+  position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border: 1.5px solid var(--maroon); border-radius: 50%; background: var(--step-bg);
+  color: var(--maroon); font-size: 0.875rem; font-weight: 700; line-height: 1;
+}
+/* In the margin under the number, so it never moves the text. */
+.step-visits { position: absolute; top: calc(100% + 2px); padding: 1px 0; background: var(--step-bg); color: var(--maroon); font-size: 0.8125rem; }
+.step.is-now { --step-bg: var(--maroon-tint); color: var(--ink); }
+.step.is-now .step-number { background: var(--maroon-fill); color: #fff; }
+
+@container how-i-build (min-width: 40rem) {
+  .shipping { grid-template-columns: minmax(0, 335fr) minmax(0, 406fr); }
+  .steps { grid-area: 2 / 1; margin-left: -8px; }
 }
 
 .muse-chart {
@@ -417,8 +406,8 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
 }
 
 /* Steps and chart side by side, with the ring above its table again. */
-@container how-i-build (min-width: 34rem) {
-  .how-i-build-parts { grid-template-columns: minmax(0, 479fr) minmax(15rem, 283fr); }
+@container how-i-build (min-width: 64rem) {
+  .how-i-build-parts { grid-template-columns: minmax(0, 765fr) minmax(15rem, 283fr); }
   .muse-chart-body { grid-template-columns: minmax(0, 1fr); }
   .muse-donut { width: 168px; }
   .muse-legend td span { display: inline-block; }
@@ -454,6 +443,9 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   h1 { font-size: 56px; }
   .section { grid-template-columns: 3fr 9fr; padding-block: 80px; }
   .section > h2 { position: sticky; top: calc(var(--header-offset) + 32px); align-self: start; }
+  /* The feed needs the full width, so only the heading and the intro share a row. */
+  #how-i-build > div { display: contents; }
+  .how-i-build { grid-column: 1 / -1; margin-top: -16px; }
   .entry { grid-template-columns: 180px 1fr; gap: 24px; }
   .project { grid-template-columns: 1fr 2fr; }
   .skill-group { grid-template-columns: 1fr 2fr; }
