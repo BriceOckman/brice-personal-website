@@ -47,8 +47,8 @@ on the same frame; the times are variables on `.entrance` in `src/styles/global.
 for good when the animations end, so the entrance can't play twice. Visitors who ask
 for reduced motion never get the class.
 
-Without JavaScript, visitors get the finished hero from a `<noscript>` that
-`vite.config.ts` renders from the same component (`src/NoScript.tsx`).
+Without JavaScript, visitors get the finished hero and the list of stages from a
+`<noscript>` that `vite.config.ts` renders from the same content (`src/NoScript.tsx`).
 
 ## Research diagram
 
@@ -65,8 +65,14 @@ Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy
 which builds the site and deploys `dist/` to GitHub Pages. One-time setup in the
 repo: Settings → Pages → Source: **GitHub Actions**.
 
-The Vite `base` is set to `/brice-personal-website/` to match the project-pages
-URL: https://briceockman.github.io/brice-personal-website/
+The site is served from the root of its own domain, https://briceockman.com/, set in
+`public/CNAME`.
+
+## Search and link previews
+
+The canonical URL, link-preview tags and structured data are in `index.html`.
+`public/og-image.jpg` is the preview image. After a real content change, update
+`lastmod` in `public/sitemap.xml`.
 
 ## Resume
 

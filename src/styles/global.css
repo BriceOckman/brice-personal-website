@@ -255,59 +255,51 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .paper { padding: 32px; border-radius: 10px; background: var(--surface); }
 .venue { margin-block: 16px; font-weight: 700; }
 
-/* How I build. Both parts lay themselves out by the room they have, not by the screen's width.
+/* How I build. Lays itself out by the room it has, not by the screen's width.
    The queries are in rem, so larger text gets the simpler layout. */
 .how-i-build { container: how-i-build / inline-size; margin-top: 32px; overflow-wrap: anywhere; }
-.how-i-build-parts { display: grid; gap: 40px 24px; }
+.how-i-build-parts { display: grid; gap: 28px 32px; }
 .how-i-build h3 { margin-bottom: 12px; }
 
-/* The steps: a timeline by default, two columns read left to right where they fit. */
-.shipping { container: shipping / inline-size; }
-.steps { --number: 1.75rem; display: grid; gap: 14px; list-style: none; margin: 24px 0 0; padding: 0; }
+.shipping {
+  container: shipping / inline-size;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start;
+}
+.shipping-lead p { margin: 0; }
+.steps { display: grid; margin: 0; padding: 0; list-style: none; }
 .step {
-  position: relative; display: grid; grid-template-columns: var(--number) minmax(0, 1fr);
-  column-gap: 12px; align-items: center; break-inside: avoid;
-}
-.step-number {
-  display: grid; place-items: center; width: var(--number); height: var(--number);
-  border: 1.5px solid var(--maroon); border-radius: 50%;
-  color: var(--maroon); font-size: 0.875rem; font-weight: 700; line-height: 1;
-}
-.step h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; }
-.step-text { grid-column: 2; font-size: 0.9375rem; line-height: 1.45; }
-.step-text p { margin: 0; color: var(--muted); }
-.step-text .step-repeat { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--maroon); }
-.step-repeat strong { display: block; color: var(--maroon); }
-.step-repeat svg {
-  width: 1.1em; height: 1.1em; margin-right: 0.35em; vertical-align: -0.2em;
-  fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round;
+  --step-bg: var(--bg);
+  position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 12px;
+  min-height: 3.375rem; padding: 6px 8px; border-radius: 8px; background: var(--step-bg); break-inside: avoid;
+  color: var(--muted); font-size: 0.9375rem; line-height: 1.4;
 }
 /* Connectors are borders, which print and high-contrast modes keep. */
 .step:not(:last-child)::before {
-  content: ''; position: absolute; left: calc(var(--number) / 2 - 0.5px);
-  top: calc(var(--number) + 4px); bottom: -10px; border-left: 1px solid var(--muted);
+  content: ''; position: absolute; left: calc(0.875rem + 7.5px); top: calc(1.75rem + 10px); bottom: -2px;
+  border-left: 1px solid var(--line);
 }
-@container shipping (min-width: 26rem) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
-  .step { align-content: start; row-gap: 6px; }
-  .step:last-child, .step-text { grid-column: 1 / -1; }
-  .step:not(:last-child)::before { content: none; }
-  /* Across to the step on the right. */
-  .step:nth-child(odd):not(:last-child) h4 { display: flex; align-items: center; gap: 10px; }
-  .step:nth-child(odd):not(:last-child) h4::after {
-    content: ''; flex: 1; margin-right: -14px; border-top: 1px solid var(--muted);
-  }
-  /* From the step on the right, back to the start of the next row. */
-  .step:nth-child(odd):not(:first-child)::before {
-    content: ''; position: absolute; top: auto; bottom: calc(100% + 4px);
-    left: calc(var(--number) / 2 - 0.5px); width: calc(100% + 20px); height: 8px;
-    border: solid var(--muted); border-width: 1px 0 0 1px;
-  }
-  .step:nth-child(odd):last-child::before { width: calc(50% + 10px); }
-  .step:nth-child(even)::after {
-    content: ''; position: absolute; top: calc(100% + 4px); height: 8px;
-    left: calc(var(--number) / 2 - 0.5px); border-left: 1px solid var(--muted);
-  }
+.step :is(h4, p) { display: inline; margin: 0; }
+.step h4 { color: var(--ink); font-size: 1rem; }
+.step-number {
+  position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border: 1.5px solid var(--maroon); border-radius: 50%; background: var(--step-bg);
+  color: var(--maroon); font-size: 0.875rem; font-weight: 700; line-height: 1;
+}
+/* In the margin under the number, so it never moves the text. */
+.step-visits { white-space: nowrap; position: absolute; top: calc(100% + 2px); padding: 1px 0; background: var(--step-bg); color: var(--maroon); font-size: 0.8125rem; }
+/* Back from Review to Check: from the middle of the next number to the middle of this one. */
+.step-loop {
+  position: absolute; z-index: 1; left: -1px; top: calc(0.875rem + 6px); width: 9px; height: 100%;
+  border: 1.5px solid var(--maroon); border-right: 0; border-radius: 8px 0 0 8px;
+}
+.step-loop::before {
+  content: ''; position: absolute; right: 0; top: -5px;
+  border: 4px solid transparent; border-left: 6px solid var(--maroon); border-right: 0;
+}
+
+/* The feed's timeline opens each definition. The full list is for screen readers and print. */
+@media screen {
+  .steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 .muse-chart {
@@ -422,14 +414,18 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .muse-donut-value { transform: none; }
 }
 
-/* Steps and chart side by side, with the ring above its table again. */
+/* Feed and chart side by side, with the ring above its table again. */
 @container how-i-build (min-width: 34rem) {
-  .how-i-build-parts { grid-template-columns: minmax(0, 479fr) minmax(15rem, 283fr); }
+  .how-i-build-parts { grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 37cqi, 17.5rem); column-gap: clamp(20px, 4cqi, 32px); }
   .muse-chart-body { grid-template-columns: minmax(0, 1fr); }
   .muse-donut { width: 168px; }
   .muse-legend td span { display: inline-block; }
   .muse-donut-label { display: inline; }
   .muse-donut-value { transform: none; }
+}
+/* Too narrow for the hours and share on one line without breaking a name. */
+@container how-i-build (min-width: 34rem) and (max-width: 45rem) {
+  .muse-legend td span { display: block; }
 }
 
 /* Wide enough for every link on one line. In em, so larger browser text gets the menu instead. */

@@ -34,7 +34,15 @@ export interface Skill {
 
 export const resumeUrl = '/resume.pdf'
 
-export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'Contact']
+/** The header's links, in the order of the sections they go to. */
+export const nav = [
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Build', id: 'how-i-build' },
+  { label: 'Research', id: 'research' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Contact', id: 'contact' },
+]
 
 export const hero = {
   headline: "Howdy, I'm Brice.",
@@ -169,39 +177,28 @@ export const projects: Project[] = [
   },
 ]
 
-interface Step {
-  name: string
-  text: string
-  /** Shown under a step that sends the change back to be fixed and checked again. */
-  repeat?: { action: string; until: string }
-}
-
-const shippingSteps: Step[] = [
+export const stages = [
   { name: 'Frame', text: 'I define the task. Claude restates it so I can catch misunderstandings early.' },
   { name: 'Design', text: 'I approve or reject the proposed design unless I delegate that decision.' },
   { name: 'Build', text: 'Claude Opus implements the change in a session linked to the repository.' },
   { name: 'Critique', text: 'GPT Astra independently reviews the work and challenges design decisions.' },
   { name: 'Check', text: "Claude runs the repository's local checks before pushing the change." },
+  { name: 'Review', text: 'Codex reviews the PR for up to 3 rounds. Claude evaluates each comment against the evidence.' },
   {
-    name: 'Review',
-    text: 'Codex reviews the PR for up to 3 rounds. Claude evaluates each comment against the evidence.',
-    repeat: {
-      action: 'Fix and re-check',
-      until: 'Stop early if the review is clean or another round would add little.',
-    },
+    name: 'Ship',
+    text: 'I decide whether to merge unless I delegate that decision. After the merge, Muse verifies the change live, end to end.',
   },
-  { name: 'Ship', text: 'After review, we merge the change and verify it live, end to end.' },
-]
+] as const
+export type Stage = (typeof stages)[number]['name']
 
 export const howIBuild = {
   heading: 'How I build',
   intro:
-    'I do most of my coding by directing AI agents. I write specs, challenge their designs, and review their output.',
+    'I do most of my coding by directing AI agents. I write specs, challenge their designs, and review their output and decide what ships.',
   shipping: {
     heading: 'How a change ships',
     scope:
       'Muse coordinates the work, delegates tasks and verifies the result. This is my usual process for a feature; small edits skip some stages.',
-    steps: shippingSteps,
   },
   chartHeading: 'My time directing Muse',
 }
