@@ -91,7 +91,7 @@ def bullets(items):
 heading('EXPERIENCE')
 entry('Mouser', 'Nov 2026 \u2013 Present', 'Forward Deployed Engineer', 'Remote')
 bullets([
-    'Own a cloud-native analytics platform (FastAPI, React, PostgreSQL, Kubernetes, Azure) supporting '
+    'Own a cloud-native analytics platform supporting '
     '<b>$100K+</b> in annual software spend visibility for licensing and budgeting decisions across the org.',
     'Embed with teams across Mouser to scope ambiguous AI and software problems, ship production '
     'solutions into their workflows, and use adoption and spend data to decide what to build, buy, or retire.',
