@@ -95,7 +95,8 @@ bullets([
     '<b>$100K+</b> in annual software spend visibility for licensing and budgeting decisions across the org.',
     'Embed with teams across Mouser to scope ambiguous AI and software problems, ship production '
     'solutions into their workflows, and use adoption and spend data to decide what to build, buy, or retire.',
-    'Partner with executives, engineering leadership, and platform teams on technical and product strategy.',
+    'Channel field feedback from teams to platform owners, turning pain points into scoped, '
+    'prioritized work.',
 ])
 
 entry('Mouser', 'Jun 2026 \u2013 Aug 2026', 'Software Engineer Intern', 'Mansfield, TX', before=4)
