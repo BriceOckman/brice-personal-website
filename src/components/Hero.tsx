@@ -28,7 +28,7 @@ export default function Hero({ entering, children }: { entering: boolean; childr
       <div className="hero wrap">
         <figure className="headshot">
           <img
-            src="/brice-personal-website/headshot.jpg"
+            src="/headshot.jpg"
             alt="Portrait of Brice Ockman in a navy suit and maroon tie"
             width={1206}
             height={804}

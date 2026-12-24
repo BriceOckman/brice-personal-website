@@ -17,5 +17,5 @@ const noScript: Plugin = {
 
 export default defineConfig({
   plugins: [react(), noScript],
-  base: '/brice-personal-website/',
+  base: '/',
 });
