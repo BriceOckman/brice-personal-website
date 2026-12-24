@@ -107,7 +107,7 @@ bullets([
     'still in use today.',
     'Cut redundant GitLab/ArgoCD API calls with backoff polling and in-app caching; exposed data via API '
     'endpoints and MCP servers.',
-    'Presented to a <b>100+ person</b> global team including the VP building on a previous project with mentor guidance, '
+    'Presented to a <b>100+ person</b> global team including the VP, building on a previous project with mentor guidance, '
     'containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
 ])
 
