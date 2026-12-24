@@ -55,8 +55,8 @@ story.append(Paragraph(
     ' &nbsp;|&nbsp; <link href="https://github.com/BriceOckman"><u>github.com/BriceOckman</u></link>',
     contact_s))
 story.append(Paragraph(
-    '<link href="https://briceockman.github.io/brice-personal-website/">'
-    '<u>briceockman.github.io/brice-personal-website</u></link>',
+    '<link href="https://briceockman.com/">'
+    '<u>briceockman.com</u></link>',
     contact_s))
 
 
@@ -91,11 +91,12 @@ def bullets(items):
 heading('EXPERIENCE')
 entry('Mouser', 'Nov 2026 \u2013 Present', 'Forward Deployed Engineer', 'Remote')
 bullets([
-    'Own a cloud-native analytics platform (FastAPI, React, PostgreSQL, Kubernetes, Azure) supporting '
+    'Own a cloud-native analytics platform supporting '
     '<b>$100K+</b> in annual software spend visibility for licensing and budgeting decisions across the org.',
-    'Increased release velocity by approximately <b>60%</b> while reducing deployment risk by building '
-    'CI/CD pipelines, database migrations, automated testing, and containerized deployments.',
-    'Partner with executives, engineering leadership, and platform teams on technical and product strategy.',
+    'Embed with teams across Mouser to scope ambiguous AI and software problems, ship production '
+    'solutions into their workflows, and use adoption and spend data to inform what to build, buy, or retire.',
+    'Channel field feedback from teams to platform owners, turning pain points into scoped, '
+    'prioritized work.',
 ])
 
 entry('Mouser', 'Jun 2026 \u2013 Aug 2026', 'Software Engineer Intern', 'Mansfield, TX', before=4)
@@ -106,24 +107,18 @@ bullets([
     'still in use today.',
     'Cut redundant GitLab/ArgoCD API calls with backoff polling and in-app caching; exposed data via API '
     'endpoints and MCP servers.',
-    'Presented to a <b>100+ person</b> global team including the VP after owning the project end-to-end as '
-    'sole developer, containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
+    'Presented to a <b>100+ person</b> global team including the VP building on a previous project with mentor guidance, '
+    'containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
 ])
 
 entry('Texas A&amp;M University', 'May 2025 \u2013 Aug 2025', 'Undergraduate Research Assistant',
       'College Station, TX', before=4)
 bullets([
-    'Co-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
+    'First-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
     '<u>IEEE CCNC 2026 paper</u></link> on privacy-preserving federated learning in cyber-physical systems, '
     'benchmarking client-side differential privacy (DP-SGD with Opacus), secure aggregation, and homomorphic '
     'encryption (TenSEAL) on Fashion-MNIST in PyTorch.',
 ])
-
-heading('EDUCATION')
-entry('Texas A&amp;M University', 'Aug 2023 \u2013 Dec 2027', 'B.S. in Computer Science', 'College Station, TX')
-story.append(Paragraph(
-    'Relevant coursework: Data Structures &amp; Algorithms, Foundations of Software Engineering, '
-    'Cloud Computing, Security Engineering, Honors Computer Organization, Programming Languages.', left_s))
 
 heading('PROJECTS')
 
@@ -135,12 +130,10 @@ def project(title, items):
 
 project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
-    'Own the system end to end, from product design to production operations: a goal/task reward app where '
-    'habit commitments and a focus timer feed an XP economy that cannot be farmed by padding or splitting '
-    'tasks, with AI-generated buddies under per-account spend caps.',
-    'Built on React/TypeScript, FastAPI, and PostgreSQL (Neon), deployed to Cloud Run with automated '
-    'migrations and releases; sessions are the source of truth, with XP, levels, and streaks computed rather '
-    'than stored. Direct AI coding agents through design gates, independent review, and automated guardrails.',
+    'Own product, design, and production for a live, invite-only goal and task reward app, directing '
+    'AI coding agents through design gates, independent review, and automated guardrails.',
+    'Designed an XP economy that designed to resist farming by padding or splitting tasks, computed totals from '
+    'sessions instead of storing them, and capped paid AI buddy generation per account.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
@@ -157,6 +150,12 @@ project('Bytez | SwiftUI, MapKit, CoreLocation, Supabase &nbsp;'
     'per-dish search/ratings/photos, and Supabase end-to-end (Auth, Postgres, Storage).',
 ])
 
+
+heading('EDUCATION')
+entry('Texas A&amp;M University', 'Aug 2023 \u2013 Dec 2027', 'B.S. in Computer Science', 'College Station, TX')
+story.append(Paragraph(
+    'Relevant coursework: Data Structures &amp; Algorithms, Foundations of Software Engineering, '
+    'Cloud Computing, Security Engineering, Honors Computer Organization, Programming Languages.', left_s))
 
 heading('TECHNICAL SKILLS')
 bullets([
