@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
-import { flushSync } from 'react-dom'
 import { museTime, type MuseTimeSnapshot } from '../data/museTime'
-import { prefersReducedMotion } from '../motion'
+import { onCutShort, prefersReducedMotion } from '../motion'
 
 /** Slice colors live in global.css (--chart-*) so the palette stays in the design tokens. */
 const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
@@ -38,21 +37,6 @@ function play(onProgress: (progress: number) => void, duration: number, delay = 
   }
   let frame = requestAnimationFrame(tick)
   return () => cancelAnimationFrame(frame)
-}
-
-/**
- * Calls finish if the page is printed or reduced motion is turned on. The print snapshot is
- * taken as soon as beforeprint returns, so the result renders right away. Returns a cleanup.
- */
-function onCutShort(finish: () => void) {
-  const finishNow = () => flushSync(finish)
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  reducedMotion.addEventListener('change', finishNow)
-  window.addEventListener('beforeprint', finishNow)
-  return () => {
-    reducedMotion.removeEventListener('change', finishNow)
-    window.removeEventListener('beforeprint', finishNow)
-  }
 }
 
 /**
