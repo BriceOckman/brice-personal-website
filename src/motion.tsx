@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 /** Class on <html> that turns on CSS that hides content until it is revealed. */
 const MOTION_CLASS = 'motion'
@@ -8,6 +9,21 @@ const ENTRANCE_CLASS = 'entrance'
 export const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * Calls finish if the page is printed or reduced motion is turned on. The print snapshot is
+ * taken as soon as beforeprint returns, so the result renders right away. Returns a cleanup.
+ */
+export function onCutShort(finish: () => void) {
+  const finishNow = () => flushSync(finish)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reducedMotion.addEventListener('change', finishNow)
+  window.addEventListener('beforeprint', finishNow)
+  return () => {
+    reducedMotion.removeEventListener('change', finishNow)
+    window.removeEventListener('beforeprint', finishNow)
+  }
+}
 
 /**
  * Opt in to scroll reveals only when they can work: IntersectionObserver exists
