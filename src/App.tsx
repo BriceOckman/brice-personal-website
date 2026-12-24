@@ -12,8 +12,7 @@ import ThemeToggle from './components/ThemeToggle'
 import { useEntrance, useReveal } from './motion'
 import { useCurrentSection } from './useCurrentSection'
 
-const navLinks = nav.map((label) => ({ label, id: label.toLowerCase() }))
-const navIds = navLinks.map(({ id }) => id)
+const navIds = nav.map(({ id }) => id)
 
 interface Usage {
   id: string
@@ -77,7 +76,7 @@ function Header() {
           Menu
         </button>
         <nav id="site-nav" className={open ? 'open' : undefined} aria-label="Main">
-          {navLinks.map(({ label, id }) => (
+          {nav.map(({ label, id }) => (
             <a
               key={id}
               href={`#${id}`}

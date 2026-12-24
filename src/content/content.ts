@@ -34,7 +34,15 @@ export interface Skill {
 
 export const resumeUrl = '/resume.pdf'
 
-export const nav = ['Experience', 'Projects', 'Research', 'Skills', 'Contact']
+/** The header's links, in the order of the sections they go to. */
+export const nav = [
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Build', id: 'how-i-build' },
+  { label: 'Research', id: 'research' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Contact', id: 'contact' },
+]
 
 export const hero = {
   headline: "Howdy, I'm Brice.",
