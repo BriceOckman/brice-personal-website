@@ -132,7 +132,7 @@ project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbs
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
     'Own product, design, and production for a live, invite-only goal and task reward app, directing '
     'AI coding agents through design gates, independent review, and automated guardrails.',
-    'Designed an XP economy that designed to resist farming by padding or splitting tasks, computed totals from '
+    'Designed an XP economy to resist farming by padding or splitting tasks, computed totals from '
     'sessions instead of storing them, and capped paid AI buddy generation per account.',
 ])
 
