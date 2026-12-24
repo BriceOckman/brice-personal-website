@@ -47,7 +47,7 @@ export const nav = [
 export const hero = {
   headline: "Howdy, I'm Brice.",
   intro:
-    "I study computer science at Texas A&M and graduate in December 2027. I work remotely as a Forward Deployed Engineer at Mouser, where I interned before. I was a research assistant at Texas A&M and co-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, and I make games. Outside of work and school, I like volleyball, rock climbing, and bowling.",
+    "I study computer science at Texas A&M and graduate in December 2027. I work remotely as a Forward Deployed Engineer at Mouser, where I interned before. I was a research assistant at Texas A&M and first-authored an IEEE CCNC 2026 paper. On my own time, I build projects like Programmy and Bytez, and I make games. Outside of work and school, I like volleyball, rock climbing, and bowling.",
   cta: 'See my projects',
   contactCta: 'Get in touch',
 }
@@ -97,7 +97,7 @@ export const roles: Role[] = [
       {
         before: 'The research led to an ',
         link: { label: 'IEEE CCNC 2026 paper', url: paperUrl },
-        after: ' that I co-authored.',
+        after: ' that I first-authored.',
       },
     ],
     skills: [],
@@ -206,7 +206,7 @@ export const howIBuild = {
 export const paper = {
   title:
     'A Unified Lightweight Benchmark for Privacy-Preserving Federated Learning in Cyber-Physical Systems',
-  venue: 'I co-authored this IEEE CCNC 2026 paper.',
+  venue: 'I first-authored this IEEE CCNC 2026 paper.',
   summary:
     'Federated learning trains a shared model while data stays where it was created. The model updates can still leak information. At Texas A&M, I studied three privacy methods: differential privacy, secure aggregation and homomorphic encryption. I used Fashion-MNIST, a dataset of clothing images.',
   url: paperUrl,
