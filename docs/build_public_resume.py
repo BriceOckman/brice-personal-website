@@ -107,14 +107,14 @@ bullets([
     'still in use today.',
     'Cut redundant GitLab/ArgoCD API calls with backoff polling and in-app caching; exposed data via API '
     'endpoints and MCP servers.',
-    'Presented to a <b>100+ person</b> global team including the VP after owning the project end-to-end as '
-    'sole developer, containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
+    'Presented to a <b>100+ person</b> global team including the VP building on a previous project with mentor guidance, '
+    'containerizing with Docker/Podman and deploying to production via ArgoCD and GitLab.',
 ])
 
 entry('Texas A&amp;M University', 'May 2025 \u2013 Aug 2025', 'Undergraduate Research Assistant',
       'College Station, TX', before=4)
 bullets([
-    'Co-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
+    'First-authored a peer-reviewed <link href="https://ieeexplore.ieee.org/document/11366332">'
     '<u>IEEE CCNC 2026 paper</u></link> on privacy-preserving federated learning in cyber-physical systems, '
     'benchmarking client-side differential privacy (DP-SGD with Opacus), secure aggregation, and homomorphic '
     'encryption (TenSEAL) on Fashion-MNIST in PyTorch.',
@@ -132,7 +132,7 @@ project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbs
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
     'Own product, design, and production for a live, invite-only goal and task reward app, directing '
     'AI coding agents through design gates, independent review, and automated guardrails.',
-    'Designed an XP economy that prevents farming by padding or splitting tasks, computed totals from '
+    'Designed an XP economy that designed to resist farming by padding or splitting tasks, computed totals from '
     'sessions instead of storing them, and capped paid AI buddy generation per account.',
 ])
 
