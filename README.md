@@ -65,8 +65,14 @@ Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy
 which builds the site and deploys `dist/` to GitHub Pages. One-time setup in the
 repo: Settings → Pages → Source: **GitHub Actions**.
 
-The Vite `base` is set to `/brice-personal-website/` to match the project-pages
-URL: https://briceockman.github.io/brice-personal-website/
+The site is served from the root of its own domain, https://briceockman.com/, set in
+`public/CNAME`.
+
+## Search and link previews
+
+The canonical URL, link-preview tags and structured data are in `index.html`.
+`public/og-image.jpg` is the preview image. After a real content change, update
+`lastmod` in `public/sitemap.xml`.
 
 ## Resume
 
