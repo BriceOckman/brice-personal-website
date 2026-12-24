@@ -55,8 +55,8 @@ story.append(Paragraph(
     ' &nbsp;|&nbsp; <link href="https://github.com/BriceOckman"><u>github.com/BriceOckman</u></link>',
     contact_s))
 story.append(Paragraph(
-    '<link href="https://briceockman.github.io/brice-personal-website/">'
-    '<u>briceockman.github.io/brice-personal-website</u></link>',
+    '<link href="https://briceockman.com/">'
+    '<u>briceockman.com</u></link>',
     contact_s))
 
 
