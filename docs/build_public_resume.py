@@ -94,7 +94,7 @@ bullets([
     'Own a cloud-native analytics platform supporting '
     '<b>$100K+</b> in annual software spend visibility for licensing and budgeting decisions across the org.',
     'Embed with teams across Mouser to scope ambiguous AI and software problems, ship production '
-    'solutions into their workflows, and use adoption and spend data to decide what to build, buy, or retire.',
+    'solutions into their workflows, and use adoption and spend data to inform what to build, buy, or retire.',
     'Channel field feedback from teams to platform owners, turning pain points into scoped, '
     'prioritized work.',
 ])
