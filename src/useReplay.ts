@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { stages } from './content/content'
 import { exampleRuns } from './content/exampleRuns'
 import { onCutShort, prefersReducedMotion } from './motion'
 
@@ -53,8 +54,16 @@ export function useReplay() {
     setAt(startOf(next))
     setPlaying(true)
   }
+  const seen = lines.slice(0, at + 1).map((line) => line.stage)
   return {
     feed, run, at, lines, over, playing, fast, play, finish,
+    /** Each stage, how often it has come up so far, and whether it is the one in progress. */
+    progress: stages.map((stage) => ({
+      ...stage,
+      now: stage.name === lines[at]?.stage,
+      // A fix sends the change back, so a stage can come up more than once.
+      visits: seen.filter((name, i) => name === stage.name && seen[i - 1] !== name).length,
+    })),
     toggle: () => (over ? play(run) : setPlaying(!playing)),
     toggleSpeed: () => setFast(!fast),
   }
