@@ -130,12 +130,10 @@ def project(title, items):
 
 project('Pomo-buddy | React, TypeScript, FastAPI, PostgreSQL, GCP Cloud Run &nbsp;'
         '<link href="https://pomo-buddy-583141025868.us-central1.run.app"><u>Live app</u></link>', [
-    'Own the system end to end, from product design to production operations: a goal/task reward app where '
-    'habit commitments and a focus timer feed an XP economy that cannot be farmed by padding or splitting '
-    'tasks, with AI-generated buddies under per-account spend caps.',
-    'Built on React/TypeScript, FastAPI, and PostgreSQL (Neon), deployed to Cloud Run with automated '
-    'migrations and releases; sessions are the source of truth, with XP, levels, and streaks computed rather '
-    'than stored. Direct AI coding agents through design gates, independent review, and automated guardrails.',
+    'Own product, design, and production for a live, invite-only goal and task reward app, directing '
+    'AI coding agents through design gates, independent review, and automated guardrails.',
+    'Designed an XP economy that prevents farming by padding or splitting tasks, computed totals from '
+    'sessions instead of storing them, and capped paid AI buddy generation per account.',
 ])
 
 project('Programmy | Next.js, Amazon Bedrock, AWS S3, Tailwind CSS &nbsp;'
