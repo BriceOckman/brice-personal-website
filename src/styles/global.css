@@ -285,6 +285,15 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 }
 /* In the margin under the number, so it never moves the text. */
 .step-visits { position: absolute; top: calc(100% + 2px); padding: 1px 0; background: var(--step-bg); color: var(--maroon); font-size: 0.8125rem; }
+/* Back from Review to Check: from the middle of the next number to the middle of this one. */
+.step-loop {
+  position: absolute; z-index: 1; left: -1px; top: calc(0.875rem + 6px); width: 9px; height: 100%;
+  border: 1.5px solid var(--maroon); border-right: 0; border-radius: 8px 0 0 8px;
+}
+.step-loop::before {
+  content: ''; position: absolute; right: 0; top: -5px;
+  border: 4px solid transparent; border-left: 6px solid var(--maroon); border-right: 0;
+}
 .step.is-now { --step-bg: var(--maroon-tint); color: var(--ink); }
 .step.is-now .step-number { background: var(--maroon-fill); color: #fff; }
 
