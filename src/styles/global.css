@@ -459,6 +459,8 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .section { grid-template-columns: 3fr 9fr; padding-block: 80px; }
   .section > h2 { position: sticky; top: calc(var(--header-offset) + 32px); align-self: start; }
   /* The feed needs the full width, so only the heading and the intro share a row. */
+  /* Only the intro is beside this heading. If it stuck, it would slide over the full-width part below. */
+  #how-i-build > h2 { position: static; }
   #how-i-build > div { display: contents; }
   .how-i-build { grid-column: 1 / -1; margin-top: -16px; }
   .entry { grid-template-columns: 180px 1fr; gap: 24px; }
