@@ -149,14 +149,6 @@ export const projects: Project[] = [
     github: 'https://github.com/adavidryu/bytez',
   },
   {
-    id: 'dont-forget',
-    name: "Don't Forget to Remember",
-    headline: 'A game built by a team of seven.',
-    description: "It's made in Godot with C#.",
-    tags: ['Godot', 'C#'],
-    skills: ['C#'],
-  },
-  {
     id: 'marginalia',
     name: 'Marginalia',
     headline: 'Read, highlight, and study in one place.',
@@ -164,6 +156,7 @@ export const projects: Project[] = [
       "Marginalia is a desktop reading app for PDFs, web pages, and Word documents. You can highlight and annotate, ask questions about what you're reading, and turn highlights into Anki flashcards. You can also group course readings into folders, and each folder pools its notes and quizzes.",
     tags: ['Electron', 'JavaScript', 'pdf.js'],
     skills: [],
+    github: 'https://github.com/BriceOckman/marginalia',
   },
   {
     id: 'personal-website',
@@ -174,6 +167,14 @@ export const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Vite', 'GitHub Pages'],
     skills: ['TypeScript', 'React', 'GitHub Actions', 'Claude Code', 'Codex review', 'Agent skills'],
     github: 'https://github.com/BriceOckman/brice-personal-website',
+  },
+  {
+    id: 'dont-forget',
+    name: "Don't Forget to Remember",
+    headline: 'A game built by a team of seven.',
+    description: "It's made in Godot with C#.",
+    tags: ['Godot', 'C#'],
+    skills: ['C#'],
   },
 ]
 
