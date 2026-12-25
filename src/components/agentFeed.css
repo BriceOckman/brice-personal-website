@@ -53,13 +53,13 @@
 }
 /* Filled by its border too, which high-contrast modes keep. */
 .feed-dot::before { content: ''; grid-area: 1 / 1; width: 9px; height: 9px; border: 4px solid; border-radius: 50%; background: currentColor; color: var(--muted); }
-.feed-dot:is(.is-brice, .is-finding, .is-clean, .is-repeat)::before { content: none; }
+.feed-dot:is(.is-brice, .is-round, .is-clean, .is-repeat)::before { content: none; }
 /* The hero's photo, cropped to the face, so the browser already has it. */
 .feed-dot.is-brice {
   width: 1.5rem; height: 1.5rem; margin-top: -0.5px;
   background: url('/headshot.jpg') -0.875rem -0.125rem / 3.25rem auto; box-shadow: 0 0 0 1.5px var(--maroon);
 }
-.feed-dot.is-finding { background: #9E3B3B; color: #fff; }
+.feed-dot.is-round { background: #9E3B3B; color: #fff; }
 .feed-dot.is-repeat { width: auto; color: var(--maroon); }
 .feed-dot.is-clean { border: 1.5px solid var(--maroon); color: var(--maroon); }
 .is-now > .feed-dot { animation: feed-beat 0.5s ease-in-out infinite alternate; }

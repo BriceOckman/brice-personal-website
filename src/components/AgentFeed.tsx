@@ -31,15 +31,14 @@ const table = stages.map(({ name }) => entriesOf(name))
 function Line({ entry: { line, steps }, at }: { entry: Entry; at: number }) {
   const { who, doing, did } = line
   const state = steps.includes(at) ? 'is-now' : steps[0] < at ? undefined : 'is-next'
-  /** Only a finished review round has a result to show. */
-  const findings = state ? undefined : line.findings
+  /** A review round gets its badge once it ends. */
+  const round = state ? undefined : line.round
   const times = steps.length > 1 && steps.length
-  const kind = who === 'Brice' ? 'is-brice' : findings ? 'is-finding' : findings === 0 ? 'is-clean' : times ? 'is-repeat' : ''
+  const kind = who === 'Brice' ? 'is-brice' : round === 'clean' ? 'is-clean' : round ? 'is-round' : times ? 'is-repeat' : ''
   return (
     <li className={state}>
       <span className={`feed-dot ${kind}`} aria-hidden="true">
-        {findings ? findings : times && `×${times}`}
-        {findings === 0 && <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>}
+        {round === 'clean' ? <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg> : round || (times && `×${times}`)}
       </span>
       <span className="feed-text">
         <span className="feed-did"><b>{who}</b> {did}{times && <span className="visually-hidden">, {times} times</span>}</span>
