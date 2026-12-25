@@ -4,25 +4,24 @@
   font-size: 0.9375rem; line-height: 1.4;
 }
 
-.feed-head { padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.feed-head h4 { margin: 0 0 2px; font-size: 1rem; line-height: 1.3; }
-.feed-head p { max-width: none; margin: 0; color: var(--muted); font-size: 0.875rem; }
-
 .feed button {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px;
   border: 0; border-radius: 6px; background: none;
   color: var(--maroon); font: inherit; font-weight: 700; cursor: pointer;
 }
-.feed button:is(:hover, [aria-pressed='true']) { background: var(--maroon-tint); }
-.feed button.is-gone { visibility: hidden; }
-.feed .feed-play { width: 6.1rem; justify-content: flex-start; }
-.feed-play svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+.feed button:is(:hover, [aria-pressed='true'], [aria-expanded='true']) { background: var(--maroon-tint); }
+.feed button:focus-visible { outline-offset: -3px; }
 
-.feed-body { flex: 1; display: grid; grid-template-columns: 3.625rem minmax(0, 1fr); }
+.feed-head { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--line); }
+.feed-head h4 { flex: 1; margin: 0; font-size: 1rem; line-height: 1.3; text-wrap: balance; }
+.feed-play svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+.feed-play span { display: none; }
+.feed .feed-note { max-width: none; margin: 0; padding: 9px 16px 10px; color: var(--muted); font-size: 0.875rem; }
+
+.feed-body { flex: 1; display: grid; grid-template-columns: 3.625rem minmax(0, 1fr); border-bottom: 1px solid var(--line); }
 .feed-body ol { margin: 0; padding: 0; list-style: none; }
 .feed-column { display: grid; min-width: 0; overflow: clip; }
 .feed-column > * { grid-area: 1 / 1; }
-/* Every line keeps its place from the start, so nothing moves while they appear. */
 .feed-body .feed-lines { display: grid; padding: 10px 10px 8px; }
 .feed-lines { transition: opacity 180ms; }
 .feed-lines[inert] { opacity: 0.3; }
@@ -68,42 +67,36 @@
 .stage-card div div { display: inline; }
 .stage-card p { margin: 4px 0 0; }
 .feed .stage-card button { position: absolute; top: 0; right: 0; justify-content: center; width: 44px; padding: 0; }
-.stage-card svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; }
+.feed svg { stroke-linecap: round; stroke-linejoin: round; }
+.stage-card svg, .feed-dot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.25; }
 
-.feed-lines li {
-  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px;
-  padding-bottom: 3px; transition: opacity 250ms, transform 250ms;
-}
-.feed-lines li:not(:last-child, .is-now)::before {
-  content: ''; position: absolute; left: 11.5px; top: 11px; bottom: -11px; border-left: 1px solid var(--line);
-}
-.feed-lines .is-next { opacity: 0; transform: translateY(6px); }
+.feed-lines li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 8px; padding-bottom: 3px; }
+.feed-lines .is-next { color: var(--muted); }
+.feed-lines li:has(.is-brice) b { color: var(--maroon); }
 
 .feed-dot {
-  position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px;
+  display: grid; place-items: center; justify-self: center; width: 1.375rem; height: 1.375rem; margin-top: 0.5px;
   border-radius: 50%; font-size: 0.8125rem; font-weight: 700; line-height: 1;
 }
-.feed-dot::before { content: ''; grid-area: 1 / 1; width: 9px; height: 9px; border: 5px solid var(--muted); border-radius: 50%; }
+/* Filled by its border too, which high-contrast modes keep. */
+.feed-dot::before { content: ''; grid-area: 1 / 1; width: 9px; height: 9px; border: 4px solid; border-radius: 50%; background: currentColor; color: var(--muted); }
+.feed-dot:is(.is-brice, .is-finding, .is-clean)::before { content: none; }
 /* The hero's photo, cropped to the face, so the browser already has it. */
-.feed-dot.is-brice { background: url('/headshot.jpg') -14px -2px / 52px auto; box-shadow: 0 0 0 1.5px var(--maroon); }
+.feed-dot.is-brice {
+  width: 1.5rem; height: 1.5rem; margin-top: -0.5px;
+  background: url('/headshot.jpg') -0.875rem -0.125rem / 3.25rem auto; box-shadow: 0 0 0 1.5px var(--maroon);
+}
 .feed-dot.is-finding { background: #9E3B3B; color: #fff; }
-.feed-dot:is(.is-brice, .is-finding)::before { content: none; }
-.is-now .feed-dot.is-finding { background: none; color: transparent; }
-.is-now .feed-dot:not(.is-brice)::before { content: ''; border-color: var(--maroon); animation: feed-beat 1s ease-in-out infinite alternate; }
-.is-paused .is-now .feed-dot::before { animation-play-state: paused; }
-@keyframes feed-beat { from { opacity: 0.35; } }
+.feed-dot.is-clean { border: 1.5px solid var(--maroon); color: var(--maroon); }
+.is-now > .feed-dot { animation: feed-beat 0.5s ease-in-out infinite alternate; }
+.is-now > .feed-dot::before { color: var(--maroon); }
+.is-paused .feed-dot { animation-play-state: paused; }
+@keyframes feed-beat { from { transform: scale(0.82); } }
 
 .feed-text { display: grid; }
 .feed-text > span { grid-area: 1 / 1; }
-.feed-did { transition: opacity 150ms; }
-.feed-doing { color: var(--muted); opacity: 0; }
-.is-now .feed-doing { opacity: 1; }
-.is-now .feed-did { opacity: 0; }
-.feed-lines li:last-child .feed-did { color: var(--maroon); font-weight: 700; }
-.feed-lines li:last-child .feed-dot::before { border-color: var(--maroon); }
-
-.feed-controls { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 1px 8px; border-top: 1px solid var(--line); }
-.feed-controls :last-child { margin-left: auto; }
+.feed-doing, .is-now > .feed-text .feed-did { opacity: 0; }
+.is-now > .feed-text .feed-doing { opacity: 1; }
 
 @container shipping (min-width: 26rem) {
   .feed-body { grid-template-columns: 4.75rem minmax(0, 1fr); }
@@ -116,8 +109,14 @@
   .feed-body .feed-lines { padding-inline: 6px; }
   .feed-lines li { column-gap: 6px; }
 }
-@media print, (prefers-reduced-motion: reduce) {
-  .feed :is(ol, li, span), .feed .stage-card, .feed .stage-card > div { transition: none; }
-  .feed-controls { display: none; }
+@media screen {
+  @container how-i-build (min-width: 40rem) {
+    .feed .feed-play { width: 6.75rem; justify-content: flex-start; white-space: nowrap; }
+    .feed-play span { display: inline; }
+  }
 }
-@media print { .feed .feed-hint { display: none; } }
+@media print, (prefers-reduced-motion: reduce) {
+  .feed-lines, .feed .stage-card, .feed .stage-card > div { transition: none; }
+  .feed-head button { display: none; }
+}
+@media print { .feed-hint { display: none; } }
