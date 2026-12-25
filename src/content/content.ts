@@ -199,7 +199,7 @@ export const howIBuild = {
   shipping: {
     heading: 'How a change ships',
     scope:
-      'Muse coordinates the work, delegates tasks and verifies the result. This is my usual process for a feature; small edits skip some stages.',
+      'The AI agent Muse coordinates the work, delegates tasks and verifies the result. This is my usual process for a feature; small edits skip some stages.',
   },
   chartHeading: 'My time directing Muse',
 }

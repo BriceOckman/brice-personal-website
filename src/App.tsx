@@ -9,6 +9,7 @@ import MuseTimeChart from './components/MuseTimeChart'
 import ShippingSteps from './components/ShippingSteps'
 import SocialLinks from './components/SocialLinks'
 import ThemeToggle from './components/ThemeToggle'
+import { museTime } from './data/museTime'
 import { useEntrance, useReveal } from './motion'
 import { useCurrentSection } from './useCurrentSection'
 
@@ -232,10 +233,14 @@ export default function App() {
           <div className="how-i-build">
             <div className="how-i-build-parts">
               <ShippingSteps />
-              <div>
+              <div className="part-lead">
                 <h3>{howIBuild.chartHeading}</h3>
-                <MuseTimeChart />
+                <p>
+                  Active time directing and reviewing its engineering work, <span className="nowrap">{museTime.period}</span>,
+                  estimated from prompt sessions.
+                </p>
               </div>
+              <MuseTimeChart />
             </div>
           </div>
         </Section>

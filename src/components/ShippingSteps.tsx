@@ -3,13 +3,13 @@ import { useReplay } from '../useReplay'
 import AgentFeed from './AgentFeed'
 import StageNumber from './StageNumber'
 
-/** The stages a change goes through, beside a feed that replays an example. Every stage reads without playing it. */
+/** The stages a change goes through, in a table that replays an example. Every stage reads without playing it. */
 export default function ShippingSteps() {
   const { heading, scope } = howIBuild.shipping
   const replay = useReplay()
   return (
-    <div className="shipping">
-      <div className="shipping-lead">
+    <>
+      <div className="part-lead">
         <h3 id="shipping-title">{heading}</h3>
         <p>{scope}</p>
       </div>
@@ -25,6 +25,6 @@ export default function ShippingSteps() {
           </li>
         ))}
       </ol>
-    </div>
+    </>
   )
 }
