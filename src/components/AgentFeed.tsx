@@ -29,8 +29,10 @@ const entriesOf = (stage: Stage) =>
 const table = stages.map(({ name }) => entriesOf(name))
 
 function Line({ entry: { line, steps }, at }: { entry: Entry; at: number }) {
-  const { who, doing, did, findings } = line
+  const { who, doing, did } = line
   const state = steps.includes(at) ? 'is-now' : steps[0] < at ? undefined : 'is-next'
+  /** Only a finished review round has a result to show. */
+  const findings = state ? undefined : line.findings
   const times = steps.length > 1 && steps.length
   const kind = who === 'Brice' ? 'is-brice' : findings ? 'is-finding' : findings === 0 ? 'is-clean' : times ? 'is-repeat' : ''
   return (
