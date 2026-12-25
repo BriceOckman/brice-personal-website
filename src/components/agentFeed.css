@@ -1,9 +1,10 @@
 .feed {
-  position: relative; display: flex; flex-direction: column;
+  --stage: 5.875rem;
+  display: flex; flex-direction: column;
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
   font-size: 0.9375rem; line-height: 1.4;
 }
-
+.feed ol { margin: 0; padding: 0; list-style: none; }
 .feed button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px;
   border: 0; border-radius: 6px; background: none;
@@ -18,59 +19,31 @@
 .feed-play span { display: none; }
 .feed .feed-note { max-width: none; margin: 0; padding: 9px 16px 10px; color: var(--muted); font-size: 0.875rem; }
 
-.feed-body { flex: 1; display: grid; grid-template-columns: 3.625rem minmax(0, 1fr); border-bottom: 1px solid var(--line); }
-.feed-body ol { margin: 0; padding: 0; list-style: none; }
-.feed-column { display: grid; min-width: 0; overflow: clip; }
-.feed-column > * { grid-area: 1 / 1; }
-.feed-body .feed-lines { display: grid; padding: 10px 10px 8px; }
-.feed-lines { transition: opacity 180ms; }
-.feed-lines[inert] { opacity: 0.3; }
-
-/* The timeline beside the feed. */
-.feed-rail { display: flex; flex-direction: column; border-right: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.25; }
-.feed-rail li { --step-bg: var(--surface); position: relative; flex: 1; display: grid; }
-.feed-rail li:not(:last-child)::before {
-  content: ''; position: absolute; left: 50%; top: 49px; bottom: -5px; border-left: 1px solid var(--line);
+/* One row per stage: its button, then its lines. */
+.feed-stages { flex: 1; }
+.feed-stage { position: relative; display: grid; grid-template-columns: var(--stage) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.feed .feed-stage > button {
+  justify-content: flex-start; align-items: flex-start; padding: 10px 0 10px 10px; border-radius: 0; line-height: 1.5rem;
 }
-.feed .feed-rail button {
-  position: relative; flex-direction: column; gap: 0; padding: 6px 0 0; border-radius: 0; background: none;
-  font-weight: 400; line-height: inherit;
+.feed-number {
+  display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem;
+  border: 1.5px solid var(--maroon); border-radius: 50%; background: var(--surface); font-size: 0.8125rem; line-height: 1;
 }
-.feed-rail button > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-.feed-rail .step-number { width: 24px; height: 24px; margin-bottom: 1px; }
-.feed .feed-rail .is-now button { font-weight: 700; }
-.feed-rail .is-now .step-number { background: var(--maroon-fill); color: #fff; }
-.feed-rail .step-loop { left: calc(50% - 22px); top: 18px; width: 10px; }
-.feed-rail .step-visits { top: 2px; left: calc(100% + 1px); }
-.feed-rail li:has([aria-expanded='true']) { --step-bg: var(--maroon-tint); background: var(--step-bg); }
-@media (hover: hover) {
-  .feed-rail li:has(:hover) { --step-bg: var(--maroon-tint); background: var(--step-bg); }
+.feed-stage.is-now .feed-number { background: var(--maroon-fill); color: #fff; }
+.feed-name { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* A fix goes back from Review to Check. Both numbers are at the top of their row, so the arrow is one row tall. */
+.feed-loop {
+  position: absolute; z-index: 1; left: 2px; top: calc(0.75rem + 10px); width: 8px; height: calc(100% + 1px); pointer-events: none;
+  border: 1.5px solid var(--maroon); border-right: 0; border-radius: 8px 0 0 8px;
+}
+.feed-loop::before {
+  content: ''; position: absolute; right: -1px; top: -5px;
+  border: 4px solid transparent; border-left: 6px solid var(--maroon); border-right: 0;
 }
 
-/* Splits the free space above and below by the stage's place in the list, so the card is level with it and inside the feed. */
-.stage-card {
-  display: flex; flex-direction: column; position: relative; width: min(100%, 23rem); padding: 6px 8px 6px 10px; pointer-events: none;
-  visibility: hidden; opacity: 0; transition: opacity 140ms, visibility 0s 140ms;
-}
-.stage-card::before { content: ''; flex: var(--stage) 0 0; }
-.stage-card::after { content: ''; flex: calc(6 - var(--stage)) 0 0; }
-.stage-card > div {
-  position: relative; padding: 10px 14px 12px; border: 1.5px solid var(--maroon); border-radius: 10px;
-  background: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); line-height: 1.45; pointer-events: auto;
-  transform: scale(0.94); transform-origin: 0 50%; transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.stage-card.is-open { visibility: visible; opacity: 1; transition: opacity 140ms; }
-.stage-card.is-open > div { transform: none; }
-.stage-card > div:focus { outline: none; }
-.stage-card strong { margin-right: 8px; font-size: 1.0625rem; }
-.stage-card small { color: var(--muted); font-size: 0.8125rem; }
-.stage-card div div { display: inline; }
-.stage-card p { margin: 4px 0 0; }
-.feed .stage-card button { position: absolute; top: 0; right: 0; justify-content: center; width: 44px; padding: 0; }
-.feed svg { stroke-linecap: round; stroke-linejoin: round; }
-.stage-card svg, .feed-dot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.25; }
-
-.feed-lines li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 8px; padding-bottom: 3px; }
+.feed .feed-lines { align-self: center; padding: 7px 6px 7px 4px; font-size: 0.875rem; transition: opacity 180ms; }
+.feed-lines[inert] { opacity: 0.25; }
+.feed-lines li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 5px; line-height: 1.4375rem; }
 .feed-lines .is-next { color: var(--muted); }
 .feed-lines li:has(.is-brice) b { color: var(--maroon); }
 
@@ -80,13 +53,14 @@
 }
 /* Filled by its border too, which high-contrast modes keep. */
 .feed-dot::before { content: ''; grid-area: 1 / 1; width: 9px; height: 9px; border: 4px solid; border-radius: 50%; background: currentColor; color: var(--muted); }
-.feed-dot:is(.is-brice, .is-finding, .is-clean)::before { content: none; }
+.feed-dot:is(.is-brice, .is-finding, .is-clean, .is-repeat)::before { content: none; }
 /* The hero's photo, cropped to the face, so the browser already has it. */
 .feed-dot.is-brice {
   width: 1.5rem; height: 1.5rem; margin-top: -0.5px;
   background: url('/headshot.jpg') -0.875rem -0.125rem / 3.25rem auto; box-shadow: 0 0 0 1.5px var(--maroon);
 }
 .feed-dot.is-finding { background: #9E3B3B; color: #fff; }
+.feed-dot.is-repeat { width: auto; color: var(--maroon); }
 .feed-dot.is-clean { border: 1.5px solid var(--maroon); color: var(--maroon); }
 .is-now > .feed-dot { animation: feed-beat 0.5s ease-in-out infinite alternate; }
 .is-now > .feed-dot::before { color: var(--maroon); }
@@ -98,25 +72,43 @@
 .feed-doing, .is-now > .feed-text .feed-did { opacity: 0; }
 .is-now > .feed-text .feed-doing { opacity: 1; }
 
-@container shipping (min-width: 26rem) {
-  .feed-body { grid-template-columns: 4.75rem minmax(0, 1fr); }
-  .feed-rail { font-size: 0.875rem; }
-  .feed-body .feed-lines { padding-inline: 16px; }
+/* Level with its stage. The last one grows upward instead, to stay inside the table. */
+.stage-card {
+  position: absolute; z-index: 2; top: 4px; left: calc(var(--stage) + 2px); right: 6px; max-width: 21rem; padding: 10px 14px 12px;
+  border: 1.5px solid var(--maroon); border-radius: 10px;
+  background: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); line-height: 1.45;
+  visibility: hidden; opacity: 0; transform: scale(0.94); transform-origin: 0 20px;
+  transition: opacity 140ms, transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 140ms;
 }
-@container shipping (max-width: 21rem) {
-  .feed { font-size: 0.875rem; }
-  .feed-body { grid-template-columns: 3.375rem minmax(0, 1fr); }
-  .feed-body .feed-lines { padding-inline: 6px; }
-  .feed-lines li { column-gap: 6px; }
-}
+.feed-stage:last-child .stage-card { top: auto; bottom: 6px; }
+.stage-card.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.stage-card:focus { outline: none; }
+.stage-card strong { margin-right: 8px; font-size: 1.0625rem; }
+.stage-card small { color: var(--muted); font-size: 0.8125rem; }
+.stage-card div { display: inline; }
+.stage-card p { margin: 4px 0 0; }
+.feed .stage-card button { position: absolute; top: 0; right: 0; padding: 0; }
+.feed svg { stroke-linecap: round; stroke-linejoin: round; }
+.stage-card svg, .feed-dot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.25; }
+
 @media screen {
   @container how-i-build (min-width: 40rem) {
+    .feed { --stage: 7rem; }
+    .feed .feed-stage > button { gap: 8px; padding-left: 14px; font-size: 1rem; }
+    .feed .feed-lines { padding: 7px 12px 7px 8px; font-size: inherit; }
+    .feed-lines li { column-gap: 8px; }
+    .feed-loop { left: 5px; width: 9px; }
     .feed .feed-play { width: 6.75rem; justify-content: flex-start; white-space: nowrap; }
     .feed-play span { display: inline; }
   }
 }
+/* Very large text on a phone: the lines go under their stage. */
+@container how-i-build (max-width: 16rem) {
+  .feed { --stage: 4px; }
+  .feed-stage { grid-template-columns: minmax(0, 1fr); }
+}
 @media print, (prefers-reduced-motion: reduce) {
-  .feed-lines, .feed .stage-card, .feed .stage-card > div { transition: none; }
+  .feed-lines, .stage-card { transition: none; }
   .feed-head button { display: none; }
 }
 @media print { .feed-hint { display: none; } }
