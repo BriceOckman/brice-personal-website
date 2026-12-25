@@ -258,15 +258,13 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 /* How I build. Lays itself out by the room it has, not by the screen's width.
    The queries are in rem, so larger text gets the simpler layout. */
 .how-i-build { container: how-i-build / inline-size; margin-top: 32px; overflow-wrap: anywhere; }
-.how-i-build-parts { display: grid; gap: 28px 32px; }
+.how-i-build-parts { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .how-i-build h3 { margin-bottom: 12px; }
+.part-lead p { margin-bottom: 20px; }
+.part-lead:not(:first-child) { margin-top: 28px; }
+.nowrap { white-space: nowrap; }
 
-.shipping {
-  container: shipping / inline-size;
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start;
-}
-.shipping-lead p { margin: 0; }
-.steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.steps { display: grid; margin: 20px 0 0; padding: 0; list-style: none; }
 .step {
   --step-bg: var(--bg);
   position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 12px;
@@ -297,15 +295,16 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
   border: 4px solid transparent; border-left: 6px solid var(--maroon); border-right: 0;
 }
 
-/* The feed's timeline opens each definition. The full list is for screen readers and print. */
+/* The feed's stages open each definition. The full list is for screen readers and print. */
 @media screen {
   .steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 .muse-chart {
-  padding: 24px 16px; border-radius: 10px; background: var(--surface);
+  padding: 16px; border-radius: 10px; background: var(--surface);
   container-type: inline-size;
 }
+.muse-chart figcaption { margin-top: 12px; font-size: 0.875rem; }
 .muse-chart-body { display: grid; gap: 20px 16px; align-items: center; }
 .muse-donut { display: block; width: 140px; height: auto; justify-self: center; overflow: visible; }
 /* Slices grow from the chart center; view-box keeps the origin at the ring's center. */
@@ -322,10 +321,6 @@ nav .resume-link { color: var(--maroon); font-weight: 700; }
 .muse-donut .is-dimmed { opacity: 0.4; }
 .muse-donut text { text-anchor: middle; font-variant-numeric: tabular-nums; }
 .muse-donut-value { font: 700 40px var(--display); letter-spacing: -0.02em; fill: var(--ink); }
-/* The second line would be too small to read in a small ring, so it is off until the ring is
-   bigger, and the number moves down to the middle. */
-.muse-donut-value { transform: translateY(10px); }
-.muse-donut-label { display: none; font-size: 15px; fill: var(--muted); }
 .muse-legend { position: relative; width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .muse-legend th, .muse-legend td { padding: 6px 4px; text-align: right; }
 .muse-legend th:first-child { text-align: left; }
@@ -409,23 +404,20 @@ footer { padding-block: 32px; border-top: 1px solid var(--line); color: var(--mu
   .muse-donut { width: clamp(112px, 38cqi, 200px); }
   .muse-legend td span { display: block; }
 }
-@container (min-width: 420px) {
-  .muse-donut-label { display: inline; }
-  .muse-donut-value { transform: none; }
-}
 
-/* Feed and chart side by side, with the ring above its table again. */
-@container how-i-build (min-width: 34rem) {
-  .how-i-build-parts { grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 37cqi, 17.5rem); column-gap: clamp(20px, 4cqi, 32px); }
-  .muse-chart-body { grid-template-columns: minmax(0, 1fr); }
-  .muse-donut { width: 168px; }
-  .muse-legend td span { display: inline-block; }
-  .muse-donut-label { display: inline; }
-  .muse-donut-value { transform: none; }
-}
-/* Too narrow for the hours and share on one line without breaking a name. */
-@container how-i-build (min-width: 34rem) and (max-width: 45rem) {
-  .muse-legend td span { display: block; }
+/* Feed and chart side by side, level at the top and bottom, with the ring above its table again. */
+@media screen {
+  @container how-i-build (min-width: 40rem) {
+    .how-i-build-parts {
+      grid-template: auto auto / minmax(0, 1fr) clamp(15.5rem, 37cqi, 17.5rem);
+      grid-auto-flow: column; column-gap: clamp(20px, 4cqi, 32px);
+    }
+    .part-lead:not(:first-child) { margin-top: 0; }
+    .muse-chart { display: grid; grid-template-rows: 1fr auto; }
+    .muse-chart-body { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; row-gap: 0; }
+    .muse-donut { width: 196px; }
+    .muse-legend td span { display: inline-block; }
+  }
 }
 
 /* Wide enough for every link on one line. In em, so larger browser text gets the menu instead. */

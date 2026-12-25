@@ -6,8 +6,8 @@ import { onCutShort, prefersReducedMotion } from '../motion'
 const PALETTE = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
 
 const SIZE = 200
-const RADIUS = 74
-const STROKE = 36
+const RADIUS = 82
+const STROKE = 24
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 /** Gap between slices, in SVG units along the ring, so adjacent slices never touch. */
 const GAP = 3
@@ -162,7 +162,6 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
     return arc
   })
 
-  const focus = data.slices.find((s) => s.id === active)
   const shownHours = useCountedHours(
     active,
     (id) => data.slices.find((s) => s.id === id)?.hours ?? build.progress * data.totalHours,
@@ -215,11 +214,8 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
               />
             ))}
           </g>
-          <text className="muse-donut-value" x={SIZE / 2} y={SIZE / 2 + 4}>
+          <text className="muse-donut-value" x={SIZE / 2} y={SIZE / 2 + 14}>
             {hours(shownHours)}h
-          </text>
-          <text className="muse-donut-label" x={SIZE / 2} y={SIZE / 2 + 28}>
-            {focus ? `${focus.percent}% of time` : `${data.prompts} prompts`}
           </text>
         </svg>
 
@@ -263,9 +259,7 @@ export default function MuseTimeChart({ data = museTime }: { data?: MuseTimeSnap
       </div>
 
       <figcaption>
-        The chart shows active time I spent directing and reviewing the AI agent Muse on
-        engineering work in {data.period}. The hours are estimated from prompt sessions.
-        Updated <time dateTime={data.updated.iso}>{data.updated.label}</time>.
+        {data.prompts} prompts. Updated <time dateTime={data.updated.iso}>{data.updated.label}</time>.
       </figcaption>
     </figure>
   )
