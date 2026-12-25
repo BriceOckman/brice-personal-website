@@ -8,12 +8,13 @@ export interface FeedLine {
   doing: string
   /** Shown once it is finished. */
   did: string
+  /** What a review round found. Zero is a clean round. */
   findings?: number
 }
 
 /** A scripted example of the process, not a log. It uses all three review rounds, and the page says that is the limit. */
 export const exampleRun: { heading: string; note: string; lines: FeedLine[] } = {
-  heading: 'Example run: three review rounds',
+  heading: 'Scripted example: three review rounds',
   note: 'Three is the most a change gets. Review stops as soon as a round comes back clean.',
   lines: [
     { stage: 'Frame', who: 'Brice', doing: 'is defining the task…', did: 'defined the task' },
@@ -28,7 +29,7 @@ export const exampleRun: { heading: string; note: string; lines: FeedLine[] } = 
     { stage: 'Review', who: 'Codex', doing: 'is reviewing the fix…', did: 'round 2: 1 finding', findings: 1 },
     { stage: 'Review', who: 'Claude', doing: 'is testing the finding…', did: 'confirmed and fixed it' },
     { stage: 'Check', who: 'Claude', doing: 'is re-running checks…', did: 're-checked, then pushed' },
-    { stage: 'Review', who: 'Codex', doing: 'is reviewing the fix…', did: 'round 3: no findings' },
+    { stage: 'Review', who: 'Codex', doing: 'is reviewing the fix…', did: 'round 3: no findings', findings: 0 },
     { stage: 'Ship', who: 'Brice', doing: 'is deciding on the merge…', did: 'approved the merge' },
     { stage: 'Ship', who: 'Muse', doing: 'is checking it live…', did: 'verified the change live' },
   ],

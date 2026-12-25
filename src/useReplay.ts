@@ -60,7 +60,7 @@ export function useReplay() {
 
   const seen = lines.slice(0, at + 1).map((line) => line.stage)
   return {
-    feed, at, over, running, fast, open, finish, close,
+    feed, at, over, running, fast, open, close,
     /** Opens a stage's definition. The same stage again closes it, and the replay goes on. */
     choose: (stage: number) => (stage === open ? close() : setOpen(stage)),
     /** Each stage, how often it has come up so far, and whether it is the one in progress. */
